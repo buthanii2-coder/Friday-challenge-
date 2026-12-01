@@ -10,11 +10,16 @@
 (function () {
   'use strict';
   if (window.__FCNET) return; window.__FCNET = 1;
-  const CFG = Object.assign({ game: 'game', priv: [], css: '', pos: 'bl', label: '' }, window.FCNET_CFG || {});
+  const CFG = Object.assign({ game: 'game', priv: [], css: '', pos: 'bl', label: '', base: '../', home: false, score: null }, window.FCNET_CFG || {});
+  const CHAL = window.__FCCH && window.__FCCH.g === CFG.game ? window.__FCCH : null;   // challenge: everyone plays the same questions alone
+  const NOMIR = !!(CFG.home || CHAL);
+  const G = n => { try { return (0, eval)(n); } catch (e) { return undefined; } };
+  const SS = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k); if (v === null) sessionStorage.removeItem(k); else sessionStorage.setItem(k, v); } catch (e) { return null; } };
   const FB = (window.FCNET_FB || (window.FCNET_FB === '' ? '' : 'https://friday-challenge-af23c-default-rtdb.asia-southeast1.firebasedatabase.app')).replace(/\/+$/, '');   // Firebase RTDB URL → no Claude sign-in needed
   const CH = FB ? 4e6 : 2800;    // chars per presence chunk (Firebase: one piece)
+  const RND = () => { try { const a = new Uint32Array(1); crypto.getRandomValues(a); return a[0] / 4294967296; } catch (e) { return (window.__fcR || Math.random)(); } };
   const LS = (k, v) => { try { if (v === undefined) return localStorage.getItem('fcnet:' + k); localStorage.setItem('fcnet:' + k, v); } catch (e) { return null; } };
-  const S = { room: null, rcap: null, role: '', code: '', nm: LS('nm') || '', cid: Math.random().toString(36).slice(2, 10), t0: Date.now(),
+  const S = { room: null, rcap: null, role: '', code: '', nm: LS('nm') || '', cid: RND().toString(36).slice(2, 10), t0: Date.now(),
     peers: [], ver: 0, last: '', chunks: [], ci: 0, ctl: 'all', bz: [], ep: 1, allow: {},
     acts: [], seq: 0, lastSeq: {}, hostSeen: 0, rx: { v: -1, n: 0, got: {} }, mirror: null, saved: null, err: '', open: false, unsub: null, timers: [], sentH: [], wantFull: false, needAsked: 0 };
 
@@ -286,7 +291,7 @@
           const v = tree[k]; if (!v || typeof v !== 'object') continue;
           if (k !== cid && (!v.ts || v.ts < now - 20000)) continue;
           const pr = {}; const raw = v.p || {}; for (const f in raw) { try { pr[f] = JSON.parse(raw[f]); } catch (e) { } }
-          peers.push({ id: k, presence: pr, sameTab: k === cid, you: k === cid }); cur.add(k);
+          peers.push({ id: k, presence: pr, ts: v.ts, sameTab: k === cid, you: k === cid }); cur.add(k);
         }
         const joined = [...cur].filter(k => !prev.has(k)), left = [...prev].filter(k => !cur.has(k)); prev = cur;
         fns.forEach(f => { try { f({ peers, joined, left }); } catch (e) { } });
@@ -314,7 +319,7 @@
   }
 
   /* ---------- room ---------- */
-  const hostPeer = () => { const hs = S.peers.filter(p => p.presence && p.presence.fc === 1 && p.presence.r === 'h' && p.presence.cid !== S.cid); hs.sort((a, b) => (a.presence.t0 || 0) - (b.presence.t0 || 0)); return hs[0]; };
+  const hostPeer = () => { const hs = S.peers.filter(p => p.presence && p.presence.fc === 1 && p.presence.r === 'h' && p.presence.cid !== S.cid); hs.sort((a, b) => ((a.presence.t0 || 0) - (b.presence.t0 || 0)) || ((b.presence.pg || 0) - (a.presence.pg || 0))); return hs[0]; };
   async function cap() { if (S.rcap) return S.rcap; if (FB && typeof EventSource === 'function') return (S.rcap = Object.assign(fbCap(FB), { fb: 1 })); try { S.rcap = window.claude && window.claude.use ? await window.claude.use('room') : null; } catch (e) { S.rcap = null; } return S.rcap; }
   async function joinAny(rc, name) {
     try { return await rc.join(name); }
@@ -324,20 +329,23 @@
     S.err = ''; ui(true);
     const rc = await cap();
     if (!rc) { S.err = 'noroom'; return ui(true); }
-    try { S.room = await joinAny(rc, ('fc-' + CFG.game + '-' + code).toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 48)); }
+    try { S.room = await joinAny(rc, ('fc-room-' + code).toLowerCase().replace(/[^a-z0-9_.-]/g, '').slice(0, 48)); }
     catch (e) { S.err = e && e.code === 'noroom' ? 'noroom' : 'join:' + (e && e.code || ''); S.room = null; return ui(true); }
-    S.code = code; S.role = asHost ? 'h' : 'p'; S.ctl = CFG.ctl || 'all'; S.t0 = asHost ? Date.now() : S.t0; S.acts = []; S.seq = 0; S.lastSeq = {}; S.rx = { v: -1, n: 0, got: {} }; S.bz = []; S.ep = 1; S.allow = {}; S.sentH = []; S.needSeen = {};
-    LS('last', JSON.stringify({ code, h: asHost ? 1 : 0, at: Date.now() }));
+    const prevL = (() => { try { return JSON.parse(LS('last') || 'null'); } catch (e) { return null; } })();
+    S.code = code; S.role = asHost ? 'h' : 'p'; S.ctl = LS('ctl') || CFG.ctl || 'all'; S.t0 = asHost ? (prevL && prevL.code === code && prevL.h && prevL.t0 && Date.now() - prevL.at < 6 * 3600e3 ? prevL.t0 : Date.now()) : S.t0; S.acts = []; S.seq = 0; S.lastSeq = {}; S.rx = { v: -1, n: 0, got: {} }; S.bz = []; S.ep = 1; S.allow = {}; S.sentH = []; S.needSeen = {};
+    LS('last', JSON.stringify({ code, h: asHost ? 1 : 0, at: Date.now(), t0: S.t0 }));
     S.unsub = S.room.onPeers(ch => { S.peers = ch.peers; onPeers(ch); });
-    S.room.presence({ fc: 1, r: S.role, nm: S.nm, cid: S.cid, t0: S.t0, a: [] }).catch(() => { });
-    if (asHost) { try { CFG.onHost && CFG.onHost(); } catch (e) { } S.last = ''; observe(true); publish(); S.timers.push(setInterval(() => { if (S.chunks.length > 1) sendChunk(); }, 180)); S.timers.push(setInterval(() => { publish(true); }, 45000)); }
+    S.room.presence({ fc: 1, r: S.role, nm: S.nm, cid: S.cid, t0: S.t0, a: [], g: CFG.game, pg: Date.now(), ch: asHost ? (CHAL || 0) : null }).catch(() => { });
+    if (CHAL) { S.timers.push(setInterval(chTick, 2000)); chTick(); }
+    if (asHost && NOMIR) { }
+    else if (asHost) { try { CFG.onHost && CFG.onHost(); } catch (e) { } S.last = ''; observe(true); publish(); S.timers.push(setInterval(() => { if (S.chunks.length > 1) sendChunk(); }, 180)); S.timers.push(setInterval(() => { publish(true); }, 45000)); }
     else { S.hostSeen = Date.now(); S.timers.push(setInterval(checkHost, 2000)); }
     S.open = false; ui(true);
   }
   function leave() {
     try { S.unsub && S.unsub(); } catch (e) { } try { S.room && S.room.leave(); } catch (e) { }
     S.timers.forEach(clearInterval); S.timers = []; observe(false);
-    S.room = null; S.role = ''; S.peers = []; S.chunks = []; dropMirror(); LS('last', ''); ui();
+    S.room = null; S.role = ''; S.peers = []; S.chunks = []; dropMirror(); LS('last', ''); if (CHAL) { SS('fcch', null); location.reload(); } ui();
   }
   function onPeers(ch) {
     if (S.role === 'h') {
@@ -355,7 +363,8 @@
       if (h) {
         S.hostSeen = Date.now();
         const x = h.presence;
-        if (typeof x.d === 'string' && x.n > 0 && x.n <= 60) {
+        if (follow(x)) return;
+        if (!NOMIR && x.g === CFG.game && typeof x.d === 'string' && x.n > 0 && x.n <= 60) {
           if (x.v !== S.rx.v) S.rx = { v: x.v, n: x.n, got: {} };
           S.rx.got[x.i] = x.d;
           if (Object.keys(S.rx.got).length === S.rx.n && !S.rx.done) {
@@ -366,6 +375,40 @@
       }
       ui();
     }
+  }
+  let navving = false;
+  const urlOf = g => g === 'home' ? CFG.base : CFG.base + g + '/';
+  function go(g) { if (navving) return true; navving = true; ui(); setTimeout(() => { location.href = urlOf(g); }, 250); return true; }
+  function follow(x) {
+    if (navving) return true;
+    const ch = x.ch;
+    if (ch && typeof ch === 'object' && /^[a-z0-9]+$/.test(ch.g || '') && (!CHAL || CHAL.id !== ch.id)) {   // host started a challenge
+      SS('fcch', JSON.stringify({ id: String(ch.id).slice(0, 20), seed: +ch.seed || 1, g: ch.g }));
+      if (ch.g === CFG.game) { navving = true; ui(); setTimeout(() => location.reload(), 250); return true; }
+      return go(ch.g);
+    }
+    if (ch === 0 && CHAL) { SS('fcch', null); navving = true; setTimeout(() => location.reload(), 250); return true; }   // host ended the challenge
+    if (!CHAL && typeof x.g === 'string' && /^[a-z0-9]+$/.test(x.g) && x.g !== CFG.game && x.ch !== undefined) return go(x.g);
+    return false;
+  }
+
+  /* ---------- challenge: same questions for all (seeded in <head>), each plays alone, live ranking ---------- */
+  let myDoneAt = 0, lastCr = '';
+  function myScore() { let r = null; try { r = CFG.score ? CFG.score(G, window.FCNET) : null; } catch (e) { } return r && typeof r.s === 'number' ? r : null; }
+  function chTick() {
+    if (!CHAL || !S.room) return;
+    let r = myScore() || { s: 0, d: false };
+    if (r.d && !myDoneAt) { myDoneAt = Date.now(); S.doneS = r.s; }
+    if (myDoneAt) r = { s: S.doneS, d: true };
+    const cr = { id: CHAL.id, s: Math.round(r.s), d: myDoneAt ? 1 : 0, t: myDoneAt || 0, t0: CHAL.t || 0 };
+    const k = JSON.stringify(cr); if (k !== lastCr) { lastCr = k; S.room.presence({ cr }).catch(() => { }); }
+    ui();
+  }
+  function ranking() {
+    const rows = [], seen = new Set();
+    for (const p of S.peers) { const x = p.presence || {}; if (x.fc !== 1 || !x.cr || !CHAL || x.cr.id !== CHAL.id) continue; const nm = String(x.nm || 'لاعب').slice(0, 20); if (seen.has(nm + x.cid)) continue; seen.add(nm + x.cid); rows.push({ nm, s: +x.cr.s || 0, d: !!x.cr.d, t: +x.cr.t || 0, me: x.cid === S.cid }); }
+    rows.sort((a, b) => (b.s - a.s) || ((a.d ? a.t : 9e15) - (b.d ? b.t : 9e15)));
+    return rows;
   }
   function checkHost() { if (S.role === 'p' && Date.now() - S.hostSeen > 9000) ui(); }
 
@@ -411,6 +454,12 @@
   .bzl{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.bzl span{background:#ffe5e6;color:#a1161c;border-radius:999px;padding:4px 10px;font-size:13px;font-weight:700}
   .toast{position:fixed;left:50%;top:max(14px,env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483002;background:rgba(20,20,24,.92);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;direction:rtl;max-width:90vw;text-align:center}
   .bzpop{position:fixed;left:50%;top:max(60px,env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483000;background:#e5484d;color:#fff;padding:10px 18px;border-radius:14px;font-size:17px;font-weight:800;direction:rtl;box-shadow:0 6px 22px rgba(0,0,0,.3)}
+  .chb{position:fixed;left:50%;top:max(8px,env(safe-area-inset-top));transform:translateX(-50%);z-index:2147483000;width:min(360px,calc(100vw - 20px));background:rgba(20,20,24,.94);color:#fff;border-radius:16px;padding:10px 12px;direction:rtl;box-shadow:0 8px 28px rgba(0,0,0,.35);font-size:14px}
+  .chb.min{width:auto;padding:8px 14px;border:0;font:inherit;font-weight:700;cursor:pointer}
+  .cht{display:flex;align-items:center;gap:10px}.cht b{font-size:15px}.cht span{opacity:.85;font-size:13px}.cht button{margin-inline-start:auto;background:none;border:0;color:#fff;font-size:18px;cursor:pointer;padding:0 6px}
+  .chb .hint{font-size:12.5px;opacity:.75;margin-top:6px;line-height:1.5}
+  .rk{list-style:none;margin:8px 0 0;padding:0;max-height:46vh;overflow:auto}.rk li{display:flex;gap:8px;align-items:center;padding:6px 4px;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}.rk li.me{background:rgba(61,220,132,.15);border-radius:8px}.rk .pl{width:28px;text-align:center}.rk .n{flex:1}.rk b{font-variant-numeric:tabular-nums}.rk small{opacity:.7;width:16px}
+  .chb .fin{text-align:center;font-weight:700;margin-top:8px}
   ${CFG.uicss || ''}
   </style><div id="r"><div id="f"></div><div id="p"></div></div>`;
   const R = sh.getElementById('r'), F = sh.getElementById('f'), P = sh.getElementById('p');
@@ -430,21 +479,34 @@
       const hp = hostPeer(); const lost = !hp || Date.now() - S.hostSeen > 9000; const m = hostMetaNow();
       h += `<button class="fab" data-a="open"><span class="d ${lost ? 'warn' : 'on'}"></span>${lost ? 'ننتظر المضيف…' : 'غرفة ' + esc(S.code)}</button>`;
       const pos = (m.bz || []).findIndex(x => x.c === S.cid); const iBuzzed = pos >= 0 && m.ep === S.bep;
-      if (!CFG.nobuzz) h += `<button class="buzz ${iBuzzed ? 'done' : ''}" data-a="buzz" aria-label="جرس">${iBuzzed ? '#' + (pos + 1) : '🔔'}</button>`;
-      if (!S.mirror && !lost) h += `<div class="toast">متصل… ننتظر شاشة المضيف</div>`;
+      if (!CFG.nobuzz && !NOMIR) h += `<button class="buzz ${iBuzzed ? 'done' : ''}" data-a="buzz" aria-label="جرس">${iBuzzed ? '#' + (pos + 1) : '🔔'}</button>`;
+      if (navving) h += `<div class="toast">ننتقل مع المضيف…</div>`;
+      else if (CFG.home && !lost) h += `<div class="toast">متصل ✓ ننتظر المضيف يختار اللعبة</div>`;
+      else if (!NOMIR && !S.mirror && !lost) h += `<div class="toast">متصل… ننتظر شاشة المضيف</div>`;
       if ((m.bz || []).length) h += `<div class="bzpop">🔔 ${esc(nameOf(m.bz[0].c))}</div>`;
     }
     if (S.role === 'h' && S.bz.length) h += `<div class="bzpop">🔔 ${esc(nameOf(S.bz[0].c))}${S.bz.length > 1 ? ` <small style="opacity:.8;font-weight:500">ثم ${S.bz.slice(1, 4).map(x => esc(nameOf(x.c))).join('، ')}</small>` : ''}</div>`;
+    if (CHAL && inRoom) h += chBar();
     if (F.innerHTML !== h) F.innerHTML = h;
     // panel: re-render only when asked, or when nothing inside it is focused
     if (!S.open) { if (P.innerHTML) P.innerHTML = ''; return; }
     const foc = sh.activeElement && P.contains(sh.activeElement);
     if (force || !P.innerHTML || (!foc && S.role === 'h')) P.innerHTML = `<div class="bk" data-a="close"><div class="pn">${panel()}</div></div>`;
   }
+  const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+  function chBar() {
+    const rows = ranking(), me = rows.find(r => r.me), done = rows.filter(r => r.d).length, all = rows.length;
+    const fin = all > 0 && done === all, showRank = fin || (me && me.d);
+    if (S.chMin) return `<button class="chb min" data-a="chmin">🏁 ${me ? AR(me.s) : '٠'} · ${AR(done)}/${AR(all)}</button>`;
+    let h = `<div class="chb"><div class="cht"><b>🏁 تحدي</b><span>نقاطك ${AR(me ? me.s : 0)}</span><span>خلّصوا ${AR(done)}/${AR(all)}</span><button data-a="chmin" aria-label="صغّر">—</button></div>`;
+    if (showRank) h += `<ol class="rk">${rows.map((r, i) => `<li class="${r.me ? 'me' : ''}"><span class="pl">${fin ? ['🥇', '🥈', '🥉'][i] || AR(i + 1) : AR(i + 1)}</span><span class="n">${esc(r.nm)}</span><b>${AR(r.s)}</b><small>${r.d ? '✓' : '⏳'}</small></li>`).join('')}</ol>${fin ? '<div class="fin">🏆 خلص التحدي!</div>' : '<div class="fin">ننتظر الباقين يخلصون…</div>'}`;
+    else h += `<div class="hint">الكل عنده نفس الأسئلة. العب بروحك (الوضع الفردي، نفس الإعدادات)، والترتيب يطلع لما تخلصون.</div>`;
+    return h + `</div>`;
+  }
   function panel() {
     if (!S.room) {
       const last = (() => { try { const j = JSON.parse(LS('last') || 'null'); return j && Date.now() - j.at < 6 * 3600e3 ? j : null; } catch (e) { return null; } })();
-      return `<h2>🌐 العب أونلاين</h2><p class="sub">كل واحد يفتح اللعبة من تلفونه. واحد يسوي غرفة ويعطي الباقين الكود، وكل اللي يصير على شاشته يطلع عند الكل، والكل يقدر يجاوب من تلفونه.</p>
+      return `<h2>🌐 العب أونلاين</h2><p class="sub">كل واحد يفتح الموقع من تلفونه. واحد يسوي غرفة ويعطي الباقين الكود، وأي لعبة يفتحها المضيف تنفتح عند الكل.</p>
       <label>اسمك</label><input id="nm" maxlength="20" value="${esc(S.nm)}" placeholder="مثلاً: بوثاني">
       <button class="b" data-a="create">سوِّ غرفة (أنا المضيف)</button>
       <div class="or">أو ادخل غرفة موجودة</div>
@@ -459,16 +521,17 @@
     }
     if (S.role === 'h') {
       const ps = players();
-      return `<h2>غرفتك</h2><p class="sub">خل الباقين يفتحون نفس اللعبة ← 🌐 أونلاين ← يكتبون الكود:</p>
+      return `<h2>غرفتك</h2><p class="sub">خل الباقين يفتحون موقع تحدي الجمعة ← 🌐 أونلاين ← يكتبون الكود. أي لعبة تفتحها، الكل ينتقل معك.</p>
       <div class="big">${esc(S.code)}</div>
       <button class="b alt" data-a="invite">شارك الكود</button>
-      <label>مين يقدر يضغط على الشاشة؟</label>
+      ${NOMIR ? '' : `<label>مين يقدر يضغط على الشاشة؟</label>
       <div class="seg"><button data-a="ctl" data-v="all" class="${S.ctl === 'all' ? 'on' : ''}">الكل</button><button data-a="ctl" data-v="buzz" class="${S.ctl === 'buzz' ? 'on' : ''}">أول من يضغط الجرس</button><button data-a="ctl" data-v="host" class="${S.ctl === 'host' ? 'on' : ''}">أنا بس</button></div>
       <label>الجرس 🔔</label>
       <div class="bzl">${S.bz.map((x, i) => `<span>${i + 1}. ${esc(nameOf(x.c))}</span>`).join('') || '<small style="color:#888">ما أحد ضغط</small>'}</div>
-      <button class="b alt" data-a="bzreset">صفّر الجرس</button>
+      <button class="b alt" data-a="bzreset">صفّر الجرس</button>`}
       <label>اللاعبين (${ps.length})</label>
       <ul>${ps.map(p => { const x = p.presence; return `<li><span class="n">${esc(String(x.nm || 'لاعب').slice(0, 20))}${p.guest ? ' <small>ضيف</small>' : ''}</span>${S.ctl !== 'all' ? `<button data-a="allow" data-c="${esc(x.cid)}" class="${S.allow[x.cid] ? 'on' : ''}">${S.allow[x.cid] ? 'يتحكم ✓' : 'خله يتحكم'}</button>` : ''}</li>`; }).join('') || '<li><small>ننتظر اللاعبين…</small></li>'}</ul>
+      ${CHAL ? `<button class="b" data-a="chend">انهِ التحدي وارجعوا للعب العادي</button>` : CFG.score ? `<label>🏁 تحدي</label><p class="sub" style="margin:0">الكل يلعب نفس الأسئلة من جواله بروحه، وفي الأخير يطلع الترتيب.</p><button class="b" data-a="chstart">ابدأ تحدي في هاللعبة</button>` : ''}
       <button class="b ghost" data-a="leave">سكّر الغرفة</button>`;
     }
     const m = hostMetaNow(); const hp = hostPeer();
@@ -484,23 +547,28 @@
     switch (a) {
       case 'open': S.open = true; S.err = S.err === 'noroom' ? 'noroom' : ''; return ui(true);
       case 'close': S.open = false; return ui(true);
-      case 'create': { const code = String(1000 + Math.floor(Math.random() * 9000)); return enter(code, true); }
+      case 'create': { const code = String(1000 + Math.floor(RND() * 9000)); return enter(code, true); }
       case 'join': { const c = (R.querySelector('#code').value || '').replace(/[^0-9٠-٩]/g, '').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)); if (c.length !== 4) { S.err = 'nocode'; return ui(true); } return enter(c, false); }
       case 'rejoin': return enter(b.dataset.c, b.dataset.h === '1');
       case 'leave': S.open = false; return leave();
-      case 'ctl': S.ctl = b.dataset.v; pushMeta(); return ui(true);
+      case 'ctl': S.ctl = b.dataset.v; LS('ctl', S.ctl); pushMeta(); return ui(true);
       case 'allow': S.allow[b.dataset.c] = !S.allow[b.dataset.c]; pushMeta(); return ui(true);
       case 'bzreset': S.bz = []; S.ep++; pushMeta(); return ui(true);
       case 'invite': { const t = `تعال العب ${CFG.label || document.title} معي! افتح اللعبة ← 🌐 أونلاين ← الكود: ${S.code}`; try { if (navigator.share) { await navigator.share({ text: t }); return; } } catch (er) { } try { await navigator.clipboard.writeText(t); toast('انسخ الكود ✓'); } catch (er) { toast('الكود: ' + S.code); } return; }
       case 'rename': if (S.room) S.room.presence({ nm: S.nm }).catch(() => { }); toast('تم ✓'); return;
+      case 'chstart': { const ch = { id: RND().toString(36).slice(2, 9), seed: 1 + Math.floor(RND() * 2e9), g: CFG.game }; SS('fcch', JSON.stringify(ch)); if (S.room) await S.room.presence({ ch }).catch(() => { }); setTimeout(() => location.reload(), 300); return; }
+      case 'chend': { SS('fcch', null); if (S.room) await S.room.presence({ ch: 0 }).catch(() => { }); setTimeout(() => location.reload(), 300); return; }
+      case 'chmin': S.chMin = !S.chMin; return ui(true);
       case 'buzz': { const m = hostMetaNow(); S.bep = m.ep; sendAct({ k: 'b', e: m.ep }); b.classList.add('done'); return; }
     }
   });
   R.addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'code') { const j = R.querySelector('[data-a="join"]'); j && j.click(); } });
 
-  window.FCNET = { state: S, publish, leave, open() { S.open = true; ui(true); } };
+  const rprops = (el, key) => { if (!el) return undefined; const fk = Object.keys(el).find(k => k.startsWith('__reactFiber$') || k.startsWith('__reactInternalInstance$')); let f = fk && el[fk]; for (let i = 0; f && i < 25; i++, f = f.return) { const pr = f.memoizedProps; if (pr && typeof pr === 'object' && pr[key] !== undefined) return pr[key]; } return undefined; };
+  window.FCNET = { state: S, publish, leave, G, rprops, chal: CHAL, open() { S.open = true; ui(true); } };
   const extra = document.createElement('style'); extra.textContent = CFG.css || '';
-  function mount() { document.body.appendChild(hostEl); if (CFG.css) document.head.appendChild(extra); ui(); try { CFG.init && CFG.init(window.FCNET); } catch (e) { } }
+  function mount() { document.body.appendChild(hostEl); if (CFG.css) document.head.appendChild(extra); ui(); try { CFG.init && CFG.init(window.FCNET, G); } catch (e) { }
+    try { const j = JSON.parse(LS('last') || 'null'); if (j && j.code && Date.now() - j.at < 6 * 3600e3) enter(String(j.code), !!j.h); else if (CHAL) SS('fcch', null); } catch (e) { } }
   if (document.body) mount(); else document.addEventListener('DOMContentLoaded', mount);
   setInterval(() => { if (S.role === 'p') ui(); }, 3000);
 })();
