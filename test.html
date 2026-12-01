@@ -1,0 +1,23 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>فحص الأونلاين</title>
+<style>body{font:16px -apple-system,Tahoma,sans-serif;margin:16px;background:#f7f6f2;color:#111}h1{font-size:22px}li{margin:8px 0;padding:10px;border-radius:10px;background:#fff;direction:ltr;text-align:left;font:13px ui-monospace,Menlo,monospace;word-break:break-all}.ok{border-right:6px solid #2a9d4b}.bad{border-right:6px solid #d33}</style></head><body>
+<h1>فحص الأونلاين 🔧</h1><p>صوّر هالصفحة بعد ما تخلص (١٥ ثانية تقريباً).</p><ol id="o"></ol>
+<script>
+const B='https://friday-challenge-af23c-default-rtdb.asia-southeast1.firebasedatabase.app';
+const o=document.getElementById('o');const log=(ok,t)=>{const l=document.createElement('li');l.className=ok?'ok':'bad';l.textContent=(ok?'✅ ':'❌ ')+t;o.appendChild(l)};
+const id='diag'+Math.random().toString(36).slice(2,7), P=B+'/rooms/fc-diag/peers/'+id+'.json';
+(async()=>{
+ log(true,'page: '+location.href+' | ua: '+navigator.userAgent.slice(0,80));
+ try{const s=await (await fetch('fcnet.js',{cache:'no-store'})).text();log(/firebasedatabase/.test(s),'fcnet.js firebase build: '+/firebasedatabase/.test(s)+', fb-error-msgs: '+/join:fb-/.test(s)+', size '+s.length)}catch(e){log(false,'fcnet.js: '+e)}
+ try{const r=await fetch(B+'/.json?shallow=true');log(r.ok,'GET root: '+r.status+' '+(await r.text()).slice(0,120))}catch(e){log(false,'GET root failed: '+e)}
+ try{const r=await fetch(B+'/rooms.json?shallow=true');log(r.ok,'GET rooms: '+r.status+' '+(await r.text()).slice(0,120))}catch(e){log(false,'GET rooms failed: '+e)}
+ try{const r=await fetch(P,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({ts:{'.sv':'timestamp'}})});log(r.ok,'PATCH (write): '+r.status+' '+(await r.text()).slice(0,120))}catch(e){log(false,'PATCH failed: '+e)}
+ await new Promise(res=>{let done=false;const es=new EventSource(B+'/rooms/fc-diag/peers.json');
+  const fin=(ok,t)=>{if(done)return;done=true;log(ok,t);try{es.close()}catch(e){}res()};
+  es.addEventListener('put',e=>fin(true,'Stream: put received '+e.data.slice(0,80)));
+  es.addEventListener('cancel',e=>fin(false,'Stream: cancel (rules deny) '+e.data));
+  es.onerror=()=>{if(es.readyState===2)fin(false,'Stream: error, closed')};
+  setTimeout(()=>fin(false,'Stream: timeout 12s, state '+es.readyState),12000)});
+ try{const r=await fetch(P,{method:'DELETE'});log(r.ok,'DELETE: '+r.status)}catch(e){log(false,'DELETE failed: '+e)}
+ log(true,'انتهى الفحص');
+})();
+</script></body></html>
