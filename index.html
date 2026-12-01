@@ -1,3 +1,356 @@
-<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>تحدي الجمعة</title>
-<style>:root{color-scheme:dark}body{margin:0;background:#120d2e;color:#fff;font:17px/1.5 system-ui,"Segoe UI",Tahoma,sans-serif}main{max-width:720px;margin:auto;padding:28px 16px}h1{font-size:34px;margin:0 0 4px}p{color:#c9c0f2;margin:0 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}.g{display:flex;flex-direction:column;gap:6px;align-items:center;text-align:center;padding:18px 10px;border-radius:18px;background:#ffffff12;border:1px solid #ffffff22;color:inherit;text-decoration:none}.g span{font-size:38px}.g:hover{background:#ffffff20}</style></head>
-<body><main><h1>تحدي الجمعة</h1><p>افتح أي لعبة، واضغط «🌐 أونلاين» عشان تسوي غرفة أو تدخل بكود.</p><div class="grid"><a class="g" href="islamic/"><span>🕌</span><b>تحدي الأسئلة الإسلامية</b></a><a class="g" href="genius/"><span>🧠</span><b>تحدي العباقرة</b></a><a class="g" href="huroof/"><span>🔤</span><b>حروف</b></a><a class="g" href="tayeb/"><span>📼</span><b>تحدي جيلين</b></a><a class="g" href="travel/"><span>✈️</span><b>لا تتفلسف</b></a><a class="g" href="maison/"><span>🏠</span><b>لا تتفلسف · ميزون</b></a><a class="g" href="fakrmz/"><span>🧩</span><b>فكّ الرمز</b></a><a class="g" href="mnuana/"><span>🎭</span><b>منو أنا</b></a><a class="g" href="akinator/"><span>🔮</span><b>تتحداني أخمن</b></a><a class="g" href="memory/"><span>🃏</span><b>تحدي الذاكرة</b></a><a class="g" href="insan/"><span>🎁</span><b>إنسان حيوان جماد</b></a></div></main></body></html>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>تحدي الجمعة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700;900&family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: a grey studio table with four game cards standing on a 3D ring. Drag to turn the ring, tap the front card to flip it. Swiss print look: black, white, signal orange, mono labels, dot-matrix art. Single deliberate light look. */
+:root{
+  --studio:#e3e3e0; --studio2:#cfcfcb; --ink:#111111; --paper:#f7f6f2; --orange:#ea5530; --orange-deep:#c63f1d;
+  --grey:#7d7d78; --hair:rgba(17,17,17,.14);
+  --f-disp:'Alexandria','IBM Plex Sans Arabic',Tahoma,sans-serif;
+  --f-body:'IBM Plex Sans Arabic',Tahoma,'Segoe UI',sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,Consolas,monospace;
+  --cw:min(300px,72vw); --ch:calc(var(--cw) * 1.38);
+  color-scheme:light;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%}
+body{margin:0;min-height:100%;background:radial-gradient(120% 80% at 50% 40%,#f1f1ee 0%,var(--studio) 55%,var(--studio2) 100%);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;overflow-x:hidden}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+:focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+main{max-width:1100px;margin:0 auto;padding-block:22px 36px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:10px}
+
+/* header */
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;border-bottom:1.5px solid var(--ink);padding-bottom:12px}
+.mono{font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.14em;direction:ltr;unicode-bidi:isolate}
+h1{margin:4px 0 0;font-family:var(--f-disp);font-weight:900;font-size:clamp(48px,11vw,104px);line-height:.95;letter-spacing:-.01em}
+h1 em{font-style:normal;color:var(--orange)}
+.meta{display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:left}
+.fri{font-weight:700;font-size:15px;background:var(--ink);color:var(--paper);padding:6px 14px;border-radius:999px}
+.fri b{color:var(--orange);font-variant-numeric:tabular-nums}
+
+/* 3D stage */
+.stage{position:relative;height:calc(var(--ch) + 110px);perspective:1500px;perspective-origin:50% 35%;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;margin-top:6px}
+.stage.drag{cursor:grabbing}
+.floor{position:absolute;left:50%;bottom:22px;width:calc(var(--cw) * 2.6);max-width:96vw;height:60px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.28),transparent);filter:blur(4px)}
+.ring{position:absolute;left:50%;top:40px;width:0;height:0;transform-style:preserve-3d}
+.card{position:absolute;left:calc(var(--cw) / -2);top:0;width:var(--cw);height:var(--ch);transform-style:preserve-3d}
+.flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.8,.2,1.1)}
+.card.flipped .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:flex;flex-direction:column;padding:18px 18px 16px;
+  box-shadow:0 1px 0 rgba(255,255,255,.4) inset,0 30px 50px -18px rgba(0,0,0,.45)}
+.back{transform:rotateY(180deg)}
+.t-black{background:#121212;color:#f3f2ee;--rule:rgba(255,255,255,.16);--accent:var(--orange);--dim:#8a8a85}
+.t-orange{background:var(--orange);color:#fff;--rule:rgba(255,255,255,.35);--accent:#111;--dim:rgba(255,255,255,.75)}
+.t-white{background:var(--paper);color:#111;--rule:rgba(17,17,17,.15);--accent:var(--orange);--dim:#6f6f6a}
+.shade{position:absolute;inset:0;border-radius:18px;background:#000;opacity:0;pointer-events:none;transition:opacity .2s}
+
+.fhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1px solid var(--rule)}
+.fhead .mono{color:var(--dim)}
+.fhead .n{font-family:var(--f-mono);font-weight:700;font-size:13px;color:var(--accent);direction:ltr;unicode-bidi:isolate}
+.art{flex:1;min-height:0;display:grid;place-items:center;padding:10px 0}
+.art svg{width:72%;max-width:190px;height:auto;display:block}
+.ftitle{margin:0;font-family:var(--f-disp);font-weight:900;font-size:calc(var(--cw) * .118);line-height:1.08;text-wrap:balance}
+.frow{display:flex;justify-content:space-between;align-items:flex-end;gap:10px;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+.stat{display:flex;flex-direction:column;gap:0}
+.stat .mono{font-size:10px;color:var(--dim)}
+.stat b{font-family:var(--f-mono);font-size:20px;font-weight:700;line-height:1.2;direction:ltr;text-align:right}
+.tap{font-family:var(--f-mono);font-size:10.5px;letter-spacing:.12em;color:var(--dim);direction:ltr}
+
+.back h3{margin:12px 0 6px;font-family:var(--f-disp);font-weight:700;font-size:calc(var(--cw) * .085);line-height:1.15}
+.back p{margin:0;font-size:14.5px;line-height:1.7;opacity:.92}
+.specs{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column}
+.specs li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--rule);font-size:14px}
+.specs li span:first-child{color:var(--dim)}
+.specs li span:last-child{font-weight:700}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:12px;background:var(--accent);color:#fff;text-decoration:none;font-family:var(--f-disp);font-weight:700;font-size:18px}
+.t-orange .go{background:#111}
+.golist{margin-top:auto;display:flex;flex-direction:column;gap:8px}.golist .go{margin-top:0;padding:10px 14px;font-size:16px}
+.go svg{width:22px;height:22px}
+.paused-badge{position:absolute;top:52px;left:14px;z-index:2;font-family:var(--f-disp);font-weight:700;font-size:13px;background:var(--ink);color:#fff;padding:5px 12px;border-radius:999px;transform:rotate(-4deg);box-shadow:0 6px 14px -6px rgba(0,0,0,.5)}
+.paused-badge::before{content:'⏸ '}
+.card.paused .front .art,.card.paused .front .ftitle{opacity:.45}
+.go.off{background:transparent!important;color:inherit;border:1.5px dashed var(--rule);opacity:.8;cursor:not-allowed;justify-content:center}
+.names button.paused{opacity:.55;border-style:dashed}
+.names button.paused.on{opacity:1}
+
+/* controls */
+.ctrl{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.arrow{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;background:transparent}
+.arrow:hover{background:var(--ink);color:var(--paper)}
+.arrow svg{width:20px;height:20px}
+.dots{display:flex;gap:6px;direction:ltr}
+.dots button{width:10px;height:10px;border-radius:999px;background:var(--hair);transition:width .3s,background .3s}
+.dots button.on{width:30px;background:var(--orange)}
+.stage{overflow-x:clip}
+.names{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px auto 0;max-width:640px}
+.names button{padding:8px 14px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--f-disp);font-weight:700;font-size:15px;transition:background .2s,color .2s}
+.names button.on{background:var(--orange);border-color:var(--orange);color:#fff}
+.shuffle{display:inline-flex;align-items:center;gap:8px;padding:12px 20px;border-radius:999px;background:var(--orange);color:#fff;font-family:var(--f-disp);font-weight:700;font-size:16px;box-shadow:0 10px 24px -8px rgba(234,85,48,.6)}
+.shuffle:hover{background:var(--orange-deep)}
+.shuffle svg{width:18px;height:18px}
+.shuffle[disabled]{opacity:.6;cursor:wait}
+.now{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1.5px solid var(--ink);padding-top:10px;margin-top:6px;flex-wrap:wrap}
+.now strong{font-family:var(--f-disp);font-weight:700;font-size:clamp(20px,3.4vw,28px)}
+.hint{color:var(--grey);font-size:13.5px}
+@media (prefers-reduced-motion:reduce){.flip{transition:none}}
+</style>
+
+<main>
+  <header class="top">
+    <div>
+      <span class="mono">FRIDAY CHALLENGE — 11 GAMES</span>
+      <h1>تحدي <em>الجمعة</em></h1>
+    </div>
+    <div class="meta">
+      <span class="fri" id="fri"></span>
+      <span class="mono" style="color:var(--grey)">DRAG · TAP · PLAY</span>
+      <span class="mono" style="color:var(--accent);font-weight:700">BY BU THANI</span>
+    </div>
+  </header>
+
+  <section class="stage" id="stage" aria-label="بطاقات الألعاب، اسحب للتدوير">
+    <div class="floor"></div>
+    <div class="ring" id="ring"></div>
+  </section>
+
+  <div class="ctrl">
+    <button class="arrow" id="prev" aria-label="البطاقة السابقة"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+    <div class="dots" id="dots" role="tablist"></div>
+    <button class="arrow" id="next" aria-label="البطاقة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="shuffle" id="shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>خلّ الحظ يختار</button>
+  </div>
+
+  <div class="names" id="names"></div>
+
+  <div class="now"><strong id="nowName"></strong><span class="hint">اسحب البطاقات يمين ويسار، واضغط البطاقة الأمامية لتقلبها.</span></div>
+</main>
+
+<script>
+document.documentElement.lang='ar';
+document.documentElement.dir='rtl';
+
+const GAMES = [
+  {theme:'t-black', code:'QUIZ', name:'تحدي الأسئلة الإسلامية', short:'الأسئلة الإسلامية',
+   desc:'مواجهة في القرآن والسيرة والأنبياء والصحابة. كل لاعب يقرأ السؤال على خصمه والوقت يركض.',
+   stats:[['PLAYERS','1–2'],['Q','60+']], specs:[['اللاعبون','اثنان أو فردي'],['الوقت','٥ إلى ١٥ ثانية للسؤال'],['المواضيع','٧ أقسام']],
+   url:'./islamic/', art:'crescent'},
+  {theme:'t-orange', code:'GENIUS', name:'تحدي العباقرة', short:'العباقرة',
+   desc:'برنامج مسابقات على شاشة وحدة بين فريقين: أوجد الفروق، الشيء المفقود، الشكل المختلف، فك الرموز، وتحدي الألوان.',
+   stats:[['TEAMS','2'],['ROUNDS','5']], specs:[['اللاعبون','فريقان مع مقدّم'],['الشاشة','تلفزيون أو لابتوب'],['الجولات','خمس جولات']],
+   url:'./genius/', art:'bulb'},
+  {theme:'t-white', code:'MEMORY', name:'تحدي الذاكرة', short:'الذاكرة',
+   desc:'لوحة أشكال وألوان وأرقام أو صورة تظهر عشر ثوانٍ بس، وبعدها أسئلة عن كل تفصيلة. المستوى يصعب كل ما نجحت.',
+   stats:[['SHOW','10s'],['LEVELS','4']], specs:[['اللاعبون','فردي'],['وقت الحفظ','١٠ ثوانٍ'],['الأنواع','الصور والأشكال']],
+   url:'./memory/', art:'grid'},
+  {theme:'t-black', code:'NO-PHILO', name:'لا تتفلسف', short:'لا تتفلسف',
+   desc:'لوحة أسئلة من ١٠٠ إلى ٥٠٠ نقطة. اختار نسخة السفر أو نسخة ميزون للمعلومات العامة.',
+   stats:[['TEAMS','1–3'],['EDITIONS','2']], specs:[['اللاعبون','بروحك أو فريقين أو ثلاثة'],['المساعدات','اتصال، دبل، خيارات']],
+   url:'./travel/', art:'plane',
+   links:[['✈ نسخة السفر','./travel/'],['نسخة ميزون','./maison/']]},
+  {theme:'t-orange', code:'TAYEB', name:'منو أطيب الطيبين؟', short:'أطيب الطيبين',
+   desc:'تعرف علوم الأوّلين؟ أسئلة عن كلمات البحر والنخل، أمثال الأوّلين، الخراريف، وسنع المجلس والقهوة.',
+   stats:[['TEAMS','1–2'],['Q','40']], specs:[['الأقسام','كلمات، أمثال، خراريف، سنع'],['اللعب','بروحك أو فريقين'],['الجوال','جهاز واحد']],
+   url:'./tayeb/', art:'dallah'},
+  {theme:'t-white', code:'WHO-AM-I', name:'منو أنا؟', short:'منو أنا',
+   desc:'الكل يشوف الشخصية إلا اللي عليه الدور. اسأل، خمّن، أو وصّف لربعك بدون الكلمات الممنوعة. ممثلين، لاعبين، وشخصيات كرتون.',
+   stats:[['PLAYERS','1–12'],['MODES','6']], specs:[['الأوضاع','اللمة، الفرق، السرعة، جيل ضد جيل، ممنوع تقول، تحدي فردي'],['اللاعبون','بروحك، أو لين ١٢ لاعب، أو ٢–٤ فرق'],['الجوال','جهاز واحد']],
+   url:'./mnuana/', art:'who'},
+  {theme:'t-black', code:'HUROOF', name:'حروف', short:'حروف',
+   desc:'لوحة خلايا سداسية فيها حروف. اختار حرف، وأول فريق يضغط الجرس ويجاوب صح يلوّن الخلية. الأخضر يوصل فوق بتحت، والأحمر يمين بيسار.',
+   stats:[['TEAMS','2'],['Q','149']], specs:[['الفرق','أخضر ضد أحمر'],['المقدم','يعتمد الإجابات'],['العرض','جوال أو شاشة عريضة']],
+   url:'./huroof/', art:'hex'},
+  {theme:'t-orange', code:'NAME-ANIMAL', name:'إنسان حيوان جماد', short:'إنسان حيوان جماد',
+   desc:'النظام يطلع لك حرف، وأنت تسابق العدّاد: إنسان، حيوان، نبات، جماد، بلاد وأكثر. الكلمات باللهجة الإماراتية مقبولة.',
+   stats:[['MODES','4'],['LETTERS','28']], specs:[['الأوضاع','كلاسيكي، البقاء، تحدي ٢٨ حرف، أنا أختار الحرف'],['المستوى','من سهل ٩٠ ثانية لين مستحيل ٣٠'],['اللعب','بروحك أو مع ربعك']],
+   url:'./insan/', art:'box'},
+  {theme:'t-white', code:'MIND-READ', name:'تتحداني أخمن؟', short:'تتحداني أخمن',
+   desc:'فكّر في أي شخصية: خليجية، عربية، عالمية أو كرتونية. الحكيم يسألك وإنت تجاوب بصراحة، وهو يخمّن منو في بالك.',
+   stats:[['PLAYERS','1'],['CHARS','500']], specs:[['الفكرة','الحكيم يقرا أفكارك'],['الشخصيات','ممثلين، مغنين، لاعبين، كرتون'],['الجوال','جهاز واحد']],
+   url:'./akinator/', art:'orb'},
+  {theme:'t-black', code:'REBUS', name:'فكّ الرمز', short:'فكّ الرمز',
+   desc:'صورتين أو ثلاث، انطقها واجمعها واكتشف الكلمة أو المثل أو الشخصية المخفية. فيه مكس عربي × إنجليزي، أمثال إماراتية، ومناطق الإمارات.',
+   stats:[['PUZZLES','400+'],['MODES','6']], specs:[['الأوضاع','فردي، فرق، BUZZ، سرعة، يومي، مقدّم'],['الأقسام','١٥ قسم'],['الجديد','٥٠ لغز يومياً']],
+   url:'./fakrmz/', art:'rebus'},
+  {theme:'t-orange', code:'CODE-25', name:'CODE 25 · الشفرة ٢٥', short:'الشفرة ٢٥',
+   desc:'لوحة ٢٥ كلمة وفريقين: العنابي والسماوي. القائد يعطي تلميحة بكلمة ورقم، والمخمّنين يكشفون كلماتهم ويتجنبون القاتل.',
+   stats:[['TEAMS','2'],['PUZZLES','200+']], specs:[['الأوضاع','محلي، ضد الذكاء، تعاوني، يومي، أونلاين'],['اللغة','عربي وإنجليزي ونسخة خليجية'],['الجديد','٥٠ لغز يومياً']],
+   url:'https://claude.ai/artifact/2cNqKtLytyRwwro7xx5vmZ', art:'code25'}
+];
+
+/* dot-matrix art: 1 = dot, 2 = accent dot */
+const ART = {
+  crescent:['000011100','000110000','001100000','011000020','011000222','011000020','001100000','000110000','000011100'],
+  bulb:    ['000111000','001111100','011111110','011121110','011212110','001111100','000111000','000111000','000222000'],
+  grid:    ['111020111','111222111','111020111','000000000','222010222','222111222','000010000','111000111','111000111'],
+  plane:   ['000020000','000222000','000121000','011111110','111111111','000111000','000111000','001111100','000101000'],
+  cat:     ['100000001','110000011','111111111','112111211','111111111','111121111','011111110','001111100','000000000'],
+  dallah:  ['000020000','000111000','000010000','001111100','011111112','011111120','011111100','001111100','011111110'],
+  who:     ['001111100','011000110','000000110','000001100','000011000','000110000','000110000','000000000','000220000'],
+  hex:     ['000111000','001111100','011121110','111222111','112222211','111222111','011121110','001111100','000111000'],
+  box:     ['002000200','000202000','000020000','111121111','222222222','111121111','111121111','111121111','111121111'],
+  rebus:   ['000000000','111000222','111020222','111222222','111020222','000000000','002222200','000020000','000020000'],
+  code25:  ['110220110','110220110','000000000','220110220','220120220','000000000','110220110','110220110','000000000'],
+  orb:     ['000222000','002222200','022212220','022222220','002222200','000111000','000010000','000010000','001111100']
+};
+function dotArt(key){
+  const rows = ART[key], n = rows.length, s = 100/n; let c = '';
+  rows.forEach((r,y)=>[...r].forEach((v,x)=>{
+    const cx=(x+.5)*s, cy=(y+.5)*s;
+    c += v==='0' ? `<circle cx="${cx}" cy="${cy}" r="${s*.12}" fill="currentColor" opacity=".18"/>`
+                 : `<circle cx="${cx}" cy="${cy}" r="${s*.36}" fill="${v==='2'?'var(--accent)':'currentColor'}"/>`;
+  }));
+  return `<svg viewBox="0 0 100 100" aria-hidden="true">${c}</svg>`;
+}
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const AR = n => String(n).replace(/\d/g, d => '٠١٢٣٤٥٦٧٨٩'[d]);
+const GO = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+
+const ring = document.getElementById('ring'), stage = document.getElementById('stage'), dots = document.getElementById('dots');
+const N = GAMES.length, STEP = 360 / N;
+ring.innerHTML = GAMES.map((g,i)=>`<div class="card${g.paused?' paused':''}" data-i="${i}">
+  <div class="flip">
+    <div class="face front ${g.theme}">
+      <div class="fhead"><span class="mono">${g.code}</span><span class="n">${String(i+1).padStart(2,'0')} / ${String(N).padStart(2,'0')}</span></div>
+      ${g.paused?'<span class="paused-badge">موقفة حالياً</span>':''}<div class="art">${dotArt(g.art)}</div>
+      <h2 class="ftitle">${esc(g.name)}</h2>
+      <div class="frow">
+        ${g.stats.map(([k,v])=>`<div class="stat"><span class="mono">${k}</span><b>${v}</b></div>`).join('')}
+        <span class="tap">TAP ↻</span>
+      </div>
+      <div class="shade"></div>
+    </div>
+    <div class="face back ${g.theme}">
+      <div class="fhead"><span class="mono">${g.code} — INFO</span><span class="n">${String(i+1).padStart(2,'0')}</span></div>
+      <h3>${esc(g.name)}</h3>
+      <p>${esc(g.desc)}</p>
+      <ul class="specs">${g.specs.map(([k,v])=>`<li><span>${esc(k)}</span><span>${esc(v)}</span></li>`).join('')}</ul>
+      ${g.paused?`<div class="go off" aria-disabled="true"><span>⏸ موقفة حالياً، ترجع قريب</span></div>`:g.links?`<div class="golist">${g.links.map(([l,u])=>`<a class="go" href="${esc(u)}"${/^https?:/.test(u)?' target="_blank" rel="noopener"':''}><span>${esc(l)}</span>${GO}</a>`).join('')}</div>`:`<a class="go" href="${esc(g.url)}"${/^https?:/.test(g.url)?' target="_blank" rel="noopener"':''}><span>العب الآن</span>${GO}</a>`}
+      <div class="shade"></div>
+    </div>
+  </div>
+</div>`).join('');
+dots.innerHTML = GAMES.map((g,i)=>`<button role="tab" aria-label="${esc(g.name)}" data-i="${i}"></button>`).join('');
+const cards = [...ring.children];
+
+/* ring geometry */
+let angle = 0, target = 0, vel = 0, dragging = false, idle = 0;
+function radius(){ return cards[0].offsetWidth / (2 * Math.tan(Math.PI / N)) * 1.45; }
+const norm = a => ((a % 360) + 540) % 360 - 180;
+const frontIndex = () => ((Math.round(-angle / STEP) % N) + N) % N;
+
+function layout(){
+  const R = radius();
+  ring.style.top = '40px';
+  cards.forEach((c,i)=>{ c.style.transform = `rotateY(${i*STEP}deg) translateZ(${R}px)`; });
+}
+function draw(){
+  const R = radius();
+  ring.style.transform = `translateZ(${-R}px) rotateX(-7deg) rotateY(${angle}deg)`;
+  const f = frontIndex();
+  cards.forEach((c,i)=>{
+    const rel = Math.abs(norm(i*STEP + angle));          // 0 = facing us
+    c.querySelectorAll('.shade').forEach(s => s.style.opacity = Math.min(.55, rel/180*.75).toFixed(3));
+    c.style.pointerEvents = rel < 100 ? 'auto' : 'none';
+    if(i !== f && c.classList.contains('flipped') && rel > 30) c.classList.remove('flipped');
+  });
+  [...dots.children].forEach((d,i)=>d.classList.toggle('on', i===f));
+  [...document.getElementById('names').children].forEach((d,i)=>d.classList.toggle('on', i===f));
+  document.getElementById('nowName').textContent = GAMES[f].name + (GAMES[f].paused ? ' (موقفة حالياً)' : '');
+}
+function tick(){
+  if(!dragging){
+    if(Math.abs(vel) > .05){ target += vel; vel *= .92; if(Math.abs(vel) <= .05){ target = Math.round(target/STEP)*STEP; } }
+    angle += (target - angle) * .14;
+    if(Math.abs(target-angle) < .01) angle = target;
+  }
+  draw(); requestAnimationFrame(tick);
+}
+function goTo(i){ // shortest turn to card i
+  const want = -i*STEP, d = norm(want - target); vel = 0; target += d;
+}
+window.addEventListener('resize', layout);
+layout(); draw(); requestAnimationFrame(tick);
+
+/* drag */
+let sx=0, sa=0, moved=0, lx=0, lt=0;
+stage.addEventListener('pointerdown', e=>{
+  if(e.target.closest('a')) return;
+  dragging = true; moved = 0; sx = lx = e.clientX; lt = performance.now(); sa = angle; vel = 0; target = angle;
+  stage.classList.add('drag'); stage.setPointerCapture(e.pointerId);
+});
+stage.addEventListener('pointermove', e=>{
+  if(!dragging) return;
+  const dx = e.clientX - sx; moved = Math.max(moved, Math.abs(dx));
+  angle = target = sa + dx * 0.32;
+  const now = performance.now(); vel = (e.clientX - lx) * 0.32 / Math.max(8, now - lt) * 16; lx = e.clientX; lt = now;
+});
+function release(e){
+  if(!dragging) return;
+  dragging = false; stage.classList.remove('drag');
+  if(moved < 6){ // a tap
+    vel = 0;
+    const el = document.elementFromPoint(e.clientX, e.clientY);
+    const card = el && el.closest('.card');
+    if(card){ const i = +card.dataset.i; if(i === frontIndex()) card.classList.toggle('flipped'); else goTo(i); }
+    target = Math.round(target/STEP)*STEP; return;
+  }
+  if(Math.abs(vel) < 1.2){ vel = 0; target = Math.round(angle/STEP)*STEP; }
+}
+stage.addEventListener('pointerup', release);
+stage.addEventListener('pointercancel', e=>{ dragging=false; stage.classList.remove('drag'); target=Math.round(angle/STEP)*STEP; });
+
+/* buttons + keys */
+document.getElementById('next').onclick = ()=>{ vel=0; target = Math.round(target/STEP)*STEP - STEP; };
+document.getElementById('prev').onclick = ()=>{ vel=0; target = Math.round(target/STEP)*STEP + STEP; };
+dots.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) goTo(+b.dataset.i); });
+const namesEl = document.getElementById('names');
+namesEl.innerHTML = GAMES.map((g,i)=>`<button data-i="${i}"${g.paused?' class="paused" title="موقفة حالياً"':''}>${esc(g.short||g.name)}${g.paused?' ⏸':''}</button>`).join('');
+namesEl.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) goTo(+b.dataset.i); });
+document.addEventListener('keydown', e=>{
+  if(e.key==='ArrowLeft') document.getElementById('next').click();
+  if(e.key==='ArrowRight') document.getElementById('prev').click();
+  if(e.key===' '||e.key==='Enter'){ if(document.activeElement===document.body){ e.preventDefault(); cards[frontIndex()].classList.toggle('flipped'); } }
+});
+
+/* sound */
+let ac=null;
+function tone(f,d,v=.08,type='square',at=0){
+  try{ ac = ac || new (window.AudioContext||window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume();
+    const t=ac.currentTime+at,o=ac.createOscillator(),g=ac.createGain(); o.type=type; o.frequency.value=f;
+    g.gain.setValueAtTime(.0001,t); g.gain.exponentialRampToValueAtTime(v,t+.01); g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    o.connect(g).connect(ac.destination); o.start(t); o.stop(t+d+.05);
+  }catch(e){}
+}
+
+/* lucky spin: several full turns, then flip the chosen card */
+const shuffleBtn = document.getElementById('shuffle');
+shuffleBtn.onclick = ()=>{
+  shuffleBtn.disabled = true; cards.forEach(c=>c.classList.remove('flipped'));
+  const live = GAMES.map((g,i)=>g.paused?-1:i).filter(i=>i>=0);
+  const pick = live[Math.floor(Math.random()*live.length)];
+  const base = Math.round(target/STEP)*STEP, want = -pick*STEP;
+  const final = base - 360*3 + norm(want - base) - (norm(want-base) > 0 ? 360 : 0);
+  vel = 0; target = final;
+  let last = frontIndex();
+  const watch = setInterval(()=>{
+    const f = frontIndex(); if(f!==last){ last=f; tone(420+f*80,.05); }
+    if(Math.abs(target-angle) < .5){
+      clearInterval(watch);
+      [523,659,784,1046].forEach((fr,j)=>tone(fr,.3,.1,'triangle',j*.1));
+      setTimeout(()=>cards[pick].classList.add('flipped'), 150);
+      shuffleBtn.disabled = false;
+    }
+  }, 30);
+};
+
+/* days until Friday */
+(function(){
+  const left = (5 - new Date().getDay() + 7) % 7;
+  document.getElementById('fri').innerHTML = left === 0 ? '<b>اليوم</b> الجمعة' : left === 1 ? 'الجمعة <b>بكرة</b>' : `باقي <b>${AR(left)}</b> أيام على الجمعة`;
+})();
+</script>
+
+</body></html>

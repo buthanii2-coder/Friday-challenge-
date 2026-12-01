@@ -292,7 +292,7 @@
         fns.forEach(f => { try { f({ peers, joined, left }); } catch (e) { } });
       };
       const beat = () => req('/' + cid, 'PATCH', { ts: { '.sv': 'timestamp' } }).catch(() => { });
-      await beat();
+      await req('/' + cid, 'PATCH', { ts: { '.sv': 'timestamp' } }).catch(e => { throw (e && e.code) ? e : { code: 'net' }; });
       await new Promise((res, rej) => {
         let ok = false; es = new EventSource(root + '.json');
         const on = merge => e => { try { const d = JSON.parse(e.data); setAt(d.path, d.data, merge); } catch (x) { } if (!ok) { ok = true; res(); } emit(); };
@@ -318,7 +318,7 @@
   async function cap() { if (S.rcap) return S.rcap; if (FB && typeof EventSource === 'function') return (S.rcap = Object.assign(fbCap(FB), { fb: 1 })); try { S.rcap = window.claude && window.claude.use ? await window.claude.use('room') : null; } catch (e) { S.rcap = null; } return S.rcap; }
   async function joinAny(rc, name) {
     try { return await rc.join(name); }
-    catch (e) { if (!FB || rc.fb !== 1) throw e; S.rcap = null; let r = null; try { r = window.claude && window.claude.use ? await window.claude.use('room') : null; } catch (x) { } if (!r) { S.err = 'noroom'; throw { code: 'noroom' }; } S.rcap = r; return await r.join(name); }
+    catch (e) { if (!FB || rc.fb !== 1) throw e; if (!(window.claude && window.claude.use)) throw { code: 'fb-' + (e && e.code || 'x') }; S.rcap = null; let r = null; try { r = window.claude && window.claude.use ? await window.claude.use('room') : null; } catch (x) { } if (!r) { S.err = 'noroom'; throw { code: 'noroom' }; } S.rcap = r; return await r.join(name); }
   }
   async function enter(code, asHost) {
     S.err = ''; ui(true);
@@ -451,8 +451,10 @@
       <input id="code" class="code" inputmode="numeric" maxlength="4" placeholder="0000">
       <button class="b alt" data-a="join">دخول</button>
       ${last ? `<button class="b alt" data-a="rejoin" data-c="${esc(last.code)}" data-h="${last.h}">ارجع لغرفة ${esc(last.code)}${last.h ? ' كمضيف' : ''}</button>` : ''}
+      ${/^join:fb-(http40[13]|denied)/.test(S.err) ? `<div class="err">قاعدة البيانات رافضة الاتصال. في Firebase افتح Realtime Database ← Rules وحط: {"rules":{"rooms":{".read":true,".write":true}}} واضغط Publish. (${S.err.slice(8)})</div>` : ''}
+      ${/^join:fb-/.test(S.err) && !/^join:fb-(http40[13]|denied)/.test(S.err) ? `<div class="err">ما قدرنا نوصل للسيرفر، تأكد من النت وجرب مرة ثانية. (${S.err.slice(8)})</div>` : ''}
       ${S.err === 'noroom' ? `<div class="err">الأونلاين يشتغل لما تفتح اللعبة من رابطها في Claude وأنت مسجّل دخول، وصاحب اللعبة لازم يكون ضافك (Share ← دعوة بالإيميل). من رابط عام أو بدون تسجيل ما يقدر يتصل.</div>` : ''}
-      ${S.err.startsWith('join') ? `<div class="err">ما قدرنا ندخل الغرفة (${esc(S.err.slice(5)) || 'خطأ'}). جرّب مرة ثانية.</div>` : ''}
+      ${S.err.startsWith('join') && !S.err.startsWith('join:fb-') ? `<div class="err">ما قدرنا ندخل الغرفة (${esc(S.err.slice(5)) || 'خطأ'}). جرّب مرة ثانية.</div>` : ''}
       ${S.err === 'nocode' ? `<div class="err">اكتب كود من ٤ أرقام.</div>` : ''}`;
     }
     if (S.role === 'h') {
