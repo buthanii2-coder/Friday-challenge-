@@ -1,0 +1,492 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>لا تتفلسف</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=IBM+Plex+Mono:wght@500;700&display=swap">
+<style>
+/* Layout: airport departure-board. Navy board, amber split-flap tiles, teams docked at the bottom like gates. */
+:root{
+  --night:#0C1626;     /* page ground */
+  --panel:#13223A;     /* bars, cards */
+  --flap:#1B2E4C;      /* tile face */
+  --seam:#0A1322;      /* split-flap seam */
+  --amber:#F4B53F;     /* departure-board amber */
+  --paper:#E8EEF6;     /* text */
+  --muted:#8597B2;     /* secondary text */
+  --line:#24395C;      /* borders */
+  --go:#38D39F;        /* correct */
+  --stop:#FF6E5E;      /* wrong / end */
+  --f-display:"Lalezar","IBM Plex Sans Arabic",system-ui,sans-serif;
+  --f-body:"IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+html,body{height:100%}
+body{background:var(--night);color:var(--paper);font-family:var(--f-body);font-size:16px;-webkit-tap-highlight-color:transparent}
+*{box-sizing:border-box}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+#app{height:100%;display:flex;flex-direction:column;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-block:10px;gap:10px;direction:rtl}
+
+/* bars */
+.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.brand{display:flex;align-items:baseline;gap:10px}
+.logo{font-family:var(--f-display);font-size:34px;color:var(--amber);line-height:1}
+.flt{font-family:var(--f-mono);font-size:12px;color:var(--muted);letter-spacing:.08em;direction:ltr}
+.turn{display:flex;align-items:center;gap:8px;font-size:clamp(16px,2vw,21px)}
+.turn b{color:var(--amber)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--go);animation:blink 1.2s infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dot{animation:none}}
+.btn{border:1px solid var(--line);border-radius:9px;padding:8px 14px;font-weight:600;font-size:14px;background:var(--flap)}
+.btn:hover{border-color:var(--muted)}
+.btn.warn{border-color:var(--stop);color:var(--stop)}
+.btn.primary{background:var(--amber);color:var(--night);border-color:var(--amber);font-size:17px;padding:12px 26px}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* board */
+.board{flex:1;min-height:0;display:grid;grid-auto-flow:column;gap:8px}
+.col{display:contents}
+.ch{background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:9px 6px;text-align:center;min-width:0}
+.tag{font-family:var(--f-mono);font-size:13px;color:var(--amber);letter-spacing:.12em;display:block;direction:ltr}
+.cn{font-weight:700;font-size:clamp(15px,2.3vw,25px);display:block;line-height:1.3;text-wrap:balance}
+.tile{position:relative;background:var(--flap);border-radius:7px;color:var(--amber);font-family:var(--f-mono);font-weight:700;font-size:clamp(15px,2.6vw,30px);display:grid;place-items:center;overflow:hidden;box-shadow:inset 0 -3px 0 var(--seam);transition:transform .12s}
+.tile::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--seam)}
+button.tile:hover{transform:translateY(-2px)}
+.tile.done{background:transparent;border:1px dashed var(--line);box-shadow:none;color:var(--muted);font-size:clamp(14px,2vw,22px)}
+.tile.done::after{display:none}
+
+/* teams */
+.teams{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}
+.team{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-width:0}
+.team.on{border-color:var(--amber);box-shadow:0 0 0 1px var(--amber)}
+.av{font-size:30px;line-height:1;width:46px;height:46px;border-radius:50%;background:var(--flap);display:grid;place-items:center;flex:none}
+.tinfo{min-width:0;flex:1}
+.tname{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.score{font-family:var(--f-mono);font-size:22px;color:var(--amber);font-variant-numeric:tabular-nums}
+.pips{display:flex;gap:4px;margin-top:2px}
+.pip{font-size:11px;border:1px solid var(--line);border-radius:5px;padding:0 5px;color:var(--paper)}
+.pip.used{opacity:.3;text-decoration:line-through}
+.adj{display:flex;flex-direction:column;gap:4px}
+.adj button{width:30px;height:24px;border-radius:6px;background:var(--flap);border:1px solid var(--line);font-family:var(--f-mono);font-size:14px}
+
+/* question */
+.qmeta{display:flex;align-items:center;gap:8px;font-size:clamp(18px,2.2vw,24px);font-weight:700}
+.qmeta b{font-family:var(--f-mono);color:var(--amber);font-size:clamp(20px,2.6vw,28px)}
+.qwrap{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:10px}
+.qcard{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;align-items:center;gap:14px;overflow:auto;min-width:0}
+.timer{display:flex;align-items:center;gap:6px;background:var(--seam);border-radius:999px;padding:4px 6px 4px 12px;direction:ltr}
+.timer span{font-family:var(--f-mono);font-size:20px;color:var(--amber);font-variant-numeric:tabular-nums;min-width:62px;text-align:center}
+.timer span.late{color:var(--stop)}
+.timer button{width:30px;height:30px;border-radius:50%;background:var(--flap);font-size:14px}
+.qtext{font-size:clamp(26px,3.8vw,42px);font-weight:700;text-align:center;margin:0;text-wrap:balance;max-width:30ch;line-height:1.5}
+.vis-flag{font-size:clamp(110px,24vh,230px);line-height:1}
+.vis-code{font-family:var(--f-mono);font-size:clamp(70px,16vh,150px);color:var(--amber);letter-spacing:.12em;background:var(--seam);padding:8px 28px;border-radius:12px;position:relative;direction:ltr}
+.vis-item{font-family:var(--f-display);font-size:clamp(34px,6vw,64px);color:var(--amber);text-align:center;text-wrap:balance;line-height:1.3;max-width:20ch}
+.vis-tail svg{width:min(230px,50vw);height:auto;display:block}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:min(560px,100%)}
+.opt{background:var(--flap);border:1px solid var(--line);border-radius:10px;padding:10px;text-align:center;font-weight:600}
+.opt.right{border-color:var(--go);color:var(--go)}
+.opts.solo{width:min(640px,100%)}
+.opts.solo .opt{font-size:clamp(17px,2.2vw,22px);padding:16px 10px;cursor:pointer}
+.opts.solo .opt:not(:disabled):hover{border-color:var(--amber)}
+.opt.wrong{border-color:var(--stop);color:var(--stop)}
+.opt.gone{opacity:.15}
+.ans.bad{border-color:var(--stop)}.ans.bad strong{color:var(--stop)}
+.modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:min(640px,100%)}
+.mode{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:18px 14px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.mode:hover{border-color:var(--amber)}
+.mode .mi{font-size:34px}.mode b{font-size:clamp(20px,2.6vw,26px);color:var(--amber)}.mode small{color:var(--muted);font-size:14px;line-height:1.5}
+@media (max-width:480px){.modes{grid-template-columns:minmax(0,1fr)}}
+.ans{background:var(--seam);border:1px solid var(--go);border-radius:12px;padding:12px 22px;text-align:center}
+.ans small{color:var(--muted);display:block;font-size:13px}
+.ans strong{font-size:clamp(22px,3.2vw,34px);color:var(--go)}
+.who{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.who .btn{font-size:16px;padding:10px 16px}
+.who .none{color:var(--stop);border-color:var(--stop)}
+.who .ok{color:var(--go);border-color:var(--go)}
+.opts-row{display:flex;gap:18px;flex-wrap:wrap;justify-content:center;align-items:flex-start}
+.side{display:flex;flex-direction:column;gap:8px;overflow:auto;min-width:0}
+.hteam{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px}
+.hteam.on{border-color:var(--amber)}
+.hhead{display:flex;align-items:center;gap:8px;font-weight:700}
+.hhead .av{width:36px;height:36px;font-size:22px}
+.dbl{font-size:12px;color:var(--night);background:var(--amber);border-radius:5px;padding:1px 6px;font-weight:700}
+.helps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.help{background:var(--flap);border:1px solid var(--line);border-radius:8px;padding:6px 2px;font-size:13px;font-weight:600}
+.help:disabled{opacity:.3;cursor:not-allowed}
+
+.overlay{position:fixed;inset:0;background:color-mix(in srgb,var(--night) 86%,transparent);display:grid;place-items:center;z-index:20;padding:16px}
+.callbox{background:var(--panel);border:1px solid var(--amber);border-radius:16px;padding:24px 30px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.callbox .big{font-family:var(--f-mono);font-size:80px;color:var(--amber);line-height:1}
+
+/* intro / setup / end */
+.center{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:18px;text-align:center;overflow:auto}
+.hero{font-family:var(--f-display);font-size:clamp(48px,9vw,96px);color:var(--amber);line-height:1;margin:0}
+.sub{color:var(--muted);margin:0;max-width:44ch;line-height:1.7}
+.slideh{font-size:clamp(28px,4.4vw,44px);font-weight:700;margin:0;text-wrap:balance}
+.steps{list-style:none;counter-reset:st;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;width:min(640px,100%);text-align:right}
+.steps li{counter-increment:st;display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.steps li::before{content:counter(st);grid-row:span 2;width:48px;height:48px;border-radius:9px;background:var(--flap);color:var(--amber);font-family:var(--f-mono);font-weight:700;font-size:26px;display:grid;place-items:center;box-shadow:inset 0 -3px 0 var(--seam)}
+.steps h3{margin:0;font-size:clamp(20px,2.8vw,26px);color:var(--amber);text-wrap:balance}
+.steps p{margin:4px 0 0;color:var(--paper);line-height:1.7;font-size:16px}
+.cats{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:640px}
+.cats span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600}
+.illus{display:flex;gap:10px;justify-content:center;min-height:90px;align-items:center}
+.mini{width:54px;height:40px;border-radius:6px;background:var(--flap);color:var(--amber);font-family:var(--f-mono);font-weight:700;display:grid;place-items:center;position:relative;box-shadow:inset 0 -2px 0 var(--seam)}
+.mini::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;background:var(--seam)}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--amber);width:22px;border-radius:5px}
+.seg{display:flex;background:var(--seam);border-radius:10px;padding:4px;gap:4px}
+.seg button{padding:8px 18px;border-radius:7px;font-size:17px;font-weight:700}
+.seg button.on{background:var(--amber);color:var(--night)}
+.trow{display:flex;flex-direction:column;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;width:min(520px,100%)}
+.trow input{background:var(--seam);border:1px solid var(--line);border-radius:8px;padding:10px 12px;color:var(--paper);font:inherit;font-weight:700;width:100%}
+.avs{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.avs button{font-size:24px;width:42px;height:42px;border-radius:50%;background:var(--flap);border:2px solid transparent}
+.avs button.on{border-color:var(--amber)}
+.avs button:disabled{opacity:.25}
+.rank{display:flex;flex-direction:column;gap:8px;width:min(460px,100%)}
+.rank .team{justify-content:space-between}
+.rank .first{border-color:var(--amber)}
+
+@media (max-width:760px){
+  #app{gap:8px;padding-block:8px}
+  .bar{padding:6px 10px;gap:6px}
+  .logo{font-size:24px}.flt{display:none}
+  .turn{font-size:15px}
+  .bar .btn{padding:6px 10px;font-size:13px}
+  .qwrap{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}
+  .qcard{padding:12px;gap:12px}
+  .side{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);overflow:visible}
+  .hteam{min-width:0;padding:6px;gap:6px}
+  .hhead{font-size:13px;min-width:0}
+  .help{font-size:11px;padding:7px 1px}
+  .hhead .av{width:28px;height:28px;font-size:17px}
+  .help{padding:8px 2px}
+  .board{gap:4px}
+  .ch{padding:5px 2px;border-radius:7px;display:grid;place-content:center}
+  .tag{font-size:10px;letter-spacing:.04em}
+  .cn{font-size:13px;line-height:1.25}
+  .tile{font-size:15px;border-radius:6px}
+  .teams{gap:6px}
+  .team{padding:6px 8px;gap:6px}
+  .team .av{display:none}
+  .tname{font-size:12px;white-space:normal;line-height:1.3}.score{font-size:18px}
+  .pips{display:none}
+  .adj button{width:26px;height:20px;font-size:12px}
+  .vis-flag{font-size:120px}
+  .vis-code{font-size:64px;padding:6px 18px}
+  .vis-item{font-size:34px}
+  .opts.solo .opt{padding:14px 8px;font-size:17px}
+  .who .btn{font-size:14px;padding:8px 12px}
+  .steps li{grid-template-columns:40px minmax(0,1fr);padding:10px 12px}
+  .steps li::before{width:40px;height:40px;font-size:22px}
+  .steps h3{font-size:19px}.steps p{font-size:15px}
+  .callbox .big{font-size:64px}
+}
+@media (max-width:760px) and (max-height:500px){.board{grid-template-rows:auto repeat(6,minmax(28px,1fr))!important}}
+</style>
+
+<div id="app"></div>
+
+<script>
+/* ---------- question bank ---------- */
+const F=(l,e,a)=>[l,"علم أي دولة؟",a,e,"flag"];
+const C=(l,c,a)=>[l,"ما عاصمة "+c+"؟",a];
+const A=(l,c,a)=>[l,"أي مطار كوده هذا؟",a,c,"code"];
+const R=(l,c,a)=>[l,"وش كود مطار "+c+"؟",a];
+const T=(l,d,a,col)=>[l,d,a,col,"tail"];
+const MA={"الباغيت":"فرنسا","الجيلاتو":"إيطاليا","الساموراي":"اليابان","الكوالا":"أستراليا","السومبريرو":"المكسيك","المندي":"اليمن","النقانق والبريتزل":"ألمانيا",
+"الوافل والبطاطس المقلية بالمايونيز":"بلجيكا","السوفلاكي والجيروس":"اليونان","الدونر كباب":"تركيا","الكاري الأخضر":"تايلاند","المسخّن":"فلسطين","رقص السامبا":"البرازيل",
+"الشنيتزل وموسيقى الفالس":"النمسا","مكعبات الليغو":"الدنمارك","الساونا وقرية بابا نويل في لابلاند":"فنلندا","طائر الكيوي":"نيوزيلندا","زيت الأرغان والقفطان":"المغرب","الغواكامولي":"المكسيك",
+"الخينكالي (زلابية محشية بالمرق)":"جورجيا","البورشت (شوربة الشمندر)":"أوكرانيا","الأريبا (خبز الذرة المحشي)":"فنزويلا","الرندانغ":"إندونيسيا","الإمبانادا والأسادو":"الأرجنتين","الشيربا وقمة إيفرست":"نيبال",
+"جبنة الحلوم":"قبرص","طائر الدودو المنقرض":"موريشيوس","الأموك (كاري سمك في ورق الموز)":"كمبوديا","البوز (زلابية لحم الضأن)":"منغوليا","الأكي والسمك المملّح":"جامايكا"};
+const M=(l,x)=>[l,"هذا الشي مشهور في أي دولة؟",MA[x],x,"item"];
+
+const CATS=[
+{id:"dst",name:"وجهات",tag:"DST",q:[
+ [1,"برج بيزا المائل في أي دولة؟","إيطاليا"],[1,"سور الصين العظيم في أي دولة؟","الصين"],[1,"ساعة بيغ بن في أي مدينة؟","لندن"],
+ [1,"تمثال المسيح الفادي فوق الجبل في أي مدينة؟","ريو دي جانيرو"],[1,"كنيسة ساغرادا فاميليا في أي مدينة؟","برشلونة"],[1,"دار الأوبرا بأشرعتها البيضاء في أي مدينة؟","سيدني"],
+ [2,"جبل فوجي في أي دولة؟","اليابان"],[2,"قصر الحمراء في غرناطة، في أي دولة؟","إسبانيا"],[2,"شلالات نياغرا على حدود أمريكا وأي دولة؟","كندا"],
+ [2,"مسجد الشيخ زايد الكبير في أي مدينة؟","أبوظبي"],[2,"مضيق البوسفور اللي يفصل آسيا عن أوروبا في أي مدينة؟","إسطنبول"],[2,"جبل كليمنجارو في أي دولة؟","تنزانيا"],
+ [3,"مدينة دوبروفنيك بأسوارها على البحر في أي دولة؟","كرواتيا"],[3,"معبد بوروبودور في أي دولة؟","إندونيسيا"],[3,"تلال الشوكولاتة في جزيرة بوهول، في أي دولة؟","الفلبين"],
+ [3,"مدينة بروج بقنواتها القديمة في أي دولة؟","بلجيكا"],[3,"قلعة نويشفانشتاين اللي تشبه قصور الحكايات في أي دولة؟","ألمانيا"],[3,"هرم تشيتشن إيتزا في أي دولة؟","المكسيك"],
+ [4,"جبل الطاولة المسطّح يطل على أي مدينة؟","كيب تاون"],[4,"جزيرة الفصح وتماثيل المواي تتبع أي دولة؟","تشيلي"],[4,"ميناء نيهافن ببيوته الملونة في أي مدينة؟","كوبنهاغن"],
+ [4,"صخرة سيغيريا (صخرة الأسد) في أي دولة؟","سريلانكا"],[4,"مدرّجات الأرز في بانوي في أي دولة؟","الفلبين"],[4,"نهر بيريتو مورينو الجليدي في أي دولة؟","الأرجنتين"],
+ [5,"جبال تشانغجياجي اللي ألهمت فيلم أفاتار في أي دولة؟","الصين"],[5,"كثبان سوسوسفلي الحمراء في صحراء ناميب، في أي دولة؟","ناميبيا"],[5,"بحيرة هيلير الوردية في أي دولة؟","أستراليا"],
+ [5,"كنائس لاليبيلا المنحوتة في الصخر في أي دولة؟","إثيوبيا"],[5,"شارع أشجار الباوباب في أي دولة؟","مدغشقر"],[5,"حفرة دارفازا المشتعلة («بوابة جهنم») في أي دولة؟","تركمانستان"],
+ [1, "برج إيفل في أي مدينة؟", "باريس"],[1, "تمثال الحرية في أي مدينة؟", "نيويورك"],[1, "الأهرامات وأبو الهول في أي دولة؟", "مصر"],[2, "مدينة البتراء الوردية المنحوتة في الصخر في أي دولة؟", "الأردن"],[2, "الكولوسيوم الأثري في أي مدينة؟", "روما"],[3, "معبد أنغكور وات في أي دولة؟", "كمبوديا"],[3, "خليج ها لونغ بجزره الصخرية في أي دولة؟", "فيتنام"],[4, "منطقة كابادوكيا ومناطيدها في أي دولة؟", "تركيا"],[5, "بحيرة بايكال أعمق بحيرة في العالم في أي دولة؟", "روسيا"],
+ [2, "تاج محل في أي دولة؟", "الهند"],[1, "برج خليفة أطول برج في العالم في أي مدينة؟", "دبي"],[2, "مدينة ماتشو بيتشو الأثرية في أي دولة؟", "بيرو"],[3, "مدينة شفشاون الزرقاء في أي دولة؟", "المغرب"],[3, "جزيرة سانتوريني ببيوتها البيضاء وقبابها الزرقاء في أي دولة؟", "اليونان"],[4, "بحيرة بليد وجزيرتها الصغيرة في وسطها في أي دولة؟", "سلوفينيا"],[3, "صحراء وادي رم في أي دولة؟", "الأردن"],[5, "الجسر الحجري القديم «ستاري موست» في مدينة موستار، في أي دولة؟", "البوسنة والهرسك"],
+ [1, "الكعبة المشرفة في أي مدينة؟", "مكة المكرمة"],[2, "قصر فرساي في أي دولة؟", "فرنسا"],[2, "البيت الأبيض في أي مدينة؟", "واشنطن"],[3, "شلالات فيكتوريا على حدود زامبيا وأي دولة؟", "زيمبابوي"],[3, "قلعة نزوى الأثرية في أي دولة؟", "عُمان"],[3, "جزر المالديف في أي محيط؟", "المحيط الهندي"],[4, "جبل أرارات في أي دولة؟", "تركيا"],[5, "صحراء أتاكاما، أجف صحراء في العالم، في أي دولة؟", "تشيلي"],
+ [1, "مدينة البتراء الوردية في أي دولة؟", "الأردن"],[1, "أهرامات الجيزة في أي دولة؟", "مصر"],[1, "برج خليفة في أي مدينة؟", "دبي"],[2, "مدرج الكولوسيوم في أي مدينة؟", "روما"],[3, "قصر الحمراء في أي مدينة إسبانية؟", "غرناطة"],[4, "ينابيع «البلو لاغون» الحارة في أي دولة؟", "آيسلندا"],
+ [1, "جزيرة سانتوريني بالبيوت البيضاء والقباب الزرقاء في أي دولة؟", "اليونان"],[2, "جزيرة سقطرى وشجرة دم الأخوين في أي دولة؟", "اليمن"],[1, "شلالات نياغرا على حدود كندا وأي دولة؟", "أمريكا"],[2, "قصر باكنغهام في أي مدينة؟", "لندن"],[1, "الساحة الحمراء والكرملين في أي مدينة؟", "موسكو"],[2, "جزيرة زنجبار في أي دولة؟", "تنزانيا"],[1, "مدينة القنوات والقوارب «الجندول» في أي دولة؟", "إيطاليا"],[2, "منطاد كابادوكيا في أي دولة؟", "تركيا"],[3, "جبل إيفرست على حدود نيبال وأي دولة؟", "الصين"],
+ [2, "مدينة إنترلاكن بين بحيرتين وجبال الألب في أي دولة؟", "سويسرا"],[1, "جزيرة بالي في أي دولة؟", "إندونيسيا"],[2, "ساحة جامع الفنا في أي مدينة؟", "مراكش"],[3, "صخرة أولورو الحمراء الضخمة في أي دولة؟", "أستراليا"],[3, "مدينة بخارى التاريخية في أي دولة؟", "أوزبكستان"],[1, "شارع الشانزليزيه في أي مدينة؟", "باريس"],[2, "البازار الكبير «كابالي تشارشي» في أي مدينة؟", "إسطنبول"],[3, "جزر غالاباغوس اللي فيها السلاحف العملاقة تتبع أي دولة؟", "الإكوادور"],[2, "جسر البوابة الذهبية الأحمر في أي مدينة؟", "سان فرانسيسكو"],[2, "مسجد الحسن الثاني المطل على المحيط في أي مدينة؟", "الدار البيضاء"],[3, "أحجار ستونهنج الدائرية في أي دولة؟", "بريطانيا"],[1, "متحف اللوفر والهرم الزجاجي في أي مدينة؟", "باريس"],[2, "قلعة الأكروبوليس ومعبد البارثينون في أي مدينة؟", "أثينا"],
+ [2, "كاتدرائية نوتردام في أي مدينة؟", "باريس"],[3, "شلالات إغوازو على حدود الأرجنتين وأي دولة؟", "البرازيل"],[3, "بحيرة كومو في أي دولة؟", "إيطاليا"],[3, "قرية هالستات على البحيرة في أي دولة؟", "النمسا"],[3, "جبل رشمور ووجوه الرؤساء المنحوتة في أي دولة؟", "أمريكا"],[3, "قلعة إدنبرة في أي دولة؟", "اسكتلندا"],[2, "معبد الكرنك في أي مدينة؟", "الأقصر"],[2, "آثار جرش الرومانية في أي دولة؟", "الأردن"],[1, "العلا ومدائن صالح في أي دولة؟", "السعودية"],[2, "قصر المصمك في أي مدينة؟", "الرياض"],[1, "سوق واقف في أي مدينة؟", "الدوحة"],[1, "متحف المستقبل في أي مدينة؟", "دبي"],[2, "جامع محمد علي فوق القلعة في أي مدينة؟", "القاهرة"],[3, "مدينة شبام بناطحات السحاب الطينية في أي دولة؟", "اليمن"],[2, "قلعة البحرين اللي على قائمة التراث العالمي في أي دولة؟", "البحرين"],[1, "أبراج الكويت بكراتها الزرقاء في أي مدينة؟", "مدينة الكويت"],
+ [1, "دار أوبرا سيدني في أي دولة؟", "أستراليا"],[1, "جامع الشيخ زايد الكبير في أي مدينة؟", "أبوظبي"],[2, "معبد أبو سمبل في أي دولة؟", "مصر"],[2, "بوابة براندنبورغ في أي مدينة؟", "برلين"],[3, "جسر تشارلز في أي مدينة؟", "براغ"],[2, "شلالات نياغارا على حدود أمريكا وأي دولة؟", "كندا"],[2, "برج غلطة في أي مدينة؟", "إسطنبول"],[2, "قصر شونبرون في أي مدينة؟", "فيينا"],
+ [2, "برج القاهرة المطل على النيل في أي مدينة؟", "القاهرة"],[1, "قصر الإمارات الفندق الفخم في أي مدينة؟", "أبوظبي"],[2, "متحف الفن الإسلامي على الكورنيش في أي مدينة؟", "الدوحة"],[2, "سوق مطرح القديم في أي مدينة؟", "مسقط"],[2, "جامع السلطان قابوس الأكبر في أي مدينة؟", "مسقط"],[2, "حي الفهيدي التاريخي بالبراجيل في أي مدينة؟", "دبي"],[1, "عين دبي أكبر عجلة دوّارة في أي مدينة؟", "دبي"],[1, "جزيرة ياس وعالم فيراري في أي مدينة؟", "أبوظبي"],[2, "برج المملكة بفتحته العلوية في أي مدينة؟", "الرياض"],[2, "حي الطريف التاريخي في الدرعية بأي دولة؟", "السعودية"],[3, "قرية رجال ألمع الحجرية الملوّنة في أي دولة؟", "السعودية"],[3, "جزر فرسان في البحر الأحمر تتبع أي دولة؟", "السعودية"],[2, "الجامع الأموي في أي مدينة؟", "دمشق"],[3, "مغارة جعيتا في أي دولة؟", "لبنان"],[3, "قلعة بعلبك الرومانية في أي دولة؟", "لبنان"],[1, "برجا بتروناس التوأم في أي مدينة؟", "كوالالمبور"],[2, "فندق مارينا باي ساندز بسفينته فوق الأبراج في أي دولة؟", "سنغافورة"],[1, "آيا صوفيا في أي مدينة؟", "إسطنبول"],[2, "نافورة تريفي اللي يرمون فيها العملات في أي مدينة؟", "روما"],[3, "جزيرة مون سان ميشيل في أي دولة؟", "فرنسا"],[2, "الغراند كانيون في أي دولة؟", "أمريكا"],[2, "الحاجز المرجاني العظيم في أي دولة؟", "أستراليا"],[2, "قلعة حلب في أي دولة؟", "سوريا"],
+ [3, "جبل ماترهورن المشهور في أي دولة؟", "سويسرا"],[3, "قرية سيدي بو سعيد ببيوتها البيضاء والزرقاء في أي دولة؟", "تونس"],[2, "قلعة صلاح الدين في أي مدينة؟", "القاهرة"],[2, "باب البحرين في أي مدينة؟", "المنامة"],[2, "بوابة الهند على البحر في أي مدينة؟", "مومباي"],[2, "المدينة المحرمة في أي مدينة؟", "بكين"],[3, "جسر السلاسل على نهر الدانوب في أي مدينة؟", "بودابست"],[2, "نهر التايمز يمر بأي مدينة؟", "لندن"],[3, "جبل شمس أعلى قمة في عُمان في أي سلسلة جبلية؟", "جبال الحجر"],[2, "قرية حتا الجبلية تتبع أي إمارة؟", "دبي"],[2, "جبل جيس أعلى قمة في الإمارات في أي إمارة؟", "رأس الخيمة"],[2, "واحة ليوا ورمالها الذهبية في أي إمارة؟", "أبوظبي"],[2, "مدينة العلا وصخرة الفيل في أي دولة؟", "السعودية"],[2, "جزر الكناري تتبع أي دولة؟", "إسبانيا"],[3, "قلعة الجاهلي في أي مدينة إماراتية؟", "العين"],[2, "جبل حفيت يطل على أي مدينة؟", "العين"],[2, "جزيرة صير بني ياس تتبع أي إمارة؟", "أبوظبي"],[2, "نافورة الملك فهد في أي مدينة؟", "جدة"],[2, "جبال السودة الخضراء في أي دولة؟", "السعودية"],[2, "وادي شاب وبركه الفيروزية في أي دولة؟", "عُمان"],[2, "قلعة الزبارة التاريخية في أي دولة؟", "قطر"],[2, "جزيرة فيلكا في أي دولة؟", "الكويت"],[2, "شجرة الحياة الصامدة في الصحراء في أي دولة؟", "البحرين"],[3, "شلالات أوزود في أي دولة؟", "المغرب"],[3, "آثار قرطاج التاريخية في أي دولة؟", "تونس"],[3, "محمية ماساي مارا في أي دولة؟", "كينيا"],[3, "أهرامات مروي في أي دولة؟", "السودان"],[2, "قصر توبكابي في أي مدينة؟", "إسطنبول"],[2, "باموكالي ببرك الماي البيضاء في أي دولة؟", "تركيا"],[2, "حديقة غاردنز باي ذا باي في أي دولة؟", "سنغافورة"],[2, "برج تايبيه 101 في أي مدينة؟", "تايبيه"],[3, "المعبد الذهبي كينكاكوجي في أي مدينة؟", "كيوتو"],[2, "جزيرة جيجو في أي دولة؟", "كوريا الجنوبية"],[2, "تمثال حورية البحر الصغيرة في أي مدينة؟", "كوبنهاغن"],[3, "بحيرات بليتفيتسه في أي دولة؟", "كرواتيا"],[2, "تمثال مانيكن بيس في أي مدينة؟", "بروكسل"],[3, "منحدرات موهير في أي دولة؟", "أيرلندا"],[1, "تايمز سكوير في أي مدينة؟", "نيويورك"],[2, "جبل راشمور بوجوه الرؤساء في أي دولة؟", "أمريكا"],[2, "حديقة يلوستون في أي دولة؟", "أمريكا"],[2, "برج سي إن في أي مدينة؟", "تورونتو"],[3, "بحيرة لويز الفيروزية في أي دولة؟", "كندا"],[2, "هوبيتون من أفلام «سيد الخواتم» في أي دولة؟", "نيوزيلندا"],[3, "صحراء الملح أويوني في أي دولة؟", "بوليفيا"],[3, "هرم الشمس في تيوتيهواكان في أي دولة؟", "المكسيك"],
+ [3, "قصر بيترهوف ونوافيره في أي دولة؟", "روسيا"],[3, "برج بيليم على النهر في أي مدينة؟", "لشبونة"],[3, "بحيرات بليتفيتشه في أي دولة؟", "كرواتيا"],[3, "جزر لوفوتين في أي دولة؟", "النرويج"],[2, "تمثال ميرلايون (رأس أسد وجسم سمكة) في أي دولة؟", "سنغافورة"],
+ [2, "شلالات إجوازو على حدود الأرجنتين وأي دولة؟", "البرازيل"],[3, "دلتا أوكافانغو في أي دولة؟", "بوتسوانا"],[3, "قرية هالشتات على البحيرة في أي دولة؟", "النمسا"],[3, "جزر فارو تتبع أي دولة؟", "الدنمارك"],[2, "شلالات نياجرا على حدود أمريكا وأي دولة؟", "كندا"]
+]},
+{id:"iata",name:"كود المطار",tag:"IATA",q:[
+ A(1,"MED","المدينة المنورة"),A(1,"DMM","الدمام الملك فهد"),A(1,"KWI","الكويت"),A(1,"BEY","بيروت"),A(1,"CAI","القاهرة"),R(1,"أبوظبي (زايد الدولي)","AUH"),
+ A(2,"FCO","روما فيوميتشينو"),A(2,"MAD","مدريد باراخاس"),A(2,"BCN","برشلونة"),A(2,"ATH","أثينا"),A(2,"VIE","فيينا"),A(2,"AMM","عمّان الملكة علياء"),R(2,"الدوحة مطار حمد","DOH"),
+ A(3,"ZRH","زيورخ"),A(3,"MXP","ميلانو مالبينسا"),A(3,"HKG","هونغ كونغ"),A(3,"SYD","سيدني"),A(3,"RAK","مراكش المنارة"),A(3,"SAW","إسطنبول صبيحة كوكجن"),R(3,"لوس أنجلوس","LAX"),R(3,"سنغافورة شانغي","SIN"),
+ A(4,"NRT","طوكيو ناريتا"),A(4,"PEK","بكين العاصمة"),A(4,"BOM","مومباي"),A(4,"DEL","نيودلهي"),A(4,"CMB","كولومبو"),A(4,"SFO","سان فرانسيسكو"),R(4,"شيكاغو أوهير","ORD"),R(4,"بانكوك سوفارنابومي","BKK"),
+ A(5,"IAD","واشنطن دالاس"),A(5,"GRU","ساو باولو غواروليوس"),A(5,"EZE","بوينس آيرس إيزيزا"),A(5,"AKL","أوكلاند (نيوزيلندا)"),A(5,"KTM","كاتماندو"),A(5,"TAS","طشقند"),R(5,"كيب تاون","CPT"),R(5,"مانشستر","MAN"),
+ [1, "أي مطار كوده هذا؟", "دبي الدولي", "DXB", "code"],[2, "أي مطار كوده هذا؟", "لندن هيثرو", "LHR", "code"],[3, "أي مطار كوده هذا؟", "باريس شارل ديغول", "CDG", "code"],[4, "وش كود مطار إسطنبول الجديد؟", "IST"],
+ [1, "أي مطار كوده هذا؟", "الرياض الملك خالد", "RUH", "code"],[2, "أي مطار كوده هذا؟", "جدة الملك عبدالعزيز", "JED", "code"],[3, "أي مطار كوده هذا؟", "مسقط الدولي", "MCT", "code"],[3, "أي مطار كوده هذا؟", "البحرين الدولي", "BAH", "code"],[4, "أي مطار كوده هذا؟", "نيويورك جون إف كينيدي", "JFK", "code"],
+ [1, "أي مطار كوده هذا؟", "الشارقة الدولي", "SHJ", "code"],[3, "أي مطار كوده هذا؟", "فرانكفورت", "FRA", "code"],[3, "أي مطار كوده هذا؟", "أمستردام سخيبول", "AMS", "code"],[4, "أي مطار كوده هذا؟", "تورونتو بيرسون", "YYZ", "code"],[5, "أي مطار كوده هذا؟", "سياتل تاكوما", "SEA", "code"],
+ [2, "أي مطار كوده هذا؟", "كوالالمبور الدولي", "KUL", "code"],[2, "أي مطار كوده هذا؟", "سيول إنتشون", "ICN", "code"],[3, "أي مطار كوده هذا؟", "ماليه (المالديف)", "MLE", "code"],[3, "أي مطار كوده هذا؟", "جنيف", "GVA", "code"],[3, "أي مطار كوده هذا؟", "ميونخ", "MUC", "code"],[4, "أي مطار كوده هذا؟", "تبليسي", "TBS", "code"],
+ [2, "أي مطار كوده هذا؟", "لندن غاتويك", "LGW", "code"],[3, "أي مطار كوده هذا؟", "بروكسل", "BRU", "code"],[3, "أي مطار كوده هذا؟", "كوبنهاغن", "CPH", "code"],[3, "أي مطار كوده هذا؟", "دبلن", "DUB", "code"],[3, "أي مطار كوده هذا؟", "لشبونة", "LIS", "code"],[4, "أي مطار كوده هذا؟", "براغ", "PRG", "code"],
+ [3, "أي مطار كوده هذا؟", "الدار البيضاء محمد الخامس", "CMN", "code"],[3, "أي مطار كوده هذا؟", "هلسنكي", "HEL", "code"],[3, "أي مطار كوده هذا؟", "أوسلو", "OSL", "code"],[3, "أي مطار كوده هذا؟", "ستوكهولم أرلاندا", "ARN", "code"],[3, "أي مطار كوده هذا؟", "وارسو", "WAW", "code"],[3, "أي مطار كوده هذا؟", "بودابست", "BUD", "code"],[2, "أي مطار كوده هذا؟", "نيروبي", "NBO", "code"],[3, "أي مطار كوده هذا؟", "أديس أبابا", "ADD", "code"],
+ [2, "أي مطار كوده هذا؟", "ميامي", "MIA", "code"],[3, "أي مطار كوده هذا؟", "بوسطن", "BOS", "code"],[2, "أي مطار كوده هذا؟", "لاس فيغاس", "LAS", "code"],[3, "أي مطار كوده هذا؟", "ملبورن", "MEL", "code"],[3, "أي مطار كوده هذا؟", "طوكيو هانيدا", "HND", "code"],[3, "أي مطار كوده هذا؟", "جاكرتا", "CGK", "code"],[3, "أي مطار كوده هذا؟", "مانيلا", "MNL", "code"],[3, "أي مطار كوده هذا؟", "بالي", "DPS", "code"],[3, "أي مطار كوده هذا؟", "أنطاليا", "AYT", "code"],[2, "أي مطار كوده هذا؟", "صلالة", "SLL", "code"],[3, "أي مطار كوده هذا؟", "دبي وورلد سنترال (آل مكتوم)", "DWC", "code"],[3, "أي مطار كوده هذا؟", "أبها", "AHB", "code"],
+ [3, "أي مطار كوده هذا؟", "باكو", "GYD", "code"],[3, "أي مطار كوده هذا؟", "يريفان", "EVN", "code"],[3, "أي مطار كوده هذا؟", "ألماتي", "ALA", "code"],[2, "أي مطار كوده هذا؟", "شرم الشيخ", "SSH", "code"],[2, "أي مطار كوده هذا؟", "الغردقة", "HRG", "code"],[2, "أي مطار كوده هذا؟", "الأقصر", "LXR", "code"],[2, "أي مطار كوده هذا؟", "تونس", "TUN", "code"],[2, "أي مطار كوده هذا؟", "الجزائر", "ALG", "code"],[3, "أي مطار كوده هذا؟", "طرابزون", "TZX", "code"],[2, "أي مطار كوده هذا؟", "بوكيت", "HKT", "code"],[3, "أي مطار كوده هذا؟", "شنغهاي بودونغ", "PVG", "code"],[3, "أي مطار كوده هذا؟", "إدنبرة", "EDI", "code"],[3, "أي مطار كوده هذا؟", "فانكوفر", "YVR", "code"],[3, "أي مطار كوده هذا؟", "مكسيكو سيتي", "MEX", "code"],[3, "أي مطار كوده هذا؟", "جوهانسبرغ", "JNB", "code"],[3, "أي مطار كوده هذا؟", "الطائف", "TIF", "code"],[3, "أي مطار كوده هذا؟", "ينبع", "YNB", "code"],[3, "أي مطار كوده هذا؟", "القصيم", "ELQ", "code"],[2, "أي مطار كوده هذا؟", "رأس الخيمة", "RKT", "code"],[2, "أي مطار كوده هذا؟", "الفجيرة", "FJR", "code"],[2, "أي مطار كوده هذا؟", "العين", "AAN", "code"],
+ [3, "أي مطار كوده هذا؟", "النجف", "NJF", "code"],[2, "أي مطار كوده هذا؟", "بغداد", "BGW", "code"],[3, "أي مطار كوده هذا؟", "أربيل", "EBL", "code"],[2, "أي مطار كوده هذا؟", "البصرة", "BSR", "code"],[3, "أي مطار كوده هذا؟", "العقبة", "AQJ", "code"],[2, "أي مطار كوده هذا؟", "الخرطوم", "KRT", "code"],[2, "أي مطار كوده هذا؟", "أسوان", "ASW", "code"],[2, "أي مطار كوده هذا؟", "تبوك", "TUU", "code"],[2, "أي مطار كوده هذا؟", "جازان", "GIZ", "code"],[3, "أي مطار كوده هذا؟", "حائل", "HAS", "code"],[2, "أي مطار كوده هذا؟", "العلا", "ULH", "code"],[3, "أي مطار كوده هذا؟", "الباحة", "ABT", "code"],[3, "أي مطار كوده هذا؟", "نجران", "EAM", "code"],[3, "أي مطار كوده هذا؟", "خصب", "KHS", "code"],[3, "أي مطار كوده هذا؟", "الدقم", "DQM", "code"],[2, "أي مطار كوده هذا؟", "إسلام آباد", "ISB", "code"],[2, "أي مطار كوده هذا؟", "لاهور", "LHE", "code"],[2, "أي مطار كوده هذا؟", "كراتشي", "KHI", "code"],[2, "أي مطار كوده هذا؟", "دكا", "DAC", "code"],[2, "أي مطار كوده هذا؟", "بنغالور", "BLR", "code"],[3, "أي مطار كوده هذا؟", "تشيناي", "MAA", "code"],[2, "أي مطار كوده هذا؟", "كوتشي", "COK", "code"],[2, "أي مطار كوده هذا؟", "حيدر آباد", "HYD", "code"],[3, "أي مطار كوده هذا؟", "كاليكوت", "CCJ", "code"],[2, "أي مطار كوده هذا؟", "أوساكا كانساي", "KIX", "code"],[3, "أي مطار كوده هذا؟", "بوسان", "PUS", "code"],[2, "أي مطار كوده هذا؟", "تايبيه", "TPE", "code"],[3, "أي مطار كوده هذا؟", "غوانزو", "CAN", "code"],[2, "أي مطار كوده هذا؟", "بينانغ", "PEN", "code"],[2, "أي مطار كوده هذا؟", "لنكاوي", "LGK", "code"],
+ [2, "أي مطار كوده هذا؟", "سانت بطرسبرغ", "LED", "code"],[2, "أي مطار كوده هذا؟", "موسكو شيريميتيفو", "SVO", "code"],[3, "أي مطار كوده هذا؟", "زغرب", "ZAG", "code"],[3, "أي مطار كوده هذا؟", "بوخارست", "OTP", "code"],[2, "أي مطار كوده هذا؟", "صوفيا", "SOF", "code"],[3, "أي مطار كوده هذا؟", "بلغراد", "BEG", "code"],[3, "أي مطار كوده هذا؟", "أستانا", "NQZ", "code"],[3, "أي مطار كوده هذا؟", "بيشكيك", "FRU", "code"],[3, "أي مطار كوده هذا؟", "سمرقند", "SKD", "code"],[2, "أي مطار كوده هذا؟", "أنقرة", "ESB", "code"],[3, "أي مطار كوده هذا؟", "إزمير", "ADB", "code"],[3, "أي مطار كوده هذا؟", "بودروم", "BJV", "code"],[2, "أي مطار كوده هذا؟", "مالطا", "MLA", "code"],[3, "أي مطار كوده هذا؟", "بالما دي مايوركا", "PMI", "code"],[2, "أي مطار كوده هذا؟", "بورتو", "OPO", "code"],[3, "أي مطار كوده هذا؟", "فلورنسا", "FLR", "code"],[3, "أي مطار كوده هذا؟", "بيزا", "PSA", "code"],[3, "أي مطار كوده هذا؟", "ليون", "LYS", "code"],[3, "أي مطار كوده هذا؟", "مارسيليا", "MRS", "code"],[2, "أي مطار كوده هذا؟", "باريس أورلي", "ORY", "code"],[2, "أي مطار كوده هذا؟", "لندن ستانستد", "STN", "code"],[3, "أي مطار كوده هذا؟", "غلاسكو", "GLA", "code"],[3, "أي مطار كوده هذا؟", "دوسلدورف", "DUS", "code"],[3, "أي مطار كوده هذا؟", "سالزبورغ", "SZG", "code"],[2, "أي مطار كوده هذا؟", "نابولي", "NAP", "code"],[3, "أي مطار كوده هذا؟", "شنزن", "SZX", "code"],[3, "أي مطار كوده هذا؟", "كوتا كينابالو", "BKI", "code"],[3, "أي مطار كوده هذا؟", "شيانغ ماي", "CNX", "code"],[2, "أي مطار كوده هذا؟", "كوه ساموي", "USM", "code"],[3, "أي مطار كوده هذا؟", "دانانغ", "DAD", "code"],
+ [3, "أي مطار كوده هذا؟", "سيبو", "CEB", "code"],[3, "أي مطار كوده هذا؟", "سابورو", "CTS", "code"],[2, "أي مطار كوده هذا؟", "نيوآرك", "EWR", "code"],[3, "أي مطار كوده هذا؟", "فيلادلفيا", "PHL", "code"],[2, "أي مطار كوده هذا؟", "دنفر", "DEN", "code"],[3, "أي مطار كوده هذا؟", "كالغاري", "YYC", "code"],[3, "أي مطار كوده هذا؟", "سانتياغو", "SCL", "code"],[2, "أي مطار كوده هذا؟", "ريو دي جانيرو", "GIG", "code"],[3, "أي مطار كوده هذا؟", "بنما", "PTY", "code"],[3, "أي مطار كوده هذا؟", "أكرا", "ACC", "code"],[3, "أي مطار كوده هذا؟", "لاغوس", "LOS", "code"],[3, "أي مطار كوده هذا؟", "دار السلام", "DAR", "code"],[2, "أي مطار كوده هذا؟", "زنجبار", "ZNZ", "code"],[2, "أي مطار كوده هذا؟", "موريشيوس", "MRU", "code"],[2, "أي مطار كوده هذا؟", "سيشل", "SEZ", "code"],[3, "أي مطار كوده هذا؟", "فاس", "FEZ", "code"],[3, "أي مطار كوده هذا؟", "طنجة", "TNG", "code"],[3, "أي مطار كوده هذا؟", "وهران", "ORN", "code"],[3, "أي مطار كوده هذا؟", "جربة", "DJE", "code"],[2, "أي مطار كوده هذا؟", "دمشق", "DAM", "code"],[3, "أي مطار كوده هذا؟", "السليمانية", "ISU", "code"],[2, "أي مطار كوده هذا؟", "الأحساء", "HOF", "code"],[3, "أي مطار كوده هذا؟", "الجوف", "AJF", "code"],[3, "أي مطار كوده هذا؟", "عرعر", "RAE", "code"],[3, "أي مطار كوده هذا؟", "بيشة", "BHH", "code"],[3, "أي مطار كوده هذا؟", "القيصومة", "AQI", "code"],[2, "أي مطار كوده هذا؟", "نيس", "NCE", "code"],[2, "أي مطار كوده هذا؟", "البندقية", "VCE", "code"],[2, "أي مطار كوده هذا؟", "مالقة", "AGP", "code"],[3, "أي مطار كوده هذا؟", "كراكوف", "KRK", "code"],
+ [2, "أي مطار كوده هذا؟", "أتلانتا", "ATL", "code"],[2, "أي مطار كوده هذا؟", "هونولولو", "HNL", "code"],[2, "أي مطار كوده هذا؟", "أورلاندو", "MCO", "code"],[2, "أي مطار كوده هذا؟", "دالاس فورت وورث", "DFW", "code"],[3, "أي مطار كوده هذا؟", "مونتريال", "YUL", "code"],[2, "أي مطار كوده هذا؟", "كانكون", "CUN", "code"],[3, "أي مطار كوده هذا؟", "بريسبان", "BNE", "code"],[3, "أي مطار كوده هذا؟", "بيرث", "PER", "code"],[2, "أي مطار كوده هذا؟", "هانوي", "HAN", "code"],[2, "أي مطار كوده هذا؟", "هو تشي منه", "SGN", "code"],[2, "أي مطار كوده هذا؟", "برلين براندنبورغ", "BER", "code"],[2, "أي مطار كوده هذا؟", "هامبورغ", "HAM", "code"],[2, "أي مطار كوده هذا؟", "لارنكا", "LCA", "code"],[2, "أي مطار كوده هذا؟", "ريكيافيك كيفلافيك", "KEF", "code"],[3, "أي مطار كوده هذا؟", "برمنغهام", "BHX", "code"],[3, "أي مطار كوده هذا؟", "ريغا", "RIX", "code"],[3, "أي مطار كوده هذا؟", "تالين", "TLL", "code"],[3, "أي مطار كوده هذا؟", "فيلنيوس", "VNO", "code"],[3, "أي مطار كوده هذا؟", "لوكسمبورغ", "LUX", "code"],[2, "أي مطار كوده هذا؟", "سانتوريني", "JTR", "code"],[2, "أي مطار كوده هذا؟", "ميكونوس", "JMK", "code"],[3, "أي مطار كوده هذا؟", "هيراكليون (كريت)", "HER", "code"],[3, "أي مطار كوده هذا؟", "مشهد", "MHD", "code"],[3, "أي مطار كوده هذا؟", "شيراز", "SYZ", "code"],[2, "أي مطار كوده هذا؟", "مرسى علم", "RMF", "code"],[2, "أي مطار كوده هذا؟", "أغادير", "AGA", "code"],[3, "أي مطار كوده هذا؟", "بنغازي", "BEN", "code"],[3, "أي مطار كوده هذا؟", "عنتيبي (أوغندا)", "EBB", "code"],[3, "أي مطار كوده هذا؟", "كيغالي", "KGL", "code"],[3, "أي مطار كوده هذا؟", "الوجه", "EJH", "code"]
+]},
+{id:"prf",name:"عطور",tag:"PRF",q:[
+ [1,"عطر Bleu de Chanel من أي دار؟","شانيل"],[1,"عطر J’adore من أي دار؟","ديور"],[1,"عطر 1 Million بزجاجة سبيكة الذهب من أي دار؟","باكو رابان"],
+ [1,"عطر Libre من أي دار؟","إيف سان لوران"],[1,"عطر Sì من أي دار؟","جورجيو أرماني"],[1,"عطر Daisy بزجاجة الزهور من أي دار؟","مارك جيكوبس"],
+ [2,"عطر Silver Mountain Water من أي دار؟","كريد"],[2,"عطر Terre d’Hermès من أي دار؟","هيرميس"],[2,"عطر Coco Mademoiselle من أي دار؟","شانيل"],
+ [2,"عطر Flowerbomb من أي دار؟","فيكتور آند رولف"],[2,"وش اسم الأداة اللي يتبخّر فيها العود في البيت؟","المبخرة"],[2,"عطر Eros بزجاجته الزرقاء من أي دار؟","فرزاتشي"],
+ [3,"وش اسم الطبقة الأخيرة اللي تثبت أطول وقت في الهرم العطري؟","القاعدة (Base notes)"],[3,"عطر Opium (1977) من أي دار؟","إيف سان لوران"],[3,"عطر Hypnotic Poison من أي دار؟","ديور"],
+ [3,"عطر Gypsy Water من أي دار؟","بايريدو"],[3,"عطر Layton من أي دار؟","بارفيوم دي مارلي"],[3,"عطر Tuscan Leather من أي دار؟","توم فورد"],
+ [4,"من هو الأنف اللي ابتكر Baccarat Rouge 540؟","فرانسيس كركدجيان"],[4,"عطر L’Interdit من جيفنشي انعمل أصلاً لأي ممثلة؟","أودري هيبورن"],[4,"عطر Cool Water (1988) من أي دار؟","دافيدوف"],
+ [4,"عطر Grand Soir من أي دار؟","ميزون فرانسيس كركدجيان"],[4,"عطر Portrait of a Lady من أي دار؟","فريدريك مال"],[4,"مادة الفانيلين الطبيعية من قرون أي نبات؟","الفانيليا"],
+ [5,"عطر L’Heure Bleue (1912) من أي دار؟","غيرلان"],[5,"عطر Chypre (1917) اللي سمّى عائلة الشيبر، من أي دار؟","كوتي"],[5,"عطر Joy (1930) من أي دار؟","جان باتو"],
+ [5,"الألدهيدات اشتهرت في العطور بفضل أي عطر؟","شانيل No.5"],[5,"عطر Pour un Homme (1934) المبني على اللافندر من أي دار؟","كارون"],[5,"من هو الأنف اللي ابتكر Angel لموغلر؟","أوليفييه كريسب"],
+ [2, "عطر Sauvage من أي دار؟", "ديور"],[3, "عطر Aventus من أي دار؟", "كريد"]
+]},
+{id:"tail",name:"طيران من الذيل",tag:"TAIL",q:[
+ T(1,"ذيل عليه نقوش هندسية بألوان الرمل والذهب مستوحاة من الإمارات","الاتحاد للطيران","#8D7B5A"),T(1,"ذيل برتقالي وأزرق، طيران اقتصادي من دبي","فلاي دبي","#F26522"),
+ T(1,"ذيل أحمر، طيران اقتصادي من الشارقة","العربية للطيران","#D71920"),T(1,"ذيل برتقالي عليه اسم الشركة بالأبيض، طيران اقتصادي بريطاني","إيزي جيت","#FF6600"),
+ T(2,"ذيل أحمر وكحلي عليه مثلث","دلتا","#C01933"),T(2,"ذيل مخطّط بالأحمر والأبيض والأزرق كأنه علم يرفرف","أمريكان إيرلاينز","#0A3161"),T(2,"ذيل أزرق عليه كرة أرضية","يونايتد","#005DAA"),
+ T(2,"ذيل بالأحمر والأصفر بألوان علم إسبانيا","أيبيريا","#D7192D"),T(2,"ذيل بألوان علم روسيا: أبيض وأزرق وأحمر","أيروفلوت","#1F4E9C"),T(2,"ذيل أزرق فاتح عليه تاج صغير وحروف ثلاثة","كي إل إم","#00A1DE"),
+ T(3,"ذيل أحمر عليه سيدة تحمل علم بريطانيا","فيرجن أتلانتيك","#C8102E"),T(3,"ذيل بالأخضر والأصفر والأحمر كأنه ريش","الخطوط الإثيوبية","#078930"),T(3,"ذيل أحمر عليه نجمة خماسية","الخطوط الملكية المغربية","#C1272D"),
+ T(3,"ذيل كحلي عليه قيثارة صفراء","رايان إير","#073590"),T(3,"ذيل أبيض عليه طائر العنقاء بالأحمر","طيران الصين","#EDEFF3"),T(3,"ذيل أزرق عليه زهرة لوتس ذهبية","الخطوط الفيتنامية","#00467F"),
+ T(4,"ذيل أزرق عليه زهرة حمراء كبيرة (زهرة الكابوك)","تشاينا ساذرن","#0B5AA7"),T(4,"ذيل عليه زهرة البرقوق الوردية","تشاينا إيرلاينز (تايوان)","#EDEFF3"),T(4,"ذيل عليه حرف B مكوّن من نقاط ملونة","بروكسل إيرلاينز","#0F1E46"),
+ T(5,"ذيل بألوان العلم الكيني وعليه حرفين KQ","الخطوط الكينية","#BB0000"),T(5,"ذيل عليه شعار شمس ومثلث بالأحمر والأزرق والأصفر","الخطوط الفلبينية","#EDEFF3"),
+ [2, "ذيل أحمر عليه كنغر أبيض", "كانتاس", "#E40000", "tail"],[2, "ذيل عليه ورقة قيقب حمراء", "طيران كندا", "#D22630", "tail"],[3, "ذيل كحلي عليه طائر الكركي داخل دائرة صفراء", "لوفتهانزا", "#05164D", "tail"],
+ [2, "ذيل أحمر عليه طائر أبيض داخل دائرة", "الخطوط التركية", "#C70A0C", "tail"],[3, "ذيل أبيض عليه دائرة حمراء فيها طائر كركي", "الخطوط اليابانية", "#F2F4F6", "tail"],[3, "ذيل أبيض عليه شعار دائري أحمر وأزرق (تايغوك)", "الخطوط الكورية", "#F5F5F7", "tail"],
+ [1, "ذيل عليه ألوان علم الإمارات: أحمر وأخضر وأبيض وأسود", "طيران الإمارات", "#B1122B", "tail"],[1, "ذيل عنابي عليه غزال المها العربي", "الخطوط الجوية القطرية", "#5C0632", "tail"],[2, "ذيل كحلي عليه طائر ذهبي", "الخطوط الجوية السنغافورية", "#1D2E6B", "tail"],[2, "ذيل أبيض عليه صقر بألوان ذهبية وحمراء", "طيران الخليج", "#B8955A", "tail"],
+ [2, "ذيل أبيض عليه خطوط مائلة بالأزرق والأحمر", "إير فرانس", "#0B2A5B", "tail"],[2, "ذيل عليه شريط متموج بالأحمر والأبيض والأزرق مثل العلم", "الخطوط البريطانية", "#2E5C99", "tail"],
+ [3, "ذيل أسود عليه دوامة سرخس بيضاء (كورو)", "طيران نيوزيلندا", "#141414", "tail"],[3, "ذيل أخضر غامق عليه ضربة فرشاة بيضاء مثل الجناح", "كاثي باسيفيك", "#00645A", "tail"],[2, "ذيل أبيض عليه شجرة أرز خضراء", "طيران الشرق الأوسط", "#0A7A3F", "tail"],[2, "ذيل أزرق غامق عليه رأس الصقر حورس", "مصر للطيران", "#0B2F6B", "tail"],[2, "ذيل غامق عليه تاج ذهبي", "الملكية الأردنية", "#2B2B2B", "tail"],[3, "ذيل بنفسجي عليه شعار مثل زهرة الأوركيد بالذهبي والوردي", "الخطوط التايلاندية", "#5B2C83", "tail"],
+ [2, "ذيل أحمر عليه صليب أبيض مثل العلم", "الخطوط السويسرية", "#E2001A", "tail"],[3, "ذيل أحمر وأبيض وأحمر مثل علم بلدها", "الخطوط النمساوية", "#C8102F", "tail"],[3, "ذيل أخضر عليه ورقة نفل (شامروك)", "إير لينغوس الإيرلندية", "#006A4D", "tail"],[3, "ذيل أزرق عليه وجه رجل من سكان ألاسكا الأصليين", "خطوط ألاسكا", "#01426A", "tail"]
+]},
+{id:"fam",name:"شي مشهور",tag:"FAME",q:[
+ M(1,"الباغيت"),M(1,"الجيلاتو"),M(1,"الساموراي"),M(1,"الكوالا"),M(1,"السومبريرو"),M(1,"المندي"),M(1,"النقانق والبريتزل"),
+ M(2,"الوافل والبطاطس المقلية بالمايونيز"),M(2,"السوفلاكي والجيروس"),M(2,"الدونر كباب"),M(2,"الكاري الأخضر"),M(2,"المسخّن"),M(2,"رقص السامبا"),
+ M(3,"الشنيتزل وموسيقى الفالس"),M(3,"مكعبات الليغو"),M(3,"الساونا وقرية بابا نويل في لابلاند"),M(3,"طائر الكيوي"),M(3,"زيت الأرغان والقفطان"),M(3,"الغواكامولي"),
+ M(4,"الخينكالي (زلابية محشية بالمرق)"),M(4,"البورشت (شوربة الشمندر)"),M(4,"الأريبا (خبز الذرة المحشي)"),M(4,"الرندانغ"),M(4,"الإمبانادا والأسادو"),M(4,"الشيربا وقمة إيفرست"),
+ M(5,"جبنة الحلوم"),M(5,"طائر الدودو المنقرض"),M(5,"الأموك (كاري سمك في ورق الموز)"),M(5,"البوز (زلابية لحم الضأن)"),M(5,"الأكي والسمك المملّح")
+]},
+{id:"cap",name:"عواصم",tag:"CAP",q:[
+ C(1,"السعودية","الرياض"),C(1,"ألمانيا","برلين"),C(1,"روسيا","موسكو"),C(1,"الأردن","عمّان"),C(1,"الصين","بكين"),C(1,"عُمان","مسقط"),C(1,"الإمارات","أبوظبي"),
+ C(2,"الهند","نيودلهي"),C(2,"الأرجنتين","بوينس آيرس"),C(2,"كوريا الجنوبية","سيول"),C(2,"البرتغال","لشبونة"),C(2,"إندونيسيا","جاكرتا"),C(2,"اليونان","أثينا"),
+ C(3,"كينيا","نيروبي"),C(3,"أوكرانيا","كييف"),C(3,"تشيلي","سانتياغو"),C(3,"الفلبين","مانيلا"),C(3,"بولندا","وارسو"),C(3,"كولومبيا","بوغوتا"),C(3,"أذربيجان","باكو"),
+ C(4,"أوزبكستان","طشقند"),C(4,"الإكوادور","كيتو"),C(4,"غانا","أكرا"),C(4,"قيرغيزستان","بيشكيك"),C(4,"سلوفاكيا","براتيسلافا"),C(4,"نيبال","كاتماندو"),C(4,"موريتانيا","نواكشوط"),
+ C(5,"إريتريا","أسمرة"),C(5,"بوركينا فاسو","واغادوغو"),C(5,"طاجيكستان","دوشنبه"),C(5,"فانواتو","بورت فيلا"),C(5,"بليز","بلموبان"),C(5,"مالاوي","ليلونغوي"),C(5,"بروناي","بندر سري بكاوان"),
+ [1, "ما عاصمة فرنسا؟", "باريس"],[1, "ما عاصمة الكويت؟", "مدينة الكويت"],[2, "ما عاصمة كندا؟", "أوتاوا"],[2, "ما عاصمة أستراليا؟", "كانبرا"],[3, "ما عاصمة نيجيريا؟", "أبوجا"],[4, "ما عاصمة كازاخستان؟", "أستانا"],[5, "ما عاصمة سريلانكا الإدارية؟", "سري جاياواردنابورا كوتي"],
+ [1, "ما عاصمة مصر؟", "القاهرة"],[1, "ما عاصمة اليابان؟", "طوكيو"],[2, "ما عاصمة تركيا؟", "أنقرة"],[2, "ما عاصمة البرازيل؟", "برازيليا"],[3, "ما عاصمة سويسرا؟", "برن"],[4, "ما عاصمة منغوليا؟", "أولان باتور"],[5, "ما عاصمة بوتان؟", "تيمفو"],
+ [1, "ما عاصمة قطر؟", "الدوحة"],[1, "ما عاصمة البحرين؟", "المنامة"],[2, "ما عاصمة المغرب؟", "الرباط"],[2, "ما عاصمة إيطاليا؟", "روما"],[3, "ما عاصمة النرويج؟", "أوسلو"],[3, "ما عاصمة فنلندا؟", "هلسنكي"],[4, "ما عاصمة إثيوبيا؟", "أديس أبابا"],[5, "ما عاصمة لاوس؟", "فينتيان"],
+ [1, "ما عاصمة لبنان؟", "بيروت"],[1, "ما عاصمة العراق؟", "بغداد"],[1, "ما عاصمة سوريا؟", "دمشق"],[1, "ما عاصمة اليمن؟", "صنعاء"],[2, "ما عاصمة تونس؟", "تونس"],[2, "ما عاصمة الجزائر؟", "الجزائر"],[2, "ما عاصمة السودان؟", "الخرطوم"],[2, "ما عاصمة إسبانيا؟", "مدريد"],[3, "ما عاصمة السويد؟", "ستوكهولم"],[3, "ما عاصمة ماليزيا؟", "كوالالمبور"],
+ [1, "ما عاصمة هولندا؟", "أمستردام"],[2, "ما عاصمة النمسا؟", "فيينا"],[2, "ما عاصمة بلجيكا؟", "بروكسل"],[2, "ما عاصمة الدنمارك؟", "كوبنهاغن"],[2, "ما عاصمة إيرلندا؟", "دبلن"],[1, "ما عاصمة تايلاند؟", "بانكوك"],[2, "ما عاصمة فيتنام؟", "هانوي"],[2, "ما عاصمة باكستان؟", "إسلام آباد"],[1, "ما عاصمة إيران؟", "طهران"],[3, "ما عاصمة الصومال؟", "مقديشو"],
+ [3, "ما عاصمة المجر؟", "بودابست"],[2, "ما عاصمة البيرو؟", "ليما"],[2, "ما عاصمة المكسيك؟", "مكسيكو سيتي"],[2, "ما عاصمة كوبا؟", "هافانا"],[3, "ما عاصمة آيسلندا؟", "ريكيافيك"],[2, "ما عاصمة بنغلاديش؟", "دكا"],[3, "ما عاصمة أرمينيا؟", "يريفان"],[3, "ما عاصمة السنغال؟", "داكار"],[3, "ما عاصمة فنزويلا؟", "كاراكاس"],
+ [2, "ما عاصمة التشيك؟", "براغ"],[3, "ما عاصمة رومانيا؟", "بوخارست"],[3, "ما عاصمة بلغاريا؟", "صوفيا"],[3, "ما عاصمة صربيا؟", "بلغراد"],[3, "ما عاصمة كرواتيا؟", "زغرب"],[3, "ما عاصمة جورجيا؟", "تبليسي"],[2, "ما عاصمة نيوزيلندا؟", "ويلينغتون"],[3, "ما عاصمة الأوروغواي؟", "مونتيفيديو"],[3, "ما عاصمة باراغواي؟", "أسونسيون"],[3, "ما عاصمة رواندا؟", "كيغالي"],[3, "ما عاصمة زيمبابوي؟", "هراري"],
+ [3, "ما عاصمة ألبانيا؟", "تيرانا"],[3, "ما عاصمة ليتوانيا؟", "فيلنيوس"],[3, "ما عاصمة لاتفيا؟", "ريغا"],[3, "ما عاصمة إستونيا؟", "تالين"],[3, "ما عاصمة أوغندا؟", "كمبالا"],[3, "ما عاصمة مالي؟", "باماكو"],[3, "ما عاصمة تشاد؟", "إنجامينا"],[3, "ما عاصمة جزر القمر؟", "موروني"],
+ [2, "ما عاصمة مالطا؟", "فاليتا"],[3, "ما عاصمة جنوب السودان؟", "جوبا"],[3, "ما عاصمة موزمبيق؟", "مابوتو"],[3, "ما عاصمة أنغولا؟", "لواندا"],[3, "ما عاصمة زامبيا؟", "لوساكا"],[3, "ما عاصمة بوتسوانا؟", "غابورون"],[3, "ما عاصمة الكاميرون؟", "ياوندي"],[3, "ما عاصمة غينيا؟", "كوناكري"],[3, "ما عاصمة سيراليون؟", "فريتاون"],[3, "ما عاصمة ليبيريا؟", "مونروفيا"],[3, "ما عاصمة توغو؟", "لومي"],[3, "ما عاصمة الغابون؟", "ليبرفيل"],[2, "ما عاصمة أفغانستان؟", "كابل"],[3, "ما عاصمة فيجي؟", "سوفا"],[3, "ما عاصمة هندوراس؟", "تيغوسيغالبا"],[2, "ما عاصمة كوستاريكا؟", "سان خوسيه"],[3, "ما عاصمة نيكاراغوا؟", "ماناغوا"],[3, "ما عاصمة الدومينيكان؟", "سانتو دومينغو"],[3, "ما عاصمة هايتي؟", "بورت أو برنس"],[3, "ما عاصمة غيانا؟", "جورج تاون"],[3, "ما عاصمة سورينام؟", "باراماريبو"],[3, "ما عاصمة بيلاروسيا؟", "مينسك"],[3, "ما عاصمة مولدوفا؟", "كيشيناو"],
+ [1, "ما عاصمة بريطانيا؟", "لندن"],[1, "ما عاصمة أمريكا؟", "واشنطن"],[2, "ما عاصمة ليبيا؟", "طرابلس"],[2, "ما عاصمة قبرص؟", "نيقوسيا"],[3, "ما عاصمة كمبوديا؟", "بنوم بنه"],[2, "ما عاصمة كوريا الشمالية؟", "بيونغ يانغ"],[3, "ما عاصمة تركمانستان؟", "عشق آباد"],[2, "ما عاصمة المالديف؟", "ماليه"],[3, "ما عاصمة جامايكا؟", "كينغستون"],[3, "ما عاصمة السلفادور؟", "سان سلفادور"],[3, "ما عاصمة سلوفينيا؟", "ليوبليانا"],[2, "ما عاصمة البوسنة والهرسك؟", "سراييفو"],[3, "ما عاصمة الجبل الأسود؟", "بودغوريتسا"],[3, "ما عاصمة مقدونيا الشمالية؟", "سكوبيه"],[3, "ما عاصمة تنزانيا؟", "دودوما"],[3, "ما عاصمة النيجر؟", "نيامي"],[3, "ما عاصمة ساحل العاج؟", "ياموسوكرو"],[2, "ما عاصمة الكونغو الديمقراطية؟", "كينشاسا"],[3, "ما عاصمة جمهورية الكونغو؟", "برازافيل"],[3, "ما عاصمة ناميبيا؟", "ويندهوك"],[3, "ما عاصمة مدغشقر؟", "أنتاناناريفو"],[3, "ما عاصمة موريشيوس؟", "بورت لويس"],[3, "ما عاصمة سيشل؟", "فيكتوريا"],[3, "ما عاصمة بابوا غينيا الجديدة؟", "بورت مورسبي"],[3, "ما عاصمة ميانمار؟", "نايبيداو"],
+ [3, "ما عاصمة أندورا؟", "أندورا لا فيلا"],[3, "ما عاصمة ليختنشتاين؟", "فادوز"],[3, "ما عاصمة تيمور الشرقية؟", "ديلي"],[3, "ما عاصمة ساموا؟", "أبيا"],[3, "ما عاصمة جزر سليمان؟", "هونيارا"],[3, "ما عاصمة بوروندي؟", "غيتيغا"],[3, "ما عاصمة ليسوتو؟", "ماسيرو"],[3, "ما عاصمة بنين؟", "بورتو نوفو"],[3, "ما عاصمة غينيا بيساو؟", "بيساو"],[3, "ما عاصمة غامبيا؟", "بانجول"],[3, "ما عاصمة الرأس الأخضر؟", "برايا"],[3, "ما عاصمة أفريقيا الوسطى؟", "بانغي"],[3, "ما عاصمة غينيا الاستوائية؟", "مالابو"],[2, "ما عاصمة غواتيمالا؟", "غواتيمالا سيتي"],[2, "ما عاصمة بنما؟", "بنما سيتي"],[3, "ما عاصمة جزر البهاما؟", "ناساو"],[3, "ما عاصمة ترينيداد وتوباغو؟", "بورت أوف سبين"],[3, "ما عاصمة باربادوس؟", "بريدجتاون"],[3, "ما عاصمة كوسوفو؟", "بريشتينا"],[3, "ما عاصمة تونغا؟", "نوكوالوفا"],[2, "ما عاصمة جيبوتي؟", "جيبوتي"],
+ [2, "ما عاصمة لوكسمبورغ؟", "لوكسمبورغ"],[2, "ما عاصمة موناكو؟", "موناكو"],[3, "ما عاصمة سان مارينو؟", "سان مارينو"],[2, "ما عاصمة الفاتيكان؟", "مدينة الفاتيكان"],[1, "ما عاصمة سنغافورة؟", "سنغافورة"],[3, "ما عاصمة إسواتيني؟", "مباباني"],[3, "ما عاصمة ساو تومي وبرينسيب؟", "ساو تومي"],[3, "ما عاصمة غرينادا؟", "سانت جورجز"],[3, "ما عاصمة سانت لوسيا؟", "كاستريز"],[3, "ما عاصمة دومينيكا؟", "روسو"],[3, "ما عاصمة أنتيغوا وباربودا؟", "سانت جونز"],[3, "ما عاصمة سانت كيتس ونيفيس؟", "باستير"],[3, "ما عاصمة سانت فينسنت والغرينادين؟", "كينغستاون"],[3, "ما عاصمة كيريباتي؟", "تاراوا الجنوبية"],[3, "ما عاصمة توفالو؟", "فونافوتي"],[3, "ما عاصمة بالاو؟", "نغيرولمود"],[3, "ما عاصمة جزر مارشال؟", "ماجورو"],[3, "ما عاصمة ميكرونيزيا؟", "باليكير"]
+]}
+];
+const ITEMS={};
+CATS.forEach((c,ci)=>{c.items=c.q.map((a,i)=>{const it={id:c.id+"2_"+i,c:ci,l:a[0],q:a[1],a:a[2],v:a[3],vt:a[4]};it.k=it.vt||(/^[A-Z]{3}$/.test(it.a)?"iata":"txt");ITEMS[it.id]=it;return it;});});
+
+const LEVELS={6:[[1,100],[1,100],[2,200],[3,300],[4,400],[5,500]],3:[[1,100],[3,300],[5,500]]};
+const lv=()=>LEVELS[S.size]||LEVELS[6];
+const solo=()=>S.n===1;
+const AVS=["✈️","🐪","🦅","🧭","🌴","🧳","🌍","🐆"];
+const HELP={call:"☎ اتصال",dbl:"×2 دبل",opt:"خيارات",half:"½ حذف اثنين"};
+const hkeys=()=>solo()?["half","dbl"]:["call","dbl","opt"];
+
+/* ---------- state ---------- */
+const KEY="lt-state",SEEN="lt-seen";
+function ld(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}}
+function sv(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+let seen=new Set(ld(SEEN)||[]);
+let S=ld(KEY)||{phase:"intro",slide:0,n:2,game:1,teams:[
+ {name:"الفريق الأول",av:"✈️"},{name:"الفريق الثاني",av:"🐪"},{name:"الفريق الثالث",av:"🦅"}]};
+if(!S.size)S.size=6;
+let confirmEnd=false;
+const save=()=>sv(KEY,S);
+const team=()=>S.teams.slice(0,S.n);
+const esc=s=>String(s).replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[ch]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function pick(cat,l,used){
+  let list=[];for(const d of [0,-1,1,-2,2]){list=cat.items.filter(x=>x.l===l+d&&!used.has(x.id));if(list.length)break;}
+  const fresh=list.filter(x=>!seen.has(x.id));const pool=fresh.length?fresh:list;
+  const it=pool[Math.random()*pool.length|0];used.add(it.id);return it.id;
+}
+function mkOpts(it){const others=[...new Set(CATS[it.c].items.filter(x=>x.k===it.k&&x.a!==it.a).map(x=>x.a))];return shuf([it.a,...shuf(others).slice(0,3)]);}
+const inGame=()=>S.board&&!S.board.every(col=>col.every(t=>t.by!==null));
+function newGame(){
+  S.teams.forEach(t=>{t.score=0;t.h={call:1,dbl:1,opt:1,half:1}});
+  S.board=CATS.map(c=>{const u=new Set();return lv().map(([l,v])=>({id:pick(c,l,u),v,by:null}))});
+  S.turn=Math.random()*S.n|0;S.cur=null;S.phase="board";confirmEnd=false;
+}
+
+/* ---------- views ---------- */
+const brand=()=>`<div class="brand"><span class="logo">لا تتفلسف</span><span class="flt">FLT ${String(S.game).padStart(3,"0")}</span></div>`;
+
+const STEPS=[
+ ["لوحدك أو مع الشلة","لوحدك: كل سؤال له 4 اختيارات، تضغط على جوابك واللعبة تصحّح. مع الشلة: فريقين أو ثلاثة ومقدّم يصحّح."],
+ ["اختاروا خانة بالدور","كل فريق يختار فئة ونقاط من 100 إلى 500. كل ما زادت النقاط صعب السؤال. اللوحة الكاملة فيها 6 أسئلة لكل فئة، والسريعة فيها 3: ‏100 و300 و500."],
+ ["جاوبوا قبل لا يطول المؤقت","المقدّم يضغط «اظهر الجواب» ويحدد مين جاوب صح، والدور ينتقل للفريق اللي بعده."],
+ ["استخدموا المساعدات بذكاء","كل مساعدة مرة وحدة في اللعبة. للفرق: ☎ اتصال، ×2 دبل، وخيارات. للعب لوحدك: ½ حذف إجابتين، و×2 دبل."],
+ ["الأعلى نقاط يفوز","لما تخلص اللوحة تطلع النتيجة. وتقدرون تعدلون النقاط يدوياً بـ + و −."]
+];
+function vIntro(){
+  return `<div class="center"><p class="hero">لا تتفلسف</p>
+  <div class="cats">${CATS.map(c=>`<span>${c.name}</span>`).join("")}</div>
+  <div class="modes">
+   <button class="mode" data-act="solo"><span class="mi">👤</span><b>العب لوحدك</b><small>اختيارات تضغط عليها، واللعبة تصحّح لك</small></button>
+   <button class="mode" data-act="group"><span class="mi">👥</span><b>العب مع الشلة</b><small>فريقين أو ثلاثة، ومقدّم يصحّح</small></button>
+  </div>
+  ${inGame()?`<button class="btn" data-act="resume">كمّل اللعبة الحالية ←</button>`:""}
+  <h2 class="slideh" style="margin-top:10px">طريقة اللعب</h2>
+  <ol class="steps">${STEPS.map(([h,p])=>`<li><h3>${h}</h3><p>${p}</p></li>`).join("")}</ol></div>`;
+}
+function vSetup(){
+  const taken=t=>team().filter((_,j)=>j!==t).map(x=>x.av);
+  return `<div class="center"><p class="hero" style="font-size:clamp(40px,7vw,70px)">لا تتفلسف</p>${solo()?`<h2 class="slideh">تلعب لوحدك</h2>`:""}
+  <div class="opts-row"><div><p class="sub" style="margin-bottom:8px">كم لاعب؟</p><div class="seg">${[[1,"لوحدي"],[2,"فريقين"],[3,"٣ فرق"]].map(([n,l])=>`<button class="${S.n===n?"on":""}" data-act="n" data-n="${n}">${l}</button>`).join("")}</div></div>
+  <div><p class="sub" style="margin-bottom:8px">حجم اللوحة</p><div class="seg">${[[6,"كاملة · 6"],[3,"سريعة · 3"]].map(([n,l])=>`<button class="${S.size===n?"on":""}" data-act="size" data-n="${n}">${l}</button>`).join("")}</div>
+  <p class="sub" style="margin-top:6px;font-size:13px">${S.size===3?"لكل فئة 3 أسئلة: 100 · 300 · 500":"لكل فئة 6 أسئلة: 100 · 100 · 200 · 300 · 400 · 500"}</p></div></div>
+  ${team().map((t,i)=>`<div class="trow"><input id="tn${i}" data-i="${i}" value="${esc(t.name)}" maxlength="18" aria-label="${solo()?"اسمك":"اسم الفريق "+(i+1)}">
+   <div class="avs">${AVS.map(a=>`<button class="${t.av===a?"on":""}" data-act="av" data-i="${i}" data-a="${a}" ${taken(i).includes(a)?"disabled":""}>${a}</button>`).join("")}</div></div>`).join("")}
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn primary" data-act="start">إقلاع ✈</button><button class="btn" data-act="howto">طريقة اللعب</button></div></div>`;
+}
+function teamsBar(){
+  return `<footer class="teams">${team().map((t,i)=>`<div class="team ${S.turn===i?"on":""}"><span class="av">${t.av}</span>
+   <div class="tinfo"><div class="tname">${esc(t.name)}</div><div class="score">${t.score}</div>
+   <div class="pips">${hkeys().map(k=>`<span class="pip ${t.h[k]?"":"used"}">${HELP[k]}</span>`).join("")}</div></div>
+   <div class="adj"><button data-act="adj" data-i="${i}" data-d="100" aria-label="زيد 100">+</button><button data-act="adj" data-i="${i}" data-d="-100" aria-label="نقص 100">−</button></div></div>`).join("")}</footer>`;
+}
+function vBoard(){
+  const cur=team()[S.turn];
+  return `<header class="bar">${brand()}<div class="turn"><span class="dot"></span>${solo()?`تلعب لحالك: <b>${cur.av} ${esc(cur.name)}</b>`:`الدور على <b>${cur.av} ${esc(cur.name)}</b>`}</div>
+  <div style="display:flex;gap:8px"><button class="btn" data-act="menu">القائمة</button>${solo()?"":`<button class="btn" data-act="pass">تخطي الدور</button>`}<button class="btn ${confirmEnd?"warn":""}" data-act="end">${confirmEnd?"متأكد؟ اضغط للإنهاء":"إنهاء اللعبة"}</button></div></header>
+  <main class="board" style="grid-template-columns:repeat(${CATS.length},minmax(0,1fr));grid-template-rows:auto repeat(${S.board[0].length},minmax(0,1fr))">${CATS.map((c,ci)=>`<div class="col"><div class="ch"><span class="tag">${c.tag}</span><span class="cn">${c.name}</span></div>
+   ${S.board[ci].map((t,ti)=>t.by===null?`<button class="tile" data-act="open" data-c="${ci}" data-t="${ti}">${t.v}</button>`
+     :`<div class="tile done">${t.by>=0?S.teams[t.by].av:"✕"}</div>`).join("")}</div>`).join("")}</main>${teamsBar()}`;
+}
+function tailSvg(col){
+  return `<svg viewBox="0 0 220 170" role="img" aria-label="ذيل طائرة"><path d="M30 160 L105 22 Q114 8 134 9 L176 12 Q186 13 182 24 L140 160 Z" fill="${col}" stroke="var(--line)" stroke-width="3"/><rect x="6" y="152" width="208" height="16" rx="8" fill="var(--muted)" opacity=".5"/></svg>`;
+}
+function vQuestion(){
+  const c=S.cur,it=ITEMS[c.id],cat=CATS[it.c],tile=S.board[c.c][c.t];
+  let vis="";
+  if(it.vt==="flag")vis=`<div class="vis-flag">${it.v}</div>`;
+  else if(it.vt==="code")vis=`<div class="vis-code">${it.v}</div>`;
+  else if(it.vt==="item")vis=`<div class="vis-item">${esc(it.v)}</div>`;
+  else if(it.vt==="tail")vis=`<div class="vis-tail">${tailSvg(it.v)}</div>`;
+  const opts=!c.opts?"":solo()
+    ?`<div class="opts solo">${c.opts.map((o,k)=>{const cls=c.pick==null?"":o===it.a?"right":o===c.pick?"wrong":"";const g=c.gone.includes(o);
+       return `<button class="opt ${cls} ${g?"gone":""}" data-act="choose" data-o="${k}" ${c.pick!=null||g?"disabled":""}>${esc(o)}</button>`}).join("")}</div>`
+    :`<div class="opts">${c.opts.map(o=>`<div class="opt ${c.rev&&o===it.a?"right":""}">${esc(o)}</div>`).join("")}</div>`;
+  const ok=c.pick===it.a,gain=tile.v*(c.dbl.includes(0)?2:1);
+  const bottom=solo()?(c.pick==null?`<p class="sub" style="margin:0">اضغط على جوابك</p>`
+    :`<div class="ans ${ok?"":"bad"}"><small>${ok?"صح عليك!":"غلط، الجواب الصحيح"}</small><strong>${ok?"+"+gain:esc(it.a)}</strong></div><button class="btn primary" data-act="next">التالي ←</button>`)
+   :c.rev?`<div class="ans"><small>الجواب</small><strong>${esc(it.a)}</strong></div>
+    ${solo()?`<div class="who"><button class="btn ok" data-act="award" data-i="0">✓ صح +${tile.v*(c.dbl.includes(0)?2:1)}</button><button class="btn none" data-act="award" data-i="-1">✕ غلط</button></div>`:`<p class="sub" style="margin:0">مين جاوب صح؟</p><div class="who">${team().map((t,i)=>`<button class="btn" data-act="award" data-i="${i}">${t.av} ${esc(t.name)} +${tile.v*(c.dbl.includes(i)?2:1)}</button>`).join("")}<button class="btn none" data-act="award" data-i="-1">ولا أحد</button></div>`}`
+    :`<button class="btn primary" data-act="reveal">اظهر الجواب</button>`;
+  const call=c.call?`<div class="overlay"><div class="callbox"><div>☎ ${S.teams[c.call.t].av} ${esc(S.teams[c.call.t].name)} يتصل بصديق</div><div class="big" id="cd">30</div><button class="btn" data-act="callx">إغلاق</button></div></div>`:"";
+  return `<header class="bar">${brand()}<div class="qmeta"><span class="tag" style="display:inline">${cat.tag}</span>${cat.name} · <b>${tile.v}</b> نقطة</div><button class="btn" data-act="back">رجوع للوحة</button></header>
+  <main class="qwrap"><section class="qcard">
+   <div class="timer"><span id="tm">00:00</span><button data-act="tp" aria-label="إيقاف أو تشغيل">${c.run?"❚❚":"▶"}</button><button data-act="tr" aria-label="إعادة المؤقت">↺</button></div>
+   <p class="qtext">${esc(it.q)}</p>${vis}${opts}${bottom}</section>
+   <aside class="side">${team().map((t,i)=>`<div class="hteam ${S.turn===i?"on":""}"><div class="hhead"><span class="av">${t.av}</span>${esc(t.name)} ${c.dbl.includes(i)?'<span class="dbl">دبل</span>':""}</div>
+    <div class="helps" style="grid-template-columns:repeat(${hkeys().length},minmax(0,1fr))">${hkeys().map(k=>`<button class="help" data-act="help" data-k="${k}" data-i="${i}" ${t.h[k]&&!c.rev?"":"disabled"}>${HELP[k]}</button>`).join("")}</div></div>`).join("")}</aside></main>${call}`;
+}
+function vEnd(){
+  const r=team().map((t,i)=>({...t,i})).sort((a,b)=>b.score-a.score);
+  const tie=r.length>1&&r[0].score===r[1].score;
+  const max=S.board.flat().reduce((a,t)=>a+t.v,0),right=S.board.flat().filter(t=>t.by===0).length,all=S.board.flat().length;
+  const head=solo()?`<p class="hero">${r[0].score}</p><h2 class="slideh">من أصل ${max} نقطة</h2><p class="sub">جاوبت صح على ${right} من ${all} سؤال</p>`
+    :`<p class="hero">${tie?"تعادل!":r[0].av}</p><h2 class="slideh">${tie?"ما في فائز هالمرة":"الفائز: "+esc(r[0].name)}</h2>`;
+  return `<div class="center">${head}
+  <div class="rank">${r.map((t,k)=>`<div class="team ${k===0&&!tie?"first":""}"><span class="av">${t.av}</span><div class="tinfo"><div class="tname">${esc(t.name)}</div></div><div class="score">${t.score}</div></div>`).join("")}</div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center"><button class="btn primary" data-act="again">لعبة جديدة</button><button class="btn" data-act="teams">الإعدادات</button><button class="btn" data-act="menu">القائمة</button></div></div>`;
+}
+
+const app=document.getElementById("app");
+function render(){
+  app.innerHTML={intro:vIntro,setup:vSetup,board:vBoard,question:vQuestion,end:vEnd}[S.phase]();
+  tick();save();
+}
+
+/* ---------- timer ---------- */
+const el=c=>c.acc+(c.run?Date.now()-c.t0:0);
+function tick(){
+  const c=S.cur;if(S.phase!=="question"||!c)return;
+  const s=Math.floor(el(c)/1000),tm=document.getElementById("tm");
+  if(tm){tm.textContent=String(s/60|0).padStart(2,"0")+":"+String(s%60).padStart(2,"0");tm.classList.toggle("late",s>=60);}
+  const cd=document.getElementById("cd");
+  if(cd&&c.call){const left=Math.max(0,Math.ceil((c.call.end-Date.now())/1000));cd.textContent=left||"خلص";}
+}
+setInterval(tick,250);
+
+/* ---------- actions ---------- */
+const act={
+  skip(){S.phase="setup";},
+ solo(){S.n=1;S.phase="setup";},
+ group(){if(S.n===1)S.n=2;S.phase="setup";},
+ resume(){S.phase=S.cur?"question":"board";},
+ menu(){S.phase="intro";},
+ choose(d){const c=S.cur;if(c.pick!=null)return;c.pick=c.opts[+d.o];c.acc=el(c);c.run=false;c.rev=true;},
+ next(){act.award({i:S.cur.pick===ITEMS[S.cur.id].a?"0":"-1"});},
+ howto(){S.phase="intro";},
+ n(d){S.n=+d.n;},
+ size(d){S.size=+d.n;},
+ av(d){S.teams[d.i].av=d.a;},
+ start(){team().forEach((t,i)=>{if(!t.name.trim())t.name=solo()?"اللاعب":["الفريق الأول","الفريق الثاني","الفريق الثالث"][i]});newGame();
+   try{navigator.wakeLock&&navigator.wakeLock.request("screen").catch(()=>{})}catch(e){}},
+ open(d){confirmEnd=false;const t=S.board[d.c][d.t];S.cur={c:+d.c,t:+d.t,id:t.id,rev:false,pick:null,gone:[],opts:solo()?mkOpts(ITEMS[t.id]):null,dbl:[],call:null,acc:0,t0:Date.now(),run:true};S.phase="question";},
+ back(){S.cur=null;S.phase="board";},
+ reveal(){const c=S.cur;c.acc=el(c);c.run=false;c.rev=true;},
+ tp(){const c=S.cur;if(c.run){c.acc=el(c);c.run=false}else{c.t0=Date.now();c.run=true}},
+ tr(){const c=S.cur;c.acc=0;c.t0=Date.now();c.run=true;},
+ help(d){const c=S.cur,t=S.teams[d.i],it=ITEMS[c.id];if(!t.h[d.k])return;t.h[d.k]=0;
+   if(d.k==="dbl")c.dbl.push(+d.i);
+   if(d.k==="half")c.gone=shuf(c.opts.filter(o=>o!==it.a)).slice(0,2);
+   if(d.k==="call")c.call={t:+d.i,end:Date.now()+30000};
+   if(d.k==="opt"){const others=[...new Set(CATS[it.c].items.filter(x=>x.k===it.k&&x.a!==it.a).map(x=>x.a))];c.opts=shuf([it.a,...shuf(others).slice(0,3)]);}
+ },
+ callx(){S.cur.call=null;},
+ award(d){const c=S.cur,tile=S.board[c.c][c.t],i=+d.i;
+   if(i>=0)S.teams[i].score+=tile.v*(c.dbl.includes(i)?2:1);
+   tile.by=i;seen.add(c.id);sv(SEEN,[...seen]);S.cur=null;S.turn=(S.turn+1)%S.n;
+   S.phase=S.board.every(col=>col.every(t=>t.by!==null))?"end":"board";},
+ pass(){S.turn=(S.turn+1)%S.n;},
+ adj(d){S.teams[d.i].score+=+d.d;},
+ end(){if(!confirmEnd){confirmEnd=true;setTimeout(()=>{if(confirmEnd){confirmEnd=false;if(S.phase==="board")render()}},4000);return;}confirmEnd=false;S.phase="end";},
+ again(){S.game++;newGame();},
+ teams(){S.game++;S.phase="setup";}
+};
+app.addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(!b||b.disabled)return;act[b.dataset.act](b.dataset);render();});
+app.addEventListener("input",e=>{if(e.target.dataset.i!==undefined&&e.target.tagName==="INPUT"){S.teams[e.target.dataset.i].name=e.target.value;save();}});
+if(S.phase==="question"&&!S.cur)S.phase="board";
+if(S.phase==="board"||S.phase==="question"||S.phase==="end")S.phase="intro";
+if(S.board&&(S.board.length!==CATS.length||S.board[0].length!==lv().length||S.board.some(col=>col.some(t=>!ITEMS[t.id])))){S.board=null;S.cur=null;}
+S.teams.forEach(t=>{if(t.h&&t.h.half==null)t.h.half=1});
+render();
+</script>
+
+<!--FCNET--><script>window.FCNET_CFG = { game: 'travel', label: 'لا تتفلسف', pos: 'bl' };</script><script src="../fcnet.js"></script><!--/FCNET--></body></html>

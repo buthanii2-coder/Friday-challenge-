@@ -1,0 +1,1518 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>حروف</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lalezar&family=Readex+Pro:wght@400;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+/* Layout: a 90s Gulf TV studio set — honeycomb board centre stage, red podium right, green podium left, host desk docked beneath. Deliberately single dark theme (broadcast look). */
+:root{
+  --bg:#0a0f2e; --bg2:#121a4a; --panel:#18205c; --line:#2d3888;
+  --gold:#f7c52d; --gold2:#cf8a10; --on-gold:#191530;
+  --green:#19a957; --green2:#0b6a35; --red:#e2343f; --red2:#951620;
+  --violet:#8b5dff; --ink:#f5f2ff; --muted:#a6aee0; --cyan:#3fd6e6; --steel:#26398f; --steel2:#4a66d0; --lime:#b8f04a;
+  --f-display:"Lalezar","Readex Pro",Tahoma,system-ui,sans-serif;
+  --f-body:"Readex Pro",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  --f-digit:"Share Tech Mono",ui-monospace,Menlo,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:radial-gradient(120% 60% at 50% -12%,color-mix(in srgb,var(--violet) 38%,transparent),transparent 62%),var(--bg);background-color:var(--bg);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.6;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:12px}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--ink) 4%,transparent) 0 1px,transparent 1px 3px);z-index:50}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;line-height:1.2;margin:0;text-wrap:balance}
+.btn{font:600 1rem var(--f-body);color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:.6em 1.05em;cursor:pointer;min-height:44px;transition:transform .08s,border-color .15s,filter .15s}
+.btn:hover{border-color:var(--gold)}
+.btn:active{transform:translateY(1px)}
+.btn:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.cell:focus{outline:none}.cell:focus-visible .hx{stroke:var(--cyan);stroke-width:7}
+.btn.gold{background:linear-gradient(var(--gold),var(--gold2));color:var(--on-gold);border-color:transparent;font-weight:700}
+.btn.g{background:var(--green);border-color:transparent}
+.btn.r{background:var(--red);border-color:transparent}
+.btn.v{background:color-mix(in srgb,var(--violet) 40%,var(--panel));border-color:var(--violet)}
+.btn.sm{min-height:36px;padding:.35em .8em;font-size:.9rem}
+.btn:disabled{opacity:.38;cursor:not-allowed}
+.btn.on{border-color:var(--gold);box-shadow:inset 0 0 0 2px var(--gold)}
+label{font-size:.9rem;color:var(--muted)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:.5em .7em;width:100%;min-width:0}
+input[type=range]{padding:0;accent-color:var(--gold)}
+input[type=checkbox]{width:auto;accent-color:var(--gold);transform:scale(1.25)}
+.screen{max-width:1500px;margin:0 auto}
+.narrow{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:18px;padding-block:12px 40px}
+.topbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.topbar h2{font-size:2rem;color:var(--gold);flex:1}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field{display:flex;flex-direction:column;gap:4px;min-width:0}
+.note{font-size:.88rem;color:var(--muted)}
+.muted{color:var(--muted)}
+
+/* ---------- Home ---------- */
+[hidden]{display:none!important}
+#studio{position:fixed;inset:0;z-index:-1;pointer-events:none;transition:opacity .4s}
+#studio svg{width:100%;height:100%;display:block}
+body:not(.on-home) #studio{opacity:.45}
+.title-badge{display:inline-block;padding:5px;background:linear-gradient(var(--gold),var(--cyan) 50%,var(--gold2));clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--bg) 80%,transparent));font-family:var(--f-display);font-weight:400;line-height:1.1;margin:0}
+.title-badge>span{display:block;clip-path:polygon(8% 0,92% 0,100% 50%,92% 100%,8% 100%,0 50%);background:linear-gradient(var(--steel2),var(--steel) 45%,var(--bg2));padding:.14em 1.25em .02em;color:var(--gold);-webkit-text-stroke:2px var(--gold2);paint-order:stroke fill;text-shadow:0 5px 0 var(--gold2),0 8px 18px color-mix(in srgb,var(--bg) 70%,transparent)}
+.title-badge.big{font-size:clamp(3.4rem,11vw,6.6rem)}
+.title-badge.sm{font-size:1.6rem;padding:3px}
+.title-badge.sm>span{padding:.18em 1.3em .02em;line-height:1.25;-webkit-text-stroke:1px var(--gold2)}
+.home{display:flex;flex-direction:column;align-items:center;gap:22px;padding-block:10px 30px;text-align:center}
+.studio{display:grid;grid-template-columns:minmax(150px,1fr) minmax(0,2.5fr) minmax(150px,1fr);gap:22px;align-items:end;width:100%;max-width:1250px}
+.studio .pod-r{order:1}.studio .board-frame{order:2}.studio .pod-g{order:3}
+#homeBoard{display:block;width:100%;height:auto}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;width:100%;max-width:1250px}
+.menu .btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:62px;font-size:1.15rem;font-weight:700;border-radius:999px;border:3px solid var(--gold);background:linear-gradient(var(--steel2),var(--steel) 40%,var(--bg2));box-shadow:inset 0 2px 0 color-mix(in srgb,var(--ink) 25%,transparent),0 0 16px color-mix(in srgb,var(--gold) 30%,transparent),0 6px 14px color-mix(in srgb,var(--bg) 70%,transparent);padding-inline:1.6em;flex:1 1 0;min-width:max-content}
+.menu .btn svg{width:1.6em;height:1.6em;flex:none;fill:var(--gold)}
+.menu .btn.gold{background:linear-gradient(color-mix(in srgb,var(--gold) 60%,var(--ink)),var(--gold) 40%,var(--gold2));color:var(--on-gold);font-size:1.35rem;border-color:color-mix(in srgb,var(--gold) 60%,var(--ink))}
+.menu .btn.gold svg{fill:var(--on-gold)}
+.menu2{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.menu2 .btn{border-radius:999px;background:color-mix(in srgb,var(--bg) 70%,transparent);border-color:var(--gold2)}
+.online-note{max-width:680px;font-size:.85rem;color:var(--muted);background:color-mix(in srgb,var(--bg) 75%,transparent);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+/* Podium — shared by home and game */
+.podium{position:relative;background:linear-gradient(170deg,var(--steel2),var(--steel) 35%,var(--bg2) 100%);border:4px solid color-mix(in srgb,var(--ink) 35%,var(--steel2));border-radius:14px;padding:16px 14px 18px;display:flex;flex-direction:column;align-items:center;gap:12px;box-shadow:inset 0 2px 0 color-mix(in srgb,var(--ink) 35%,transparent),inset 0 -10px 24px color-mix(in srgb,var(--bg) 60%,transparent),0 14px 30px color-mix(in srgb,var(--bg) 80%,transparent)}
+.podium::after{content:"";position:absolute;inset:auto 10% -4px;height:4px;background:linear-gradient(90deg,transparent,var(--gold),transparent);filter:blur(1px)}
+.pill{width:100%;background:linear-gradient(color-mix(in srgb,var(--tc) 70%,var(--ink)),var(--tc) 40%,var(--tc2));border:3px solid var(--gold);border-radius:999px;padding:.12em .7em 0;font-family:var(--f-display);font-size:1.45rem;color:var(--ink);text-align:center;line-height:1.35;overflow-wrap:anywhere;box-shadow:0 0 14px color-mix(in srgb,var(--tc) 50%,transparent);text-shadow:0 2px 0 var(--tc2)}
+.digits{width:100%;text-align:center;background:linear-gradient(var(--bg),color-mix(in srgb,var(--bg2) 80%,var(--bg)));border:3px solid color-mix(in srgb,var(--ink) 45%,var(--steel));border-radius:14px;padding:0 .3em;font-family:var(--f-digit);font-size:clamp(2rem,3.6vw,3.2rem);color:var(--ink);text-shadow:0 0 12px color-mix(in srgb,var(--cyan) 80%,transparent);font-variant-numeric:tabular-nums;line-height:1.3;font-style:italic;letter-spacing:.06em;box-shadow:inset 0 0 18px color-mix(in srgb,var(--bg) 90%,transparent)}
+.rounds{background:linear-gradient(var(--steel),var(--bg2));border:3px solid color-mix(in srgb,var(--ink) 30%,var(--steel));border-radius:14px;min-width:5em;text-align:center;font-family:var(--f-digit);font-size:1.7rem;color:var(--ink);line-height:1.4}
+.plabel{font-size:.72rem;color:var(--muted);margin:-8px 0 -2px;letter-spacing:.05em}
+
+/* ---------- Game ---------- */
+.game{display:grid;gap:14px;grid-template-columns:minmax(150px,1fr) minmax(0,3.3fr) minmax(150px,1fr);grid-template-areas:"bar bar bar" "red board green" "red q green" "host host host";align-items:start}
+.gbar{grid-area:bar;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gbar .round{flex:1;text-align:center;font-family:var(--f-display);font-size:1.5rem;color:var(--gold)}
+.team{transition:box-shadow .2s}
+.team-r{grid-area:red}.team-g{grid-area:green}
+.team-r,.pod-r{--tc:var(--red);--tc2:var(--red2)}
+.team-g,.pod-g{--tc:var(--green);--tc2:var(--green2)}
+.team.active{box-shadow:0 0 0 3px var(--tc),0 0 34px color-mix(in srgb,var(--tc) 55%,transparent)}
+.team.locked .buzz{filter:grayscale(.8) brightness(.6)}
+.tplayer{font-size:.85rem;color:var(--muted);min-height:1.4em;text-align:center}
+.adj{display:flex;gap:6px;align-items:center}
+.buzz{width:min(140px,100%);max-width:100%;aspect-ratio:1;border-radius:50%;cursor:pointer;color:var(--ink);font-family:var(--f-display);font-size:1.7rem;border:6px solid var(--tc2);background:radial-gradient(circle at 35% 28%,color-mix(in srgb,var(--tc) 55%,var(--ink)),var(--tc) 52%,var(--tc2));box-shadow:0 8px 0 var(--tc2),0 12px 24px color-mix(in srgb,var(--bg) 70%,transparent);touch-action:manipulation;user-select:none;-webkit-user-select:none;line-height:1}
+.buzz small{display:block;font-family:var(--f-digit);font-size:.75rem;opacity:.8;margin-top:4px}
+.buzz:active,.buzz.hit{transform:translateY(6px);box-shadow:0 2px 0 var(--tc2)}
+.buzz.hit{animation:flash .5s 2}
+@keyframes flash{50%{box-shadow:0 2px 0 var(--tc2),0 0 50px 12px var(--tc)}}
+.board-wrap{grid-area:board;position:relative;min-width:0}
+#board{display:block}
+.caption{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);max-width:92%;background:color-mix(in srgb,var(--violet) 85%,var(--bg));color:var(--ink);border-radius:999px;padding:.35em 1.1em;font-weight:600;font-size:.95rem;box-shadow:0 0 22px color-mix(in srgb,var(--violet) 60%,transparent);transition:opacity .3s;text-align:center}
+.caption b{font-family:var(--f-digit);font-weight:400;font-size:.75rem;opacity:.75;margin-inline-end:8px;letter-spacing:.1em}
+.caption.off{opacity:0}
+.qpanel{grid-area:q;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;min-height:150px}
+.qletter{width:84px;aspect-ratio:.866;max-width:100%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);background:linear-gradient(var(--gold),var(--gold2));color:var(--on-gold);display:grid;place-items:center;font-family:var(--f-display);font-size:3rem;line-height:1}
+.qbody{display:flex;flex-direction:column;gap:8px;min-width:0}
+.qmeta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:.8rem}
+.chip{border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--muted)}
+.qtext{font-size:clamp(1.15rem,2.3vw,1.85rem);font-weight:700;line-height:1.45}
+.qidle{font-family:var(--f-display);font-size:1.6rem;color:var(--muted)}
+.tline{display:flex;align-items:center;gap:12px}
+.tbar{flex:1;height:12px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.tfill{height:100%;width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));transform-origin:right;transition:width .1s linear}
+.tfill.low{background:var(--red)}
+.tdig{font-family:var(--f-digit);font-size:1.8rem;color:var(--gold);min-width:2.2ch;text-align:center;font-variant-numeric:tabular-nums}
+.tdig.low{color:var(--red);animation:blink .5s infinite alternate}
+@keyframes blink{to{opacity:.4}}
+.status{font-weight:700;font-size:1.05rem}
+.status.g{color:var(--green)}.status.r{color:var(--red)}
+.pubans{background:var(--bg);border-radius:10px;padding:6px 12px;border-inline-start:4px solid var(--gold)}
+.host summary{cursor:pointer;font-family:var(--f-display);font-size:1.25rem;color:var(--violet)}
+.host .hgrid{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.hans{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;min-height:44px}
+.hans .a{font-size:1.25rem;font-weight:700;color:var(--gold)}
+.hans .blur{filter:blur(7px);user-select:none}
+.keys{font-size:.8rem;color:var(--muted)}
+kbd{font-family:var(--f-digit);border:1px solid var(--line);border-radius:5px;padding:0 5px;background:var(--bg)}
+
+/* SVG board */
+.bgCyan{fill:var(--cyan)}.fG{fill:url(#gGreen);stroke:var(--green2);stroke-width:2}.fR{fill:url(#gRed);stroke:var(--red2);stroke-width:2}
+.board-frame{border-radius:6px;overflow:hidden;box-shadow:0 0 0 4px color-mix(in srgb,var(--cyan) 60%,var(--bg)),0 18px 40px color-mix(in srgb,var(--bg) 80%,transparent),0 0 60px color-mix(in srgb,var(--cyan) 30%,transparent)}
+#homeBoard .cell{cursor:default}
+.cell{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .15s}
+.cell .hx{fill:url(#gGold);stroke:var(--gold2);stroke-width:3;transition:fill .3s}
+.cell .hi{fill:url(#gHi);pointer-events:none}
+.cell text{font-family:var(--f-display);font-size:40px;fill:var(--on-gold);text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cell:hover .hx{filter:brightness(1.12)}
+.cell.own-g .hx{fill:url(#gGreen);stroke:var(--green2)}
+.cell.own-r .hx{fill:url(#gRed);stroke:var(--red2)}
+.cell.own-g text,.cell.own-r text{fill:var(--ink)}
+.cell.sel{animation:selp .9s ease-in-out infinite}
+.cell.sel .hx{stroke:var(--ink);stroke-width:6}
+@keyframes selp{50%{transform:scale(1.07)}}
+.cell.claim{animation:pop .55s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.55) rotate(-25deg)}100%{transform:scale(1)}}
+.cell.win .hx{animation:wglow .8s ease-in-out infinite alternate;animation-delay:var(--d,0s)}
+@keyframes wglow{to{filter:brightness(1.7) drop-shadow(0 0 10px var(--gold))}}
+.board.edit .cell .hx{stroke-dasharray:8 6}
+
+/* Overlay */
+.ovl{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:color-mix(in srgb,var(--bg) 82%,transparent);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.ovl canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ovl .box{position:relative;background:var(--bg2);border:2px solid var(--gold);border-radius:22px;padding:28px;text-align:center;display:flex;flex-direction:column;gap:14px;max-width:520px;width:100%;box-shadow:0 0 60px color-mix(in srgb,var(--gold) 35%,transparent)}
+.ovl h2{font-size:clamp(2rem,7vw,3.2rem)}
+.ovl .tally{font-family:var(--f-digit);font-size:2.4rem;color:var(--gold)}
+
+/* Minute challenge */
+.mc-clock{font-family:var(--f-digit);font-size:clamp(4rem,18vw,8rem);line-height:1;color:var(--gold);text-align:center;text-shadow:0 0 30px color-mix(in srgb,var(--gold) 50%,transparent);font-variant-numeric:tabular-nums}
+.mc-clock.low{color:var(--red)}
+.mc-stats{display:flex;justify-content:space-around;text-align:center;gap:10px}
+.mc-stats b{display:block;font-family:var(--f-digit);font-size:2.2rem;color:var(--ink)}
+
+/* Bank */
+.lcounts{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.lc{background:var(--panel);border:1px solid var(--line);border-radius:10px;text-align:center;padding:4px 0;cursor:pointer;color:var(--ink);font:inherit}
+.lc b{display:block;font-family:var(--f-display);font-size:1.5rem;line-height:1.2;color:var(--gold)}
+.lc span{font-family:var(--f-digit);font-size:.8rem;color:var(--muted)}
+.lc.on{border-color:var(--gold)}
+.qlist{display:flex;flex-direction:column;gap:6px}
+.qlist details{background:var(--panel);border-radius:10px;padding:8px 12px}
+.qlist summary{cursor:pointer}
+.qlist .ans{color:var(--gold);font-weight:700}
+.err{color:var(--red);font-weight:600}
+.ok{color:var(--green);font-weight:600}
+.sounds{display:grid;grid-template-columns:1fr auto auto;gap:8px;align-items:center}
+.sounds input[type=file]{font-size:.75rem;padding:4px;max-width:170px}
+
+@media (max-width:860px){
+  .studio{grid-template-columns:1fr 1fr;gap:10px}
+  .studio .board-frame{order:0;grid-column:1/-1}
+  .studio .podium{order:1}
+  .studio .pill{font-size:1.1rem}
+  .studio .digits{font-size:1.6rem}
+  .menu .btn{flex:1 1 40%;min-width:0;font-size:1rem;padding-inline:.8em}
+  .menu .btn.gold{flex-basis:100%}
+  .grid2{grid-template-columns:1fr}
+}
+/* ---------- Display mode: shared game pieces ---------- */
+.board-wrap{container-type:size;display:grid;place-items:center;min-height:0}
+.board-frame{width:min(100cqw,calc(100cqh * var(--ar,1.3)));aspect-ratio:var(--ar,1.3)}
+#board{width:100%;height:100%;max-height:none}
+.hbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.hbar .btn{flex:1 1 auto}
+.hbar .htog{flex:0 0 auto;background:color-mix(in srgb,var(--violet) 35%,var(--panel));border-color:var(--violet)}
+.hmore{display:flex;flex-direction:column;gap:10px;margin-top:10px}
+.host{grid-area:host;border:1px solid color-mix(in srgb,var(--violet) 60%,var(--line));border-radius:16px;padding:10px 12px;background:color-mix(in srgb,var(--bg) 88%,var(--violet))}
+.buzzbar{display:none}
+.qpanel{animation:qin .45s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes qin{from{transform:translateY(16px);opacity:0}}
+/* ---------- Wide screen (TV) ---------- */
+body.lay-tv #scr-game:not([hidden]){height:calc(100dvh - 24px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));max-width:none;grid-template-columns:minmax(110px,1fr) minmax(0,3.6fr) minmax(110px,1fr);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"bar bar bar" "red board green" "q q q";gap:12px 18px;padding-bottom:64px}
+body.lay-tv .team{align-self:center}
+body.lay-tv .board-wrap{align-self:stretch;height:100%}
+body.lay-tv .digits{font-size:clamp(1.6rem,3.6vw,3.6rem)}
+body.lay-tv .pill{font-size:clamp(1rem,1.6vw,1.6rem)}
+body.lay-tv .buzz{width:min(9vw,140px);font-size:clamp(1rem,1.6vw,1.7rem)}
+body.lay-tv .qpanel{min-height:0;padding:12px 20px;grid-template-columns:auto 1fr;background:linear-gradient(90deg,var(--bg2),var(--steel) 60%,var(--bg2));border:3px solid var(--gold);border-radius:14px;box-shadow:0 0 30px color-mix(in srgb,var(--gold) 25%,transparent)}
+body.lay-tv .qtext{font-size:clamp(1.2rem,2.3vw,2.4rem)}
+body.lay-tv .qletter{width:clamp(56px,5.6vw,92px);font-size:clamp(2rem,3.4vw,3.4rem)}
+body.lay-tv .host{position:fixed;z-index:30;inset:auto 0 0;border-radius:16px 16px 0 0;border-bottom:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:8px calc(8px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 94%,var(--violet));box-shadow:0 -10px 30px color-mix(in srgb,var(--bg) 80%,transparent)}
+body.lay-tv .hbar .btn{min-height:40px;padding-block:.3em}
+body.lay-tv .hmore{max-width:1100px;margin-inline:auto}
+/* ---------- Phone ---------- */
+body.lay-phone #scr-game:not([hidden]){max-width:560px;grid-template-columns:1fr 1fr;grid-template-areas:"bar bar" "red green" "board board" "q q" "host host";gap:10px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+body.lay-phone .board-wrap{container-type:inline-size;display:block}
+body.lay-phone .board-frame{width:100%}
+body.lay-phone .gbar .round{order:-1;flex-basis:100%}
+body.lay-phone .gbar .btn{flex:1 1 auto;font-size:.82rem;padding-inline:.5em}
+body.lay-phone .team{flex-direction:row;flex-wrap:wrap;justify-content:center;padding:8px;gap:6px 8px}
+body.lay-phone .team .pill{font-size:1rem;width:100%;padding-inline:.4em}
+body.lay-phone .team .digits{font-size:1.45rem;width:auto;flex:1}
+body.lay-phone .team .rounds{font-size:1.2rem;min-width:2.2em}
+body.lay-phone .plabel,body.lay-phone .tplayer,body.lay-phone .team .buzz,body.lay-phone .adj .btn{display:none}
+body.lay-phone .qpanel{grid-template-columns:1fr;gap:10px;min-height:0;padding:14px}
+body.lay-phone .qletter{width:56px;font-size:2rem}
+body.lay-phone .qtext{font-size:1.2rem}
+body.lay-phone .caption{font-size:.82rem;bottom:4px}
+body.lay-phone.in-game .buzzbar{display:flex;position:fixed;z-index:31;inset:auto 0 0;gap:10px;padding-left:max(12px,env(safe-area-inset-left,0px));padding-right:max(12px,env(safe-area-inset-right,0px));padding-block:10px calc(10px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--bg) 30%)}
+.pbuzz{flex:1;min-height:72px;border-radius:18px;font:400 1.5rem var(--f-display);color:var(--ink);cursor:pointer;touch-action:manipulation;user-select:none;-webkit-user-select:none;border:4px solid var(--tc2);background:linear-gradient(color-mix(in srgb,var(--tc) 65%,var(--ink)),var(--tc) 45%,var(--tc2));box-shadow:0 6px 0 var(--tc2);overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-inline:8px}
+.pbuzz span{font-family:var(--f-body);font-size:.9rem;font-weight:700}
+.pbuzz:active,.pbuzz.hit{transform:translateY(5px);box-shadow:0 1px 0 var(--tc2)}
+.pbuzz.off{filter:grayscale(.85) brightness(.55)}
+.pb-r{--tc:var(--red);--tc2:var(--red2)}.pb-g{--tc:var(--green);--tc2:var(--green2)}
+/* ---------- Buzz / round flash ---------- */
+.flash{position:fixed;inset:0;z-index:45;display:grid;place-items:center;pointer-events:none}
+.flash-band{width:100%;text-align:center;padding-block:clamp(14px,3vw,30px);background:linear-gradient(90deg,transparent,var(--fc,var(--gold)) 18%,var(--fc,var(--gold)) 82%,transparent);color:var(--ink);font-family:var(--f-display);font-size:clamp(2.2rem,7vw,5.5rem);line-height:1.15;text-shadow:0 4px 0 color-mix(in srgb,var(--bg) 50%,transparent);animation:band 1.3s cubic-bezier(.2,.9,.3,1) forwards;display:flex;flex-direction:column}
+.flash-band small{font-family:var(--f-body);font-size:clamp(.9rem,1.8vw,1.3rem);font-weight:700;letter-spacing:.06em;opacity:.9}
+.flash.gold .flash-band{color:var(--on-gold);text-shadow:none}
+@keyframes band{0%{transform:scaleY(0)}12%{transform:scaleY(1.15)}20%{transform:scaleY(1)}82%{opacity:1}100%{opacity:0}}
+/* ---------- View picker ---------- */
+.viewpick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.vp{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:12px 10px;border-radius:14px;border:2px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.vp svg{width:56px;height:38px;fill:none;stroke:var(--gold);stroke-width:2.5}
+.vp b{font-size:1.05rem}
+.vp span{font-size:.78rem;color:var(--muted);line-height:1.45}
+.vp[aria-checked="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 0 22px color-mix(in srgb,var(--gold) 30%,transparent)}
+@media (max-width:520px){.viewpick{grid-template-columns:1fr}.vp{flex-direction:row;text-align:start}.vp span{display:none}}
+.sounds .tagc{font-size:.75rem;color:var(--green);font-weight:700}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+
+<!-- ============ HOME ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>   <radialGradient id="gGold" cx="45%" cy="35%" r="70%"><stop offset="0" style="stop-color:#ffe27a"/><stop offset=".55" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold2)"/></radialGradient>   <radialGradient id="gGreen" cx="45%" cy="35%" r="70%"><stop offset="0" style="stop-color:#5fe08f"/><stop offset=".6" style="stop-color:var(--green)"/><stop offset="1" style="stop-color:var(--green2)"/></radialGradient>   <radialGradient id="gRed" cx="45%" cy="35%" r="70%"><stop offset="0" style="stop-color:#ff7a80"/><stop offset=".6" style="stop-color:var(--red)"/><stop offset="1" style="stop-color:var(--red2)"/></radialGradient>   <linearGradient id="gHi" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ink);stop-opacity:.42"/><stop offset=".55" style="stop-color:var(--ink);stop-opacity:0"/></linearGradient>   <filter id="sh" x="-10%" y="-10%" width="120%" height="125%"><feDropShadow dx="0" dy="4" stdDeviation="2.5" flood-opacity=".45"/></filter></defs></svg>
+<div id="studio" aria-hidden="true"></div>
+<section id="scr-home" class="screen home">
+  <h1 class="title-badge big"><span>حــروف</span></h1>
+  <div class="studio">
+    <div class="podium pod-g"><div class="pill" id="hmG">الفريق الأخضر</div><div class="digits">0000</div><div class="rounds">0</div></div>
+    <div class="board-frame"><svg id="homeBoard" aria-label="لوحة الحروف (مثال)"></svg></div>
+    <div class="podium pod-r"><div class="pill" id="hmR">الفريق الأحمر</div><div class="digits">0000</div><div class="rounds">0</div></div>
+  </div>
+  <nav class="menu">
+    <button class="btn gold" data-go="setup" id="btn-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3.5 20.5 12 7 20.5z"/></svg>ابدأ اللعب</button>
+    <button class="btn" data-go="rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="7.5" r="4"/><path d="M1.5 21c0-4.4 3.4-7.5 7.5-7.5s7.5 3.1 7.5 7.5z"/><path d="M18 7h2v3h3v2h-3v3h-2v-3h-3v-2h3z"/></svg>إنشاء غرفة</button>
+    <button class="btn" data-go="rooms"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="6.5" r="3.6"/><circle cx="4.8" cy="8.5" r="2.8"/><circle cx="19.2" cy="8.5" r="2.8"/><path d="M5.5 21c0-4 2.9-7 6.5-7s6.5 3 6.5 7z"/><path d="M0 19.5c0-3.2 2-5.5 4.8-5.5 1 0 1.9.3 2.6.8-1.3 1.3-2.2 3-2.5 4.7zM24 19.5c0-3.2-2-5.5-4.8-5.5-1 0-1.9.3-2.6.8 1.3 1.3 2.2 3 2.5 4.7z"/></svg>الانضمام إلى غرفة</button>
+    <button class="btn" data-go="howto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5.2C9 3.9 6 3.5 1.5 3.8v15.5c4.4-.3 7.4.1 9.5 1.4zM13 5.2c2-1.3 5-1.7 9.5-1.4v15.5c-4.4-.3-7.4.1-9.5 1.4z"/></svg>طريقة اللعب</button>
+    <button class="btn" data-go="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 1.5h3.4l.6 2.9 2 .9 2.5-1.6 2.4 2.4-1.6 2.5.9 2 2.9.6v3.4l-2.9.6-.9 2 1.6 2.5-2.4 2.4-2.5-1.6-2 .9-.6 2.9h-3.4l-.6-2.9-2-.9-2.5 1.6-2.4-2.4 1.6-2.5-.9-2-2.9-.6v-3.4l2.9-.6.9-2-1.6-2.5 2.4-2.4 2.5 1.6 2-.9zM12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" fill-rule="evenodd"/></svg>الإعدادات</button>
+  </nav>
+  <div class="menu2"><button class="btn sm" data-go="minute">تحدي الدقيقة</button><button class="btn sm" data-go="bank">بنك الأسئلة</button></div>
+</section>
+
+<!-- ============ SETUP ============ -->
+<section id="scr-setup" class="screen" hidden>
+  <div class="narrow">
+    <div class="topbar"><h2>إعداد المباراة</h2><button class="btn sm" data-go="home">رجوع</button></div>
+    <div class="card">
+      <div class="grid2">
+        <div class="field"><label for="s-gname">اسم الفريق الأخضر (يصل الأعلى بالأسفل)</label><input id="s-gname"></div>
+        <div class="field"><label for="s-rname">اسم الفريق الأحمر (يصل اليمين باليسار)</label><input id="s-rname"></div>
+        <div class="field"><label for="s-gplayers">لاعبو الأخضر (اسم في كل سطر)</label><textarea id="s-gplayers" rows="3"></textarea></div>
+        <div class="field"><label for="s-rplayers">لاعبو الأحمر (اسم في كل سطر)</label><textarea id="s-rplayers" rows="3"></textarea></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="grid2">
+        <div class="field"><label for="s-mode">الوضع</label><select id="s-mode"><option value="classic">كلاسيكي (مقدم يعتمد الإجابات)</option><option value="family">عائلي (أسئلة أسهل، تناوب اللاعبين)</option></select></div>
+        <div class="field"><label for="s-rounds">عدد الجولات</label><select id="s-rounds"><option value="1">جولة واحدة</option><option value="3">أفضل من 3</option><option value="5">أفضل من 5</option></select></div>
+        <div class="field"><label for="s-diff">الصعوبة</label><select id="s-diff"><option value="all">الكل</option><option value="2">سهل ومتوسط</option><option value="1">سهل فقط</option></select></div>
+        <div class="field"><label for="s-size">حجم اللوحة</label><select id="s-size"><option value="5">5 × 5 (25 خلية)</option><option value="6">6 × 6 (36 خلية)</option></select></div>
+        <div class="field"><label for="s-qsecs">وقت السؤال (ثانية)</label><input id="s-qsecs" type="number" min="5" max="90"></div>
+        <div class="field"><label for="s-asecs">وقت الإجابة بعد الجرس</label><input id="s-asecs" type="number" min="3" max="30"></div>
+      </div>
+    </div>
+    <div class="card">
+      <span class="note">طريقة العرض</span>
+      <div class="viewpick" role="radiogroup" aria-label="طريقة العرض">
+        <button class="vp" data-view="tv" role="radio"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="2" y="2" width="44" height="24" rx="3"/><rect x="18" y="27" width="12" height="3" rx="1"/></svg><b>شاشة عريضة</b><span>تلفزيون أو بروجكتر أو لابتوب. اللوحة كبيرة والمقدم يتحكم من شريط سفلي.</span></button>
+        <button class="vp" data-view="phone" role="radio"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="16" y="1" width="16" height="30" rx="3"/></svg><b>جوال</b><span>شاشة عمودية، نتيجة مختصرة، وزرّا جرس كبيران أسفل الشاشة.</span></button>
+        <button class="vp" data-view="auto" role="radio"><svg viewBox="0 0 48 32" aria-hidden="true"><rect x="2" y="6" width="26" height="18" rx="3"/><rect x="32" y="4" width="13" height="24" rx="3"/></svg><b>تلقائي</b><span>يختار حسب عرض الشاشة.</span></button>
+      </div>
+    </div>
+    <button class="btn gold" id="btn-start" style="min-height:60px;font-size:1.3rem">ابدأ المباراة</button>
+  </div>
+</section>
+
+<!-- ============ GAME ============ -->
+<section id="scr-game" class="screen game" hidden>
+  <div class="gbar">
+    <button class="btn sm" id="g-menu">القائمة</button>
+    <button class="btn sm" id="g-view">العرض</button>
+    <button class="btn sm" id="g-full">ملء الشاشة</button>
+    <button class="btn sm" id="g-mute">كتم الصوت</button>
+    <div class="round"><span class="title-badge sm"><span>حروف</span></span><div id="g-round" style="font-size:1.05rem;color:var(--muted);font-family:var(--f-body)">الجولة 1</div></div>
+    <button class="btn sm" id="g-undo">تراجع</button>
+    <button class="btn sm" id="g-edit">تعديل اللوحة</button>
+  </div>
+  <aside class="team team-r podium" id="teamR">
+    <div class="pill" id="tnR"></div>
+    <div class="tplayer" id="tpR"></div>
+    <div class="plabel">النقاط</div><div class="digits" id="tcR">0000</div>
+    <div class="plabel">الجولات</div>
+    <div class="adj"><button class="btn sm" data-adj="r,-1" aria-label="إنقاص جولة">−</button><div class="rounds" id="ppR">0</div><button class="btn sm" data-adj="r,1" aria-label="زيادة جولة">+</button></div>
+    <button class="buzz" id="bzR">جرس<small>L</small></button>
+  </aside>
+  <div class="board-wrap">
+    <div class="board-frame"><svg id="board" class="board" role="group" aria-label="لوحة الحروف"></svg></div>
+    <div class="caption off" id="caption"><b>المذيع</b><span></span></div>
+  </div>
+  <aside class="team team-g podium" id="teamG">
+    <div class="pill" id="tnG"></div>
+    <div class="tplayer" id="tpG"></div>
+    <div class="plabel">النقاط</div><div class="digits" id="tcG">0000</div>
+    <div class="plabel">الجولات</div>
+    <div class="adj"><button class="btn sm" data-adj="g,-1" aria-label="إنقاص جولة">−</button><div class="rounds" id="ppG">0</div><button class="btn sm" data-adj="g,1" aria-label="زيادة جولة">+</button></div>
+    <button class="buzz" id="bzG">جرس<small>A</small></button>
+  </aside>
+  <section class="qpanel" id="qpanel" aria-live="polite"></section>
+  <section class="host" id="host">
+    <div class="hbar">
+      <button class="btn sm htog" id="h-toggle" aria-expanded="false">لوحة المقدم</button>
+      <button class="btn g" id="h-okG">✓ للأخضر</button>
+      <button class="btn r" id="h-okR">✓ للأحمر</button>
+      <button class="btn" id="h-wrong">✗ خطأ</button>
+      <button class="btn" id="h-other">الفريق الآخر</button>
+      <button class="btn" id="h-new">سؤال جديد</button>
+    </div>
+    <div class="hmore" id="hmore" hidden>
+      <div class="hans"><span class="muted">الإجابة:</span><span class="a blur" id="h-ans">—</span><span class="note" id="h-alts"></span><button class="btn sm" id="h-eye" style="margin-inline-start:auto">إظهار للمقدم</button></div>
+      <div class="row">
+        <button class="btn sm" id="h-pause">إيقاف المؤقت</button>
+        <button class="btn sm" id="h-close">إغلاق السؤال</button>
+        <button class="btn sm" id="h-reveal">إعلان الإجابة</button>
+      </div>
+      <div class="keys">اختصارات: <kbd>A</kbd> جرس الأخضر · <kbd>L</kbd> جرس الأحمر · <kbd>1</kbd> صحيح للأخضر · <kbd>2</kbd> صحيح للأحمر · <kbd>X</kbd> خطأ · <kbd>O</kbd> الفريق الآخر · <kbd>N</kbd> سؤال جديد · <kbd>H</kbd> لوحة المقدم · <kbd>مسافة</kbd> إيقاف المؤقت</div>
+    </div>
+  </section>
+  <div class="buzzbar" aria-label="أزرار الجرس">
+    <button class="pbuzz pb-r" id="bzR2">جرس <span id="pbR">الأحمر</span></button>
+    <button class="pbuzz pb-g" id="bzG2">جرس <span id="pbG">الأخضر</span></button>
+  </div>
+</section>
+
+<!-- ============ MINUTE ============ -->
+<section id="scr-minute" class="screen" hidden>
+  <div class="narrow">
+    <div class="topbar"><h2>تحدي الدقيقة</h2><button class="btn sm" id="mc-back">رجوع</button></div>
+    <div class="card">
+      <div class="mc-clock" id="mc-clock">60</div>
+      <div class="mc-stats"><div><span class="muted">النقاط</span><b id="mc-score">0</b></div><div><span class="muted">الرقم القياسي</span><b id="mc-rec">0</b><span class="note" id="mc-recname"></span></div></div>
+    </div>
+    <div class="card" id="mc-qcard">
+      <div class="row"><div class="qletter" id="mc-letter" style="width:58px;font-size:2.1rem">؟</div><div class="qbody" style="flex:1"><div class="qtext" id="mc-q">أكبر عدد من الإجابات الصحيحة في 60 ثانية. المقدم يعتمد كل إجابة.</div></div></div>
+      <div class="hans"><span class="muted">الإجابة:</span><span class="a blur" id="mc-ans">—</span><button class="btn sm" id="mc-eye" style="margin-inline-start:auto">إظهار للمقدم</button></div>
+      <div class="row" id="mc-play" hidden><button class="btn g" id="mc-ok" style="flex:1">✓ صحيح</button><button class="btn r" id="mc-no" style="flex:1">✗ خطأ</button><button class="btn" id="mc-skip">تخطّي</button></div>
+      <div class="row" id="mc-start-row"><div class="field" style="flex:1"><label for="mc-name">اسم اللاعب أو الفريق</label><input id="mc-name" placeholder="مثال: بو خالد"></div><button class="btn gold" id="mc-start" style="align-self:flex-end">ابدأ الدقيقة</button></div>
+      <div id="mc-result" class="status"></div>
+    </div>
+    <p class="note">مرحلة إضافية مستقلة، لا تؤثر على قواعد الفوز في اللوحة.</p>
+  </div>
+</section>
+
+<!-- ============ BANK ============ -->
+<section id="scr-bank" class="screen" hidden>
+  <div class="narrow" style="max-width:900px">
+    <div class="topbar"><h2>بنك الأسئلة</h2><button class="btn sm" data-go="home">رجوع</button></div>
+    <p class="note" id="bank-sum"></p>
+    <div class="lcounts" id="bank-letters"></div>
+    <div class="row"><div class="field" style="flex:1"><label for="bank-cat">التصنيف</label><select id="bank-cat"></select></div><button class="btn sm" id="bank-all">كل الحروف</button></div>
+    <div class="qlist" id="bank-list"></div>
+    <div class="card">
+      <h3 style="color:var(--gold)">إضافة سؤال</h3>
+      <div class="grid2">
+        <div class="field"><label for="nq-letter">الحرف</label><select id="nq-letter"></select></div>
+        <div class="field"><label for="nq-cat">التصنيف</label><select id="nq-cat"></select></div>
+      </div>
+      <div class="field"><label for="nq-q">نص السؤال</label><textarea id="nq-q" rows="2"></textarea></div>
+      <div class="grid2">
+        <div class="field"><label for="nq-a">الإجابة الصحيحة</label><input id="nq-a"></div>
+        <div class="field"><label for="nq-alts">إجابات بديلة (افصل بفاصلة)</label><input id="nq-alts"></div>
+        <div class="field"><label for="nq-diff">الصعوبة</label><select id="nq-diff"><option value="1">سهل</option><option value="2">متوسط</option><option value="3">صعب</option></select></div>
+        <div class="field"><label for="nq-note">شرح أو مصدر (اختياري)</label><input id="nq-note"></div>
+      </div>
+      <div class="row"><button class="btn gold" id="nq-add">حفظ السؤال</button><span id="nq-msg"></span></div>
+      <p class="note">القاعدة: تُحذف «ال» التعريف من بداية الإجابة، وتُعامل أ إ آ كألف. تُحفظ أسئلتك في هذا المتصفح فقط.</p>
+      <div class="row"><button class="btn sm" id="nq-export">نسخ أسئلتي (JSON)</button><span id="nq-exmsg" class="note"></span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="scr-settings" class="screen" hidden>
+  <div class="narrow">
+    <div class="topbar"><h2>الإعدادات</h2><button class="btn sm" data-go="home">رجوع</button></div>
+    <div class="card">
+      <h3 style="color:var(--gold)">العرض</h3>
+      <div class="field"><label for="st-view">طريقة العرض</label><select id="st-view"><option value="auto">تلقائي</option><option value="tv">شاشة عريضة</option><option value="phone">جوال</option></select></div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold)">الصوت</h3>
+      <div class="row"><input type="checkbox" id="st-muted"><label for="st-muted" style="color:var(--ink)">الوضع الصامت</label></div>
+      <div class="row"><input type="checkbox" id="st-music"><label for="st-music" style="color:var(--ink)">الموسيقى التفاعلية</label></div>
+      <div class="field"><label for="st-mvol">مستوى الموسيقى</label><input type="range" id="st-mvol" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="st-svol">مستوى المؤثرات</label><input type="range" id="st-svol" min="0" max="1" step="0.05"></div>
+      <div class="field"><label for="st-vvol">مستوى المذيع</label><input type="range" id="st-vvol" min="0" max="1" step="0.05"></div>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold)">المذيع الافتراضي</h3>
+      <div class="row"><input type="checkbox" id="st-host"><label for="st-host" style="color:var(--ink)">تشغيل المذيع</label></div>
+      <div class="row"><input type="checkbox" id="st-readq"><label for="st-readq" style="color:var(--ink)">يقرأ نص السؤال بصوت عالٍ</label></div>
+      <div class="field"><label for="st-voice">الصوت العربي</label><select id="st-voice"></select></div>
+      <p class="note" id="st-voicenote"></p>
+      <button class="btn sm" id="st-testvoice">جرّب: «حرف السين… والسؤال يقول»</button>
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold)">المؤثرات — جرّب أو ارفع صوتك الخاص</h3>
+      <p class="note">ارفع ملفاً صوتياً لأي مؤثر (MP3 أو WAV) فيُحفظ في هذا المتصفح ويُستخدم بدل الصوت الافتراضي. زر «افتراضي» يرجع الصوت الأصلي للعبة.</p>
+      <div class="sounds" id="st-sounds"></div>
+
+    </div>
+    <div class="card">
+      <h3 style="color:var(--gold)">التوقيت</h3>
+      <div class="grid2">
+        <div class="field"><label for="st-qsecs">وقت السؤال</label><input type="number" id="st-qsecs" min="5" max="90"></div>
+        <div class="field"><label for="st-ssecs">وقت فرصة الفريق الثاني</label><input type="number" id="st-ssecs" min="3" max="60"></div>
+        <div class="field"><label for="st-asecs">وقت الإجابة بعد الجرس</label><input type="number" id="st-asecs" min="3" max="30"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ROOMS ============ -->
+<section id="scr-rooms" class="screen" hidden>
+  <div class="narrow">
+    <div class="topbar"><h2>غرف اللعب عبر الإنترنت</h2><button class="btn sm" data-go="home">رجوع</button></div>
+    <div class="card">
+      <p>الغرف تسمح لكل لاعب باستخدام جواله كجرس، وتصل النتائج لكل الأجهزة في نفس اللحظة. هذا يحتاج خادماً مثل Supabase Realtime يحسم من ضغط الجرس أولاً، وهو غير مفعّل في هذه النسخة.</p>
+      <p class="muted">إلى أن يُفعّل: العبوا على شاشة واحدة (تلفزيون أو آيباد) واستخدموا زرّي الجرس على الشاشة أو المفتاحين <kbd>A</kbd> و<kbd>L</kbd>.</p>
+      <button class="btn gold" data-go="setup">العب على شاشة واحدة</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO ============ -->
+<section id="scr-howto" class="screen" hidden>
+  <div class="narrow">
+    <div class="topbar"><h2>طريقة اللعب</h2><button class="btn sm" data-go="home">رجوع</button></div>
+    <div class="card">
+      <p><b style="color:var(--green)">الفريق الأخضر</b> يحاول وصل أعلى اللوحة بأسفلها، و<b style="color:var(--red)">الفريق الأحمر</b> يحاول وصل يمينها بيسارها، عبر خلايا متجاورة. المسار يمكن أن يكون متعرجاً، والتلامس عند الزوايا فقط لا يُحسب.</p>
+      <p>اختاروا حرفاً من اللوحة، فيظهر سؤال تبدأ إجابته بهذا الحرف. أول فريق يضغط الجرس يجيب. الإجابة الصحيحة تلوّن الخلية بلون الفريق. الإجابة الخاطئة تعطي الفرصة للفريق الآخر، وإذا أخطأ الفريقان تبقى الخلية متاحة.</p>
+      <p>المقدم يعتمد الإجابة من «لوحة المقدم». الإجابة الصحيحة مخفية حتى يضغط «إظهار للمقدم»، ولا تظهر للجمهور إلا بعد انتهاء السؤال أو «إعلان الإجابة».</p>
+      <p>يفوز بالجولة أول فريق يكمل مساره، ويفوز بالمباراة من يحقق أغلبية الجولات.</p>
+      <p class="note">على جهاز واحد: الأخضر يضغط <kbd>A</kbd> والأحمر <kbd>L</kbd>، أو زر الجرس على الشاشة.</p>
+    </div>
+  </div>
+</section>
+
+<div class="flash" id="flash" hidden><div class="flash-band"><small id="flash-sub"></small><span id="flash-txt"></span></div></div>
+<div class="ovl" id="ovl" hidden>
+  <canvas id="confetti"></canvas>
+  <div class="box">
+    <h2 id="ovl-title"></h2>
+    <div class="tally" id="ovl-tally"></div>
+    <p id="ovl-sub" class="muted"></p>
+    <div class="row" style="justify-content:center" id="ovl-btns"></div>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   QuestionDatabase — letter|category|difficulty(1-3)|question|answer|alternatives(،)|note
+   ===================================================================== */
+const CATS={gen:'معلومات عامة',uaeh:'تاريخ الإمارات',herit:'التراث الإماراتي',words:'كلمات إماراتية قديمة',prov:'أمثال وحكم خليجية',khur:'خراريف وقصص شعبية',isl:'التاريخ الإسلامي',geo:'الجغرافيا',sci:'العلوم',sport:'الرياضة',ppl:'الشخصيات المشهورة',nat:'الحيوانات والطبيعة',lit:'الأدب والشعر',puzzle:'ألغاز الذكاء',nineties:'ذكريات التسعينيات'};
+const RAW=`
+ا|geo|1|ما أكبر قارات العالم مساحةً وسكاناً؟|آسيا|اسيا|
+ا|geo|2|ما أطول نهر في أمريكا الجنوبية؟|الأمازون|امازون|
+ا|ppl|2|من العالِم صاحب النظرية النسبية؟|أينشتاين|ألبرت أينشتاين،انشتاين|
+ا|isl|1|من النبي الملقب بخليل الله؟|إبراهيم|ابراهيم،الخليل|
+ا|uaeh|2|ما اسم المسبار الإماراتي الذي وصل إلى مدار المريخ عام 2021؟|الأمل|مسبار الأمل،امل|
+ا|nat|1|ما الحيوان البحري الذي له ثمانية أذرع؟|الأخطبوط|اخطبوط|
+ب|geo|1|ما الدولة الخليجية التي عاصمتها المنامة؟|البحرين|بحرين|
+ب|herit|1|ما الطيب الذي يُحرق على الجمر ويُطيَّب به المجلس والثياب؟|البخور|بخور|
+ب|nat|2|ما الطائر الذي لا يطير ويعيش في القطب الجنوبي؟|البطريق|بطريق|
+ب|geo|2|ما عاصمة ألمانيا؟|برلين||
+ب|sport|2|من العدّاء الجامايكي صاحب الرقم القياسي العالمي في سباق 100 متر؟|بولت|يوسين بولت|
+ب|herit|2|ما الفطور الإماراتي الحلو من الشعيرية والسكر والزعفران ويُقدَّم مع البيض؟|البلاليط|بلاليط|
+ت|sci|1|ما الجهاز الذي نرى به النجوم والكواكب البعيدة؟|التلسكوب|تلسكوب،تلسكوب فلكي|
+ت|isl|2|ما الغزوة التي تُسمّى غزوة العُسرة، وهي آخر غزوات النبي ﷺ؟|تبوك|غزوة تبوك|
+ت|herit|2|ما الفرن الطيني التقليدي الذي يُخبز ويُطبخ فيه؟|التنور|تنور|
+ت|sport|1|ما الرياضة التي تُلعب بمضرب وكرة صفراء صغيرة فوق شبكة؟|التنس|تنس،كرة المضرب|
+ت|nineties|1|ما اسم الكرتون الشهير عن قط وفأر يتطاردان دائماً؟|توم وجيري|توم،توم آند جيري|
+ت|isl|1|ما الثمرة التي أقسم الله بها مع الزيتون في أول سورة؟|التين|تين|
+ث|puzzle|1|كم عدد أضلاع المثلث؟|ثلاثة|3،ثلاث|
+ث|sci|1|ما الوحدة الزمنية التي تساوي جزءاً من ستين من الدقيقة؟|الثانية|ثانيه|
+ث|sci|1|ماذا يصير الماء إذا تجمّد؟|الثلج|ثلج|
+ث|puzzle|1|ما العدد الذي يأتي بعد سبعة؟|ثمانية|8،ثمان|
+ث|gen|1|ما الجهاز الذي يحفظ الأكل بارداً في المطبخ؟|الثلاجة|ثلاجه،ثلاجة|
+ج|geo|2|ما أكبر دولة في أفريقيا مساحةً؟|الجزائر|جزائر|
+ج|sci|2|ما أكبر عضو في جسم الإنسان؟|الجلد|جلد|
+ج|nat|1|ما الحشرة التي تهاجم المزارع في أسراب ضخمة؟|الجراد|جراده|
+ج|isl|1|ما اسم الملَك الذي كان ينزل بالوحي على الأنبياء؟|جبريل|جبرائيل،جبرئيل|
+ج|sport|3|ما الرياضة القتالية اليابانية التي يعني اسمها «الطريق اللطيف»؟|الجودو|جودو|
+ج|geo|1|ما المدينة السعودية الساحلية الملقبة بعروس البحر الأحمر؟|جدة|جده|
+ح|nat|1|ما الحيوان الذي يُسمّى صغيره «مُهر»؟|الحصان|حصان،الخيل|
+ح|herit|1|ما النقش الذي تزيّن به المرأة يديها في الأعراس والأعياد؟|الحناء|حنا،حنه|
+ح|isl|2|ما اسم الصلح الذي عقده النبي ﷺ مع قريش سنة 6 للهجرة؟|الحديبية|صلح الحديبية|
+ح|uaeh|2|ما اسم الجبل المطل على مدينة العين الذي يصعده الناس بطريق ملتوٍ؟|حفيت|جبل حفيت|
+ح|nat|1|ما الزاحف الذي يغيّر لونه حسب المكان؟|الحرباء|حربايه|
+ح|lit|2|من الشاعر العربي الذي يُضرب به المثل في الكرم؟|حاتم الطائي|حاتم|
+خ|nat|1|ما الحيوان الذي نأخذ منه الصوف ويُذبح أضحيةً في العيد؟|الخروف|خروف،الكبش|
+خ|herit|1|ما السلاح المعقوف الذي يتزيّن به الرجال في عُمان؟|الخنجر|خنجر|
+خ|herit|2|ما اسم ورق سعف النخيل الذي تُصنع منه السلال والحُصر؟|الخوص|خوص|
+خ|sci|2|ما الوحدة الأساسية التي تُبنى منها أجسام الكائنات الحية؟|الخلية|خليه|
+خ|uaeh|2|ما اسم الممر المائي الذي يقسم دبي إلى ديرة وبر دبي؟|خور دبي|الخور،خور|
+خ|isl|1|من أول زوجات النبي ﷺ وأول من آمن به؟|خديجة|خديجه،خديجة بنت خويلد|
+د|geo|1|ما عاصمة دولة قطر؟|الدوحة|دوحه|
+د|nat|1|ما الحيوان الضخم الذي يعيش في الغابات ويحب العسل؟|الدب|دب|
+د|sci|1|ما السائل الأحمر الذي يجري في عروقنا؟|الدم|دم|
+د|herit|2|ما العسل الكثيف المستخرج من التمر ويُسكب على اللقيمات؟|الدبس|دبس|
+د|geo|3|ما النهر الأوروبي الذي يمر في فيينا وبودابست؟|الدانوب|دانوب|
+د|uaeh|2|ما المنطقة القديمة في دبي شرق الخور المعروفة بسوق الذهب؟|ديرة|ديره|
+ذ|isl|2|ما لقب نبي الله يونس عليه السلام؟|ذو النون||
+ذ|isl|2|ما لقب عثمان بن عفان لأنه تزوج ابنتين من بنات النبي ﷺ؟|ذو النورين||
+ذ|sci|2|ما الجزء في الحاسوب أو الجوال الذي يخزّن البيانات؟|الذاكرة|ذاكره|
+ذ|nat|1|ما العضو الذي يهزّه الكلب عندما يفرح؟|الذيل|ذيل|
+ذ|isl|3|ما اسم الملك الصالح الذي بنى السد على يأجوج ومأجوج؟|ذو القرنين||
+ذ|isl|2|ما الشهر الهجري الحادي عشر الذي يأتي قبل ذي الحجة؟|ذو القعدة|ذي القعدة|
+ر|geo|1|ما عاصمة المملكة المغربية؟|الرباط|رباط|
+ر|geo|1|ما أكبر دولة في العالم مساحةً؟|روسيا||
+ر|sci|1|ما العضو الذي نتنفس به؟|الرئة|رئه،الرئتان|
+ر|herit|2|ما الخبز الإماراتي الرقيق المقرمش الذي يُخبز على الصاج؟|الرقاق|خبز رقاق،رقاق|
+ر|sport|2|ما الرياضة التي تُلعب بكرة بيضاوية ويحملها اللاعبون بأيديهم؟|الرغبي|رجبي،رقبي|
+ر|isl|2|في أي شهر هجري وُلد النبي ﷺ على المشهور؟|ربيع الأول|ربيع|
+ز|sci|2|ما الكوكب المشهور بحلقاته الجميلة؟|زحل||
+ز|sci|2|ما الفلز الوحيد الذي يكون سائلاً في درجة حرارة الغرفة؟|الزئبق|زيبق،زئبق|
+ز|gen|1|ما المادة الشفافة التي تُصنع منها النوافذ والكاسات؟|الزجاج|زجاج،قزاز|
+ز|isl|1|ما الركن الثالث من أركان الإسلام؟|الزكاة|زكاه|
+ز|sport|2|من اللاعب الفرنسي الذي قاد منتخب بلاده للفوز بكأس العالم 1998؟|زيدان|زين الدين زيدان|
+س|geo|1|ما الدولة التي تقع فيها مكة المكرمة والمدينة المنورة؟|السعودية|سعوديه|
+س|nat|1|ما الحيوان الذي يعيش في الماء ويتنفس بالخياشيم؟|السمك|سمكه،سمكة|
+س|sci|1|ما الذي يتجمع في السماء وينزل منه المطر؟|السحاب|سحابه،الغيم|
+س|gen|1|ما الشيء الذي نركبه ونسوقه في الشارع وله أربع عجلات؟|السيارة|سياره|
+س|puzzle|1|كم عدد أرجل الحشرة؟|ستة|6،ست|
+س|geo|2|ما الدولة الجزيرة في جنوب شرق آسيا المشهورة بنظافتها وعاصمتها بنفس اسمها؟|سنغافورة|سنغافوره|
+ش|sci|1|ما أبرد فصول السنة؟|الشتاء|شتا،الشتا|
+ش|geo|2|ما أكبر مدينة في الصين من حيث السكان؟|شنغهاي||
+ش|nat|2|ما القرد الإفريقي الذكي الذي يُعدّ من أقرب الحيوانات للإنسان في السلوك؟|الشمبانزي|شمبانزي|
+ش|isl|1|ما الشهر الهجري الذي يأتي قبل رمضان؟|شعبان||
+ش|herit|1|ما المشروب الساخن الذي يُسمّى «سليماني» إذا كان بدون حليب؟|الشاي|شاي،چاي|
+ص|geo|2|ما الدولة العربية التي عاصمتها مقديشو؟|الصومال|صومال|
+ص|ppl|2|من القائد الذي حرّر القدس من الصليبيين عام 1187؟|صلاح الدين الأيوبي|صلاح الدين|
+ص|sci|2|ما اسم الصوت الذي يرتد إليك عندما تصرخ أمام جبل؟|الصدى|صدى|
+ص|herit|2|ما اسم الحِرفي الذي يصنع الحُلي الذهبية ويبيعها؟|الصائغ|صايغ،الصايغ|
+ص|isl|1|ما الركن الرابع من أركان الإسلام؟|الصوم|صيام،الصيام|
+ص|geo|2|ما أكبر صحراء حارة في العالم وتقع في أفريقيا؟|الصحراء الكبرى|صحراء،الصحراء|
+ض|gen|1|ما عكس كلمة «القوي»؟|الضعيف|ضعيف|
+ض|sci|2|ما الذي نقيسه بجهاز البارومتر؟|الضغط الجوي|الضغط،ضغط الهواء|
+ض|gen|1|ماذا نسمّي الشخص الذي يزورك في بيتك؟|الضيف|ضيف،ضيوف|
+ض|isl|2|ما اسم الوقت بين شروق الشمس والظهر الذي تُصلّى فيه سنّة خاصة به؟|الضحى|ضحى|
+ض|gen|1|ماذا يسوّي الإنسان لما يسمع نكتة حلوة؟|الضحك|ضحكه،يضحك|
+ط|geo|2|ما عاصمة إيران؟|طهران||
+ط|gen|1|ماذا نسمّي الشخص الذي يعالج المرضى؟|الطبيب|طبيب،دكتور|
+ط|isl|1|ما العبادة التي يدور فيها المسلم حول الكعبة سبع مرات؟|الطواف|طواف|
+ط|herit|1|ما الآلة الإيقاعية التي تُضرب في فنون العيالة والرزفة؟|الطبل|طبول،طبل|
+ط|sci|2|ما الطاقة التي نحصل عليها من ألواح تتجه نحو الشمس؟|الطاقة الشمسية|طاقه شمسيه|
+ط|gen|1|ما وسيلة النقل التي لها جناحان وتطير في السماء؟|الطائرة|طياره،الطيارة|
+ظ|gen|1|ما الورق الذي نضع فيه الرسالة ونكتب عليه العنوان؟|الظرف|ظرف|
+ظ|gen|2|ما عكس كلمة «العدل»؟|الظلم|ظلم|
+ظ|gen|2|ما الكلمة الفصيحة التي تعني العطش الشديد؟|الظمأ|ظما|
+ظ|nat|3|ما الحيوان الذي يطلق رائحة كريهة جداً ليدافع عن نفسه؟|الظربان|ظربان|
+ظ|gen|2|ما عكس كلمة «الباطن»؟|الظاهر|ظاهر|
+ع|geo|1|ما الدولة الخليجية التي عاصمتها مسقط؟|عُمان|عمان،سلطنة عمان|
+ع|nat|1|ما الطائر الصغير الذي يزقزق على الأشجار؟|العصفور|عصفور|
+ع|herit|1|ما الحبل الأسود الذي يثبّت الغترة على الرأس؟|العقال|عقال|
+ع|herit|2|ما الفن الشعبي الإماراتي الذي يصطف فيه الرجال بالعصي على قرع الطبول؟|العيالة|عياله|
+ع|isl|1|ما العيد الذي يأتي بعد شهر رمضان مباشرة؟|عيد الفطر|العيد الصغير|
+ع|lit|2|من الشاعر الفارس صاحب المعلقة التي تبدأ بـ«هل غادر الشعراء من متردّم»؟|عنترة بن شداد|عنترة|
+غ|geo|2|ما أكبر جزيرة في العالم؟|غرينلاند|جرينلاند،غرينلاند|
+غ|sci|2|ما اسم طبقة الغازات المحيطة بالأرض؟|الغلاف الجوي|غلاف جوي|
+غ|isl|1|ما اسم الغار الذي نزل فيه الوحي على النبي ﷺ أول مرة؟|غار حراء|حراء|
+غ|nat|2|ما أكبر أنواع القردة في العالم؟|الغوريلا|غوريلا|
+غ|gen|1|ما الوجبة التي نأكلها وقت الظهر؟|الغداء|غدا،الغدا|
+غ|sport|2|ما الرياضة التي تُضرب فيها كرة صغيرة بعصا لإدخالها في حفرة؟|الغولف|جولف،قولف|
+ف|nat|1|ما الحيوان الصغير الذي تطارده القطة؟|الفأر|فار،فأر|
+ف|nat|1|ما الحشرة الملوّنة التي كانت قبل ذلك يرقة؟|الفراشة|فراشه|
+ف|herit|1|ما الكوب الصغير الذي تُصب فيه القهوة العربية؟|الفنجان|فنجال،فنجان|
+ف|geo|2|ما الدولة الآسيوية المكوّنة من آلاف الجزر وعاصمتها مانيلا؟|الفلبين|فلبين|
+ف|isl|1|ما لقب عمر بن الخطاب رضي الله عنه؟|الفاروق|فاروق|
+ف|nat|1|ما الفاكهة الحمراء الصغيرة التي بذورها على سطحها من الخارج؟|الفراولة|فراوله|
+ق|nat|1|ما الحيوان الأليف الذي يقول «مياو»؟|القطة|قطه،قطو،القط|
+ق|nat|1|ما الحيوان الذي يحب الموز ويتسلق الأشجار؟|القرد|قرد|
+ق|uaeh|2|ما أقدم مبنى حجري في مدينة أبوظبي وكان مقراً للحكم؟|قصر الحصن|الحصن|
+ق|sci|1|ما العضو الذي يضخ الدم إلى كل الجسم؟|القلب|قلب|
+ق|herit|2|ما اسم احتفال منتصف رمضان الذي يجمع فيه الأطفال الحلويات في قطر والكويت؟|القرقيعان|قرقيعان،قرنقعوه|ويُسمّى في الإمارات «حق الليلة».
+ق|isl|2|ما المدينة التي فيها أولى القبلتين؟|القدس|بيت المقدس،المسجد الأقصى|
+ك|nat|1|ما الحيوان الوفي الذي يحرس البيت والغنم؟|الكلب|كلب|
+ك|geo|1|ما الدولة التي عاصمتها أوتاوا؟|كندا||
+ك|herit|1|ما الشاي بالحليب والهيل المشهور في الإمارات؟|الكرك|كرك،شاي كرك|
+ك|herit|1|ما الثوب الأبيض الطويل الذي يلبسه الرجل الإماراتي؟|الكندورة|كندوره،كنوره|
+ك|sci|2|ما العنصر الذي يُرمز له بالحرف C ويتكوّن منه الفحم والألماس؟|الكربون|كربون|
+ك|isl|1|ما السورة التي فيها قصة الفتية الذين ناموا في الغار؟|الكهف|سورة الكهف|
+ل|geo|2|ما الدولة العربية التي عاصمتها طرابلس الغرب؟|ليبيا||
+ل|nat|2|ما الحيوان الجنوب أمريكي الصوفي القريب من الجمل؟|اللاما|لاما|
+ل|sci|2|ماذا نسمّي الصخور المنصهرة التي تخرج من البركان؟|اللافا|لابة،لافا|ويُقال لها أيضاً الحمم البركانية.
+ل|gen|1|ما اللعبة الدنماركية التي نركّب فيها مكعبات بلاستيكية ملوّنة؟|ليغو|ليجو،لقو|
+ل|isl|1|ما الليلة التي هي خير من ألف شهر؟|ليلة القدر|القدر|
+ل|geo|3|ما عاصمة البرتغال؟|لشبونة|لشبونه|
+م|geo|1|ما عاصمة سلطنة عُمان؟|مسقط||
+م|geo|1|ما عاصمة مملكة البحرين؟|المنامة|منامه|
+م|herit|1|ما الأكلة الإماراتية الشهيرة من الأرز واللحم والبهارات؟|المجبوس|مجبوس،مچبوس|
+م|sci|1|ما الحجر الذي يجذب الحديد إليه؟|المغناطيس|مغناطيس|
+م|isl|1|ما المدينة التي هاجر إليها النبي ﷺ؟|المدينة المنورة|المدينه،يثرب|
+م|herit|2|ما الإناء الذي يوضع فيه الجمر ويُحرق عليه البخور؟|المدخن|مدخن،المبخرة|
+ن|nat|1|ما الحشرة المجتهدة التي سُمّيت باسمها سورة في القرآن؟|النملة|نمله،النمل|
+ن|nat|2|ما الطائر الجارح الضخم الذي يأكل الجيف؟|النسر|نسر|
+ن|geo|2|ما الدولة الآسيوية الجبلية التي عاصمتها كاتماندو؟|نيبال||
+ن|herit|2|ماذا يُسمّى قائد سفينة الغوص قديماً؟|النوخذة|نوخذه،نوخذا|
+ن|sci|2|ما أبعد كوكب عن الشمس في المجموعة الشمسية؟|نبتون||
+ن|ppl|2|من العالِم الذي وضع قانون الجاذبية بعد قصة سقوط التفاحة؟|نيوتن|إسحاق نيوتن|
+ه|uaeh|2|من أول رائد فضاء إماراتي يصعد إلى محطة الفضاء الدولية؟|هزاع المنصوري|هزاع|
+ه|geo|2|ما أعلى سلسلة جبال في العالم وفيها قمة إيفرست؟|الهيمالايا|هملايا،الهملايا|
+ه|sci|1|ما الشيء غير المرئي الذي يحيط بنا ونتنفسه؟|الهواء|هوا|
+ه|herit|2|ماذا تُسمّى الإبل المخصصة للسباق؟|الهجن|هجن|
+ه|isl|1|ما اسم انتقال النبي ﷺ من مكة إلى المدينة؟|الهجرة|هجره|
+ه|gen|1|ما الجهاز الذي نتصل به ونرسل منه الرسائل؟|الهاتف|هاتف،تلفون،الجوال|
+و|sci|2|ما وحدة قياس القدرة الكهربائية للأجهزة؟|الواط|واط|
+و|gen|1|ما الشيء الذي نكتب عليه بالقلم؟|الورق|ورقه،ورقة|
+و|geo|3|ما عاصمة نيوزيلندا؟|ويلينغتون|ولنجتون،ويلنغتون|
+و|isl|2|ما اسم الصلاة التي تُختم بها صلاة الليل وأقلها ركعة واحدة؟|الوتر|وتر|
+و|gen|1|ما الشيء الذي نضع عليه رأسنا وقت النوم؟|الوسادة|وساده،مخده|
+ي|geo|2|ما الدولة الأوروبية التي عاصمتها أثينا؟|اليونان|يونان|
+ي|isl|1|من النبي الذي بشّر الله أباه زكريا بولادته؟|يحيى|يحيا|
+ي|gen|1|ما العضو الذي فيه خمس أصابع ونكتب به؟|اليد|يد|
+ي|isl|2|من النبي الذي ابيضّت عيناه من الحزن على ابنه يوسف؟|يعقوب||
+ي|nat|3|ما الحشرة التي يضيء ذيلها في الظلام؟|اليراعة|يراعه|
+ي|isl|2|ما الاسم القديم للمدينة المنورة قبل الهجرة؟|يثرب||
+ث|nat|1|ما الحيوان المعروف بالمكر في الحكايات وذيله كثيف؟|الثعلب|ثعلب|
+ز|sci|2|ما الكوكب الذي يُعرف بنجمة الصباح ونجمة المساء؟|الزهرة|زهره|
+ش|geo|2|ما الإمارة التي تُلقّب بعاصمة الثقافة في الإمارات؟|الشارقة|شارقه|
+ش|nat|3|ما الطائر الجارح السريع من فصيلة الصقور الذي يُستخدم في القنص؟|الشاهين|شاهين|
+ض|nat|1|ما الحيوان البرمائي الذي ينقنق في البرك؟|الضفدع|ضفدع|
+ض|nat|2|ما الزاحف الصحراوي الذي يعيش في الجحور ويُضرب به المثل في طول العمر؟|الضب|ضب|
+ظ|gen|2|ما اسم الوقت الذي يكون بعد زوال الشمس وتُصلّى فيه أربع ركعات؟|الظهر|ظهر|
+ظ|sci|1|ما الذي يتكوّن خلف الأجسام عندما تحجب ضوء الشمس؟|الظل|ظل|
+و|geo|2|ما عاصمة الولايات المتحدة الأمريكية؟|واشنطن|واشنطون|
+و|nat|1|ما اسم الزهرة التي ترمز للحب ولها أشواك؟|الوردة|ورد،ورده|
+ه|geo|1|ما الدولة الآسيوية التي فيها تاج محل؟|الهند|هند|
+ه|isl|2|ما اسم الطائر الذي جاء لسليمان بخبر ملكة سبأ؟|الهدهد|هدهد|
+ي|geo|2|ما الدولة العربية التي عاصمتها صنعاء؟|اليمن|يمن|
+ي|sci|2|ما العنصر الذي يُضاف إلى ملح الطعام لحماية الغدة الدرقية؟|اليود|يود|
+ص|uaeh|1|ما الطائر الذي يتوسط شعار دولة الإمارات؟|الصقر|صقر|
+ق|herit|1|ما المشروب الذي يُقدَّم أولاً للضيف في المجلس الإماراتي مع التمر؟|القهوة|قهوه،القهوة العربية|
+ر|words|2|ما الكلمة الإماراتية التي تعني الكلام والسوالف؟|الرمسة|رمسه،الرمسه|
+ك|sci|1|ما الجهاز الذي نستخدمه للعمليات الحسابية والإنترنت وله شاشة ولوحة مفاتيح؟|الكمبيوتر|كمبيوتر،الحاسوب|
+ف|nat|1|ما أسرع حيوان على اليابسة؟|الفهد|فهد،الفهد الصياد|
+م|isl|2|ما المدينة التي فيها المسجد الحرام والكعبة؟|مكة المكرمة|مكه،مكة|
+ن|geo|2|ما أطول نهر في قارة أفريقيا؟|النيل|نيل|
+ع|herit|1|ما اسم الحبل الأسود الذي يوضع فوق الغترة؟|العقال|عقال|
+ا|geo|1|ما الدولة العربية التي تقع فيها مدينة البتراء الأثرية؟|الأردن|اردن|
+ب|geo|1|ما عاصمة العراق؟|بغداد||
+ت|nat|2|ما الزاحف الضخم الذي يعيش في الأنهار ويُضرب المثل بدموعه الكاذبة؟|التمساح|تمساح|
+ث|nat|2|ما النبات ذو الرائحة النفّاذة الذي تُستخدم فصوصه البيضاء في الطبخ؟|الثوم|ثوم|
+ج|uaeh|2|ما أعلى جبل في الإمارات ويقع في رأس الخيمة؟|جبل جيس|جيس|
+ح|nat|1|ما الطائر الذي يُعدّ رمزاً للسلام؟|الحمامة|حمامه،حمام|
+خ|nat|3|ما الحيوان الثديي الوحيد القادر على الطيران الحقيقي؟|الخفاش|خفاش|
+د|nat|1|ما الحيوان البحري الذكي الذي يتنفس الهواء ويحب اللعب مع البشر؟|الدلفين|دلفين،دولفين|
+ذ|sci|1|ما المعدن الأصفر الثمين الذي تُصنع منه الحُلي؟|الذهب|ذهب|
+ر|nat|1|ما الفاكهة التي في داخلها حبّات حمراء كثيرة تحت قشرة سميكة؟|الرمان|رمان،رمانه|
+ز|isl|2|ما الشجرة المباركة المذكورة في القرآن التي يُستخرج من ثمرها زيت؟|الزيتون|زيتون،زيتونه|
+س|nat|1|ما الحيوان الزاحف البطيء الذي يحمل بيته على ظهره؟|السلحفاة|سلحفاه،سلحفاة|
+ش|sci|1|ما النجم الأقرب إلى الأرض؟|الشمس|شمس|
+ص|geo|2|ما عاصمة اليمن؟|صنعاء|صنعا|
+ض|nat|3|ما الحيوان المفترس الذي يشتهر بصوت يشبه الضحك؟|الضبع|ضبع|
+ط|nat|1|ما الطائر الذي يفتح ذيله الملوّن مثل المروحة؟|الطاووس|طاووس،طاوس|
+ظ|uaeh|2|ما الحيوان الصحراوي الرشيق الذي يدخل اسمه في اسم عاصمة الإمارات؟|الظبي|ظبي|
+ع|isl|2|ما الحيوان الذي يبني بيته من خيوط رفيعة وسُمّيت باسمه سورة في القرآن؟|العنكبوت|عنكبوت|
+غ|nat|1|ما الحيوان الرشيق الذي يشبّه الشعراء العرب به جمال العيون؟|الغزال|غزال|
+ف|nat|1|ما أكبر حيوان بري في العالم؟|الفيل|فيل|
+ق|sci|1|ما الجرم السماوي الذي يدور حول الأرض ويُنير الليل؟|القمر|قمر|
+ك|nat|1|ما الحيوان الأسترالي الذي يقفز ويحمل صغيره في جيب على بطنه؟|الكنغر|كنغر،كانجارو،كنجارو|
+ل|nat|1|ما الفاكهة الصفراء الحامضة التي يُصنع منها عصير منعش؟|الليمون|ليمون|
+م|sci|1|ما الكوكب الذي يُلقّب بالكوكب الأحمر؟|المريخ|مريخ|
+ن|nat|1|ما الشجرة التي تُعطينا التمر؟|النخلة|نخله،نخل،النخيل|
+ه|isl|1|ما شكل القمر في بداية الشهر الهجري؟|الهلال|هلال|
+و|geo|2|ما اسم المجرى الذي تسيل فيه مياه الأمطار بين الجبال؟|الوادي|وادي|
+ي|nat|2|ما الزهرة البيضاء العطرة التي تشتهر بها دمشق؟|الياسمين|ياسمين|
+ا|geo|1|ما الدولة العربية التي قام اتحادها سنة 1971؟|الإمارات|امارات|
+ب|nat|1|ما الفاكهة البرتقالية الغنية بفيتامين سي؟|البرتقال|برتقال،برتقاله|
+ت|sci|2|ما الفاكهة التي يقال إن سقوطها ألهم نيوتن فكرة الجاذبية؟|التفاحة|تفاحه،تفاح|
+ث|nat|1|ما اسم ذكر البقر؟|الثور|ثور|
+ج|nat|1|ما الحيوان الذي يُلقّب بسفينة الصحراء؟|الجمل|جمل|
+ح|nat|1|ما أكبر كائن يعيش في البحر؟|الحوت|حوت،الحوت الأزرق|
+خ|herit|1|ما مسكن البدو المصنوع من الشعر أو القماش؟|الخيمة|خيمه،خيام|
+د|uaeh|1|ما الإمارة التي يقع فيها برج خليفة؟|دبي|دبى|
+ذ|isl|2|ما الحيوان الذي ادّعى إخوة يوسف أنه أكل أخاهم؟|الذئب|ذئب،ذيب،الذيب|
+ر|geo|1|ما عاصمة السعودية؟|الرياض|رياض|
+ز|nat|1|ما أطول حيوان في العالم؟|الزرافة|زرافه،زرافة|
+س|sci|2|ما المادة البيضاء الحلوة التي تُستخرج من القصب والشمندر؟|السكر|سكر|
+ش|gen|2|ما اللعبة التي فيها ملك ووزير وفيل وحصان؟|الشطرنج|شطرنج|
+ص|geo|1|ما الدولة التي يقع فيها السور العظيم؟|الصين|صين|
+ض|sci|3|ما الذي يسير بسرعة 300 ألف كيلومتر في الثانية تقريباً؟|الضوء|ضوء|
+ط|nat|1|ما الخضار الحمراء التي يُصنع منها الكاتشب؟|الطماطم|طماطه،طماط،طماطم|
+ظ|sci|2|ما الجزء القاسي الذي ينمو في أطراف الأصابع؟|الظفر|ظفر|
+ع|nat|1|ما الغذاء الحلو الذي تصنعه النحل؟|العسل|عسل|
+غ|isl|2|ما الطائر الأسود الذي علّم ابن آدم كيف يدفن أخاه؟|الغراب|غراب|
+ف|geo|1|ما الدولة التي عاصمتها باريس؟|فرنسا||
+ق|nat|2|ما النبات الذي تُصنع من أليافه الملابس الناعمة؟|القطن|قطن|
+ك|isl|1|ما البناء الذي يطوف حوله الحجاج في مكة؟|الكعبة|كعبه،الكعبه|
+ل|geo|1|ما عاصمة بريطانيا؟|لندن||
+م|nat|1|ما الفاكهة الصفراء الطويلة التي يحبها القرد؟|الموز|موز|
+ن|nat|1|ما الحيوان المفترس المخطط بالأسود والبرتقالي؟|النمر|نمر|
+ه|geo|1|ما البناء الفرعوني الضخم في الجيزة؟|الهرم|هرم|
+و|gen|2|ما أقوى قطعة في لعبة الشطرنج؟|الوزير|وزير|
+ي|sci|3|ما الحجر الكريم الأحمر الذي يُضرب به المثل في الغلاء؟|الياقوت|ياقوت|
+ا|sci|1|ما العضو الذي نسمع به؟|الأذن|اذن|
+ب|nat|1|ما الحيوان الذي يعطينا الحليب واللحم ويقال لصغيره عجل؟|البقرة|بقره،بقر|
+ت|geo|1|ما الدولة العربية في شمال إفريقيا التي تحمل عاصمتها نفس اسمها؟|تونس||
+ث|nat|1|ما الزاحف الطويل الذي يمشي بلا أرجل؟|الثعبان|ثعبان|
+ج|nat|2|ما اسم صغير الكلب؟|الجرو|جرو|
+ح|nat|1|ما المشروب الأبيض الذي نأخذه من البقر والغنم؟|الحليب|حليب|
+خ|nat|1|ما الخضار الأخضر الطويل الذي يؤكل في السلطة؟|الخيار|خيار|
+د|nat|1|ما الطائر الذي يصيح عند الفجر؟|الديك|ديك|
+ذ|nat|1|ما الحشرة المزعجة التي تحوم حول الأكل؟|الذبابة|ذبابه،ذباب|
+ر|gen|1|ما الفصل الذي تتفتح فيه الأزهار؟|الربيع|ربيع|
+ز|nat|1|ما اسم العنب بعد تجفيفه؟|الزبيب|زبيب|
+س|nat|2|ما الحيوان البحري الذي يمشي جانبياً وله مقصّان؟|السلطعون|سلطعون،سرطان البحر|
+ش|nat|2|ما الحبوب التي تُذكر مع القمح وتُعلف بها الخيل؟|الشعير|شعير|
+ص|gen|1|ما أشد فصول السنة حرارة؟|الصيف|صيف|
+ض|sci|2|ما اسم السن الكبير في آخر الفم الذي يطحن الطعام؟|الضرس|ضرس|
+ط|words|1|ما اسم الشخص الذي يتعلم في المدرسة؟|الطالب|طالب|
+ظ|words|3|ما اسم ذكر النعام؟|الظليم|ظليم|
+ع|nat|1|ما الفاكهة التي يُصنع منها الزبيب؟|العنب|عنب|
+غ|words|1|ما الكلمة الدارجة التي تعني «السحابة»؟|الغيمة|غيمه،غيم|
+ف|isl|1|ما أول سورة في المصحف؟|الفاتحة|فاتحه|
+ق|gen|1|ما الأداة التي نكتب بها؟|القلم|قلم|
+ك|nat|2|ما الطائر الأصفر الصغير المشهور بتغريده ويُربّى في الأقفاص؟|الكناري|كناري|
+ل|nat|1|ما المشروب الأبيض الذي يُصنع من الحليب الرائب ويُشرب مع الغداء؟|اللبن|لبن|
+م|sci|1|ما السائل الذي لا تقوم الحياة بدونه؟|الماء|ماء،ماي،مويه|
+ن|sci|2|ما المعدن الأحمر الذي تُصنع منه أسلاك الكهرباء؟|النحاس|نحاس|
+ه|geo|1|ما الدولة الأوروبية المشهورة بطواحين الهواء وزهور التوليب؟|هولندا||
+و|nat|2|ما الاسم الآخر للخفاش؟|الوطواط|وطواط|
+ي|gen|1|ما أول شهر في السنة الميلادية؟|يناير||
+ا|nat|1|ما الحيوان الذي يُلقّب بملك الغابة؟|الأسد|اسد|
+ب|nat|1|ما الطائر الذي يسهر بالليل وعيونه كبيرة؟|البومة|بومه،بوم|
+ت|nat|1|ما ثمر النخيل الذي نفطر عليه في رمضان؟|التمر|تمر|
+ث|gen|1|ما اليوم الذي يأتي بعد الاثنين؟|الثلاثاء|ثلاثاء|
+ج|geo|2|ما عاصمة إندونيسيا؟|جاكرتا||
+ح|nat|1|ما الحيوان الذي يُضرب به المثل في الصبر وحمل الأثقال؟|الحمار|حمار|
+خ|gen|1|ما الطعام المصنوع من العجين ويُخبز في التنور؟|الخبز|خبز|
+د|geo|1|ما عاصمة سوريا؟|دمشق||
+ذ|isl|1|ما الشهر الهجري الذي يكون فيه الحج؟|ذو الحجة|ذي الحجه،ذو الحجه|
+ر|geo|1|ما عاصمة إيطاليا؟|روما||
+ز|gen|1|ما المادة الصفراء التي تُصنع من الحليب ويُدهن بها الخبز؟|الزبدة|زبده|
+س|gen|1|ما الشهر الميلادي الذي يأتي بعد أغسطس؟|سبتمبر||
+ش|nat|2|ما المادة التي يفرزها النحل وتُصنع منها الشموع؟|الشمع|شمع|
+ص|herit|2|ما اسم المرق الإماراتي الذي يُطبخ باللحم أو السمك والخضار؟|الصالونة|صالونه|
+ض|nat|2|ما اسم السحاب القريب من الأرض الذي يقلل الرؤية في الصباح؟|الضباب|ضباب|
+ط|geo|1|ما عاصمة ليبيا؟|طرابلس||
+ظ|words|1|ما عكس كلمة «النور»؟|الظلام|ظلام،ظلمه|
+ع|gen|1|ما المشروب الذي يُعصر من الفواكه؟|العصير|عصير|
+غ|nat|1|ما الحيوانات التي نأخذ منها الصوف واللحم وترعى في قطيع؟|الغنم|غنم|
+ف|sci|1|ما المعدن الأبيض اللامع الذي تُصنع منه الخواتم ويأتي بعد الذهب؟|الفضة|فضه|
+ق|nat|1|ما الحبوب التي يُصنع منها دقيق الخبز؟|القمح|قمح|
+ك|gen|1|ما قطعة الأثاث التي نجلس عليها؟|الكرسي|كرسي|
+ل|herit|1|ما الجوهرة التي كان الغواصون يستخرجونها من قاع الخليج؟|اللؤلؤ|لولو،لؤلؤ|
+م|gen|1|ما الأداة التي نسرّح بها الشعر؟|المشط|مشط|
+ن|nat|1|ما أكبر طائر في العالم؟|النعامة|نعامه|
+ه|gen|1|ما الشيء الذي نقدمه لغيرنا في المناسبات تعبيراً عن المحبة؟|الهدية|هديه|
+و|sci|1|ما الجزء من الرأس الذي فيه العينان والأنف والفم؟|الوجه|وجه|
+ي|geo|1|ما الدولة التي عاصمتها طوكيو؟|اليابان|يابان|
+ا|geo|2|ما المدينة المصرية الساحلية اللي كانت فيها منارة من عجائب الدنيا السبع القديمة؟|الإسكندرية|اسكندرية،الاسكندريه|
+ا|nat|1|ما الفاكهة الصفراء اللي فوقها تاج أخضر وقشرتها خشنة؟|الأناناس|اناناس|
+ب|nat|1|ما الضوء القوي اللي يلمع في السماء قبل الرعد؟|البرق|برق|
+ب|nat|1|ما الفاكهة الكبيرة الخضراء من برا والحمراء من داخل؟|البطيخ|بطيخ،الجح|
+ت|geo|1|ما الدولة التي عاصمتها أنقرة؟|تركيا||
+ث|words|2|ما مجموعة النجوم اللي يقولون فيها «وين الثرى من ...»؟|الثريا|ثريا|
+ج|nat|1|ما الخضار البرتقالي اللي يحبه الأرنب؟|الجزر|جزر|
+ح|nat|1|ما الحيوان اللزج البطيء اللي يحمل صدفة على ظهره؟|الحلزون|حلزون|
+خ|geo|1|ما المسطح المائي اللي تطل عليه الإمارات والكويت وقطر؟|الخليج العربي|الخليج،خليج|
+د|nat|1|ما الطائر اللي يبيض لنا البيض اللي ناكله؟|الدجاجة|دجاجه،دياية،الدجاج|
+ذ|nat|1|ما الحبوب الصفراء اللي نسوي منها الفشار؟|الذرة|ذره|
+ر|nat|1|ما الصوت القوي اللي نسمعه بعد البرق؟|الرعد|رعد|
+ز|herit|1|ما البهار الغالي اللي يعطي القهوة والحلويات لون وريحة؟|الزعفران|زعفران|
+س|nat|1|ما الحيوان الصغير اللي يعيش على الأشجار ويخزن البندق؟|السنجاب|سنجاب|
+ش|gen|1|ما الحلاوة البنية اللي تنصنع من الكاكاو؟|الشوكولاتة|شوكولاته،شوكولا،الشوكولا|
+ص|gen|1|ما الشي اللي نغسل فيه أيدينا مع الماي ويطلع رغوة؟|الصابون|صابون|
+ض|gen|2|ما اسم الشعر لما ينجدل مثل الحبل؟|الضفيرة|ضفيره|
+ط|gen|1|ما قطعة الأثاث اللي نحط عليها الأكل ونقعد حولها؟|الطاولة|طاوله|
+ع|geo|1|ما المدينة الإماراتية الملقبة بـ«مدينة الحدائق»؟|العين|عين|
+غ|gen|1|ما الجهاز اللي نغسل فيه الملابس؟|الغسالة|غساله|
+ف|nat|2|ما النبات اللي شكله مثل المظلة الصغيرة ونسميه «مشروم»؟|الفطر|فطر|
+ق|nat|1|ما الحيوان الصغير اللي جسمه مغطى بالأشواك؟|القنفذ|قنفذ|
+ك|geo|1|ما الدولة الخليجية اللي عاصمتها تحمل نفس اسمها ومشهورة بأبراجها على البحر؟|الكويت|كويت|
+ل|nat|1|ما المكسرات البيضاوية اللي نحطها في الحلويات ومنها نوع مرّ؟|اللوز|لوز|
+م|gen|1|ما الجهاز اللي يبرّد البيت في الصيف؟|المكيف|مكيف،المكيّف|
+ن|gen|1|ما الشي اللي نلبسه على العيون عشان نشوف أوضح؟|النظارة|نظاره|
+ه|herit|1|ما السمك الخليجي المشهور اللي ينطبخ مشوي ومقلي ومشخول؟|الهامور|هامور|
+و|prov|2|ما الشي اللي يقولون عنه «كالسيف إن لم تقطعه قطعك»؟|الوقت|وقت|
+ي|nat|2|ما الخضار البرتقالي الكبير اللي يسمونه القرع؟|اليقطين|يقطين|
+ا|nat|1|ما الحيوان اللي آذانه طويلة ويحب الجزر؟|الأرنب|ارنب|
+ا|gen|1|ما الأداة الصغيرة اللي نخيط فيها الملابس؟|الإبرة|ابره،ابرة|
+ب|geo|1|ما اسم أطول مبنى في العالم واللي في دبي؟|برج خليفة||
+ت|gen|1|ما الشي اللي يلبسه الملك على راسه؟|التاج|تاج|
+ث|herit|1|ما اللباس الأبيض الطويل اللي يلبسه الرجال في السعودية؟|الثوب|ثوب|
+ج|gen|1|ما الأكلة المصنوعة من الحليب ومنها نوع أصفر يذوب على البيتزا؟|الجبن|جبن،جبنه،الجبنة|
+ح|herit|2|ما الحلاوة العمانية المشهورة اللي تنقدم مع القهوة؟|الحلوى العمانية|الحلوى،حلوى|
+خ|gen|1|ما الحلية اللي نلبسها في الإصبع؟|الخاتم|خاتم|
+د|gen|1|ما المركبة اللي لها عجلتين ونحركها بالبدّال؟|الدراجة|دراجه،دراجة|
+ذ|sci|1|ما الجزء من الجسم بين الكتف والكف؟|الذراع|ذراع|
+ر|herit|1|ما الحبوب البيضاء اللي نطبخ منها المجبوس والبرياني؟|الرز|رز،الأرز|
+ز|gen|1|ما السائل اللي نقلي فيه الأكل؟|الزيت|زيت|
+س|gen|1|ما قطعة الأثاث اللي ننام عليها؟|السرير|سرير|
+ش|nat|1|ما النبات الكبير اللي له جذع وأغصان وأوراق؟|الشجرة|شجره،شجر|
+ص|sci|1|ما المركبة اللي تنطلق إلى الفضاء؟|الصاروخ|صاروخ|
+ض|gen|2|ما اسم الشخص العسكري اللي يقود الجنود وله رتبة؟|الضابط|ضابط|
+ط|gen|2|ما التراب المخلوط بالماي اللي يُصنع منه الفخار؟|الطين|طين|
+ع|gen|1|ما القطعة القماشية اللي ترمز للدولة وترفرف فوق السارية؟|العلم|علم|
+غ|herit|1|ما اسم الشخص اللي كان ينزل البحر قديماً يدوّر اللؤلؤ؟|الغواص|غواص،الغيص|
+ف|gen|1|ما المصباح اللي يعلّقونه في رمضان ويحمله الأطفال؟|الفانوس|فانوس|
+ق|gen|1|ما المركبة الطويلة اللي تمشي على سكة حديد؟|القطار|قطار|
+ك|gen|1|ما الشي اللي نقرأ فيه وله غلاف وصفحات؟|الكتاب|كتاب|
+ل|gen|2|ما الرسمة اللي تتعلق على الجدار داخل إطار؟|اللوحة|لوحه،لوحة|
+م|gen|1|ما الشي اللي نفتح فيه الباب المقفول؟|المفتاح|مفتاح|
+ن|nat|1|ما الشي اللي يحرق ونطبخ عليه ونتدفى فيه في البر؟|النار|نار|
+ه|herit|1|ما الأكلة الشعبية المطبوخة من القمح واللحم وتنقدم في رمضان؟|الهريس|هريس|
+و|nat|1|ما المكان الأخضر وسط الصحراء اللي فيه ماي ونخيل؟|الواحة|واحه،واحة|
+ي|gen|2|ما القارب الفخم الكبير اللي يتنزهون فيه بالبحر؟|اليخت|يخت|
+ا|gen|1|ما الضوء اللي ينظم السيارات بالأحمر والأصفر والأخضر؟|الإشارة|اشاره،الاشارة،إشارة|
+ب|nat|1|ما الحشرة الصغيرة اللي تطن في الليل وتقرص؟|البعوضة|بعوض،بعوضه،البعوض|
+ب|gen|2|ما الآلة الموسيقية اللي لها مفاتيح بيضا وسودا؟|البيانو|بيانو|
+ت|gen|1|ما الجهاز اللي نشوف فيه البرامج والمسلسلات؟|التلفزيون|تلفزيون،التلفاز،تلفاز|
+ث|gen|2|ما اسم الفتحة الصغيرة اللي تسويها في ورقة أو جدار؟|الثقب|ثقب|
+ج|gen|1|ما الشي اللي نضغطه عند باب البيت عشان يطلع صوت؟|الجرس|جرس|
+ح|gen|1|ما الشي اللي نحط فيه الكتب ونشيله على ظهرنا للمدرسة؟|الحقيبة|حقيبه،حقيبة|
+خ|geo|1|ما الورقة اللي مرسوم فيها الدول والمدن والطرق؟|الخريطة|خريطه،خريطة|
+د|gen|1|ما اللي نطلع عليه للدور الثاني خطوة خطوة؟|الدرج|درج|
+ذ|sci|1|ما اسم الجزء اللي تحت الفم في الوجه؟|الذقن|ذقن|
+ر|nat|1|ما الشي الخفيف اللي يغطي جسم الطيور؟|الريش|ريش،الريشة|
+ز|sci|2|ما اسم اهتزاز الأرض القوي اللي يهدم البيوت؟|الزلزال|زلزال،الزلزلة|
+س|gen|1|ما الشي اللي نلبسه في اليد ويعطينا الوقت؟|الساعة|ساعه،ساعة|
+ش|gen|1|ما الأداة اللي ناكل فيها ولها أسنان؟|الشوكة|شوكه،شوكة|
+ص|gen|1|ما المكان اللي نشتري منه الدواء؟|الصيدلية|صيدليه،صيدلية|
+ض|gen|2|ما الشريط اللي نلف فيه الجرح؟|الضماد|ضماد،الضمادة|
+ط|gen|2|ما الأداة الحمرا اللي نطفي فيها الحريق؟|طفاية الحريق|الطفاية،طفايه،طفاية|
+ظ|gen|2|ما اسم وقت نص النهار لما تكون الشمس فوق الراس؟|الظهيرة|ظهيره،ظهيرة|
+ع|gen|1|ما الشي المدوّر اللي يخلّي السيارة تمشي؟|العجلة|عجله،عجلة|
+غ|nat|1|ما المكان اللي فيه أشجار كثيرة وحيوانات برية؟|الغابة|غابه،غابة|
+ف|gen|1|ما الأداة اللي نغسل فيها أسناننا؟|فرشاة الأسنان|الفرشاة،فرشاه،فرشاة|
+ق|gen|2|ما اللي يلبسه حارس المرمى في يديه؟|القفاز|قفاز،القفازات|
+ك|sci|1|ما الطاقة اللي تشغّل الأجهزة وتجي من الأفياش؟|الكهرباء|كهرباء|
+ك|nat|2|ما الفاكهة الحمرا الصغيرة اللي لها عود وتنحط فوق الكيك؟|الكرز|كرز|
+ل|sci|1|ما الجزء اللي في الفم ونتذوق فيه الأكل؟|اللسان|لسان|
+م|gen|1|ما الشي اللي نشوف فيه وجهنا؟|المرآة|مرايه،المرايه،مرآة،المراية|
+م|gen|1|ما اللي نفتحه فوق راسنا وقت المطر؟|المظلة|مظله،مظلة|
+ن|gen|2|ما اسم الفتحة في الجدار اللي يدخل منها الضوء والهوا؟|النافذة|نافذه،نافذة|
+ه|gen|1|ما السندويشة اللي فيها قطعة لحم مدوّرة بين خبزتين؟|الهمبرجر|همبرجر،همبرغر،الهمبرغر|
+و|gen|2|ما الاسم العام للبنزين والديزل اللي تمشي فيه السيارات؟|الوقود|وقود|
+ي|nat|1|ما الفاكهة البرتقالية الصغيرة اللي تتقشر بسهولة؟|اليوسفي|يوسفي،يوسف أفندي|
+ا|gen|1|ما السيارة اللي تنقل المرضى للمستشفى؟|الإسعاف|اسعاف،سيارة الإسعاف|
+ب|geo|1|ما الجبل اللي يطلع منه نار وحمم؟|البركان|بركان|
+ب|gen|2|ما الأداة اللي تعرف فيها اتجاه الشمال؟|البوصلة|بوصله،بوصلة|
+ت|gen|2|ما الشكل المنحوت من الحجر لشخص أو حيوان؟|التمثال|تمثال|
+ث|sci|2|ما اسم الحيوانات اللي ترضع صغارها حليب؟|الثدييات|ثدييات|
+ج|geo|1|ما الأرض اللي يحيطها الماي من كل الجهات؟|الجزيرة|جزيره،جزيرة|
+ج|gen|1|ما اللي نعبر عليه فوق النهر أو البحر؟|الجسر|جسر|
+ح|gen|1|ما المكان الأخضر اللي فيه ألعاب وأشجار ونطلع له العصر؟|الحديقة|حديقه،حديقة|
+خ|gen|1|ما الشخص اللي يسوي الخبز؟|الخباز|خباز|
+د|gen|1|ما اللي ناخذه لما نمرض عشان نطيب؟|الدواء|دواء،الدوا|
+ر|gen|1|ما الشخص اللي يرسم لوحات بالألوان؟|الرسام|رسام|
+ز|gen|2|ما القارب الصغير السريع اللي له محرك؟|الزورق|زورق|
+س|gen|1|ما اللوح اللي يكتب عليه المدرس في الفصل؟|السبورة|سبوره،سبورة|
+ش|gen|1|ما الشخص اللي يحفظ الأمن وينظم المرور؟|الشرطي|شرطي،الشرطة|
+ص|nat|2|ما النبات الصحراوي اللي فيه شوك ويخزن الماي؟|الصبار|صبار|
+ص|gen|1|ما الشخص اللي يصيد السمك؟|الصياد|صياد|
+ض|gen|2|ما اسم الأصوات العالية المزعجة؟|الضوضاء|ضوضاء،الإزعاج|
+ط|gen|1|ما الشخص اللي يطبخ في المطعم؟|الطباخ|طباخ،الشيف|
+ع|gen|1|ما الشي اللي نرشه عشان تطلع ريحتنا حلوة؟|العطر|عطر|
+غ|gen|2|ما المركبة اللي تمشي تحت البحر؟|الغواصة|غواصه،غواصة|
+ف|gen|1|ما الجهاز اللي نخبز فيه الكيك؟|الفرن|فرن|
+ف|nat|1|ما الخضار اللي منه حار ومنه بارد وألوانه أحمر وأخضر وأصفر؟|الفلفل|فلفل|
+ق|gen|2|ما السلاح اللي يرمي السهام؟|القوس|قوس|
+ك|gen|1|ما الجهاز اللي نصور فيه الصور؟|الكاميرا|كاميرا،الكاميره|
+ل|herit|1|ما الحلاوة الخليجية المدوّرة المقلية اللي تنحط عليها الدبس؟|اللقيمات|لقيمات|
+م|gen|1|ما الأداة اللي نمسح فيها الغلط بالقلم الرصاص؟|الممحاة|ممحاه،المساحة،ممحاة|
+م|gen|1|ما الأداة اللي نرسم فيها خط مستقيم؟|المسطرة|مسطره،مسطرة|
+ن|gen|1|ما الشخص اللي يصنع الأبواب والكراسي من الخشب؟|النجار|نجار|
+ه|sci|2|ما اسم مجموعة العظام اللي تشكّل جسم الإنسان؟|الهيكل العظمي|الهيكل،هيكل|
+و|gen|2|ما الميدالية اللي تنعطى للأبطال تكريماً لهم؟|الوسام|وسام|
+ي|nat|2|ما الطائر اللي يشبه الحمامة وصوته «كوكو»؟|اليمامة|يمامه،يمامة|
+ي|nat|2|ما اسم الدودة الصغيرة اللي تتحول لفراشة؟|اليرقة|يرقه،يرقة|
+ا|geo|2|ما الشجرة اللي مرسومة على علم لبنان؟|الأرز|ارز،شجرة الأرز|
+ا|gen|1|ما الوعاء اللي له بلبول ونصب منه الماي أو الشاي؟|الإبريق|ابريق|
+ب|gen|1|ما اللي تبيضه الدجاجة كل يوم؟|البيض|بيض،البيضة|
+ب|geo|1|وين يعيش الحوت والسمك المالح؟|البحر|بحر|
+ت|nat|2|ما الفاكهة الصغيرة اللي تاكل دودة القز ورق شجرتها؟|التوت|توت|
+ت|gen|1|ما السيارة اللي توصلك لأي مكان مقابل أجرة؟|التاكسي|تاكسي،تكسي|
+ث|gen|2|ما اسم قوم النبي صالح عليه السلام؟|ثمود|قوم ثمود|
+ج|gen|1|ما الجهاز اللي في جيبك وتتصل وتصوّر فيه؟|الجوال|جوال،الجوّال|
+ج|geo|1|ما الأرض العالية جداً اللي أعلى من التلة؟|الجبل|جبل|
+ح|gen|1|ما الشخص اللي يقص الشعر والحية؟|الحلاق|حلاق،الحلاّق|
+ح|gen|1|ما اللي نلبسه في رجولنا قبل ما نطلع؟|الحذاء|حذاء،الحذا|
+خ|nat|1|ما الورق الأخضر اللي نسوي منه السلطة؟|الخس|خس|
+خ|nat|2|ما اسم أنف الفيل الطويل؟|الخرطوم|خرطوم|
+د|gen|1|ما اللي نكتب فيه واجباتنا في المدرسة؟|الدفتر|دفتر|
+د|gen|1|ما اللي يطلع من النار لونه رمادي ويخليك تكح؟|الدخان|دخان|
+ذ|sci|2|ما التقنية اللي تخلي الكمبيوتر يفكر ويرد مثل الإنسان؟|الذكاء الاصطناعي|ذكاء اصطناعي،الذكاء الإصطناعي|
+ر|geo|1|ما عملة السعودية وقطر وعُمان؟|الريال|ريال|
+ر|gen|2|ما الممر اللي يمشي عليه الناس جنب الشارع؟|الرصيف|رصيف|
+ز|gen|1|ما اللعبة في الحديقة اللي تطلع درجها وتنزلق منها؟|الزحليقة|زحليقة،الزلاقة،زلاقة|
+ز|sci|1|ما المرض اللي يسد خشمك ويخليك تعطس؟|الزكام|زكام|
+س|gen|1|ما المكان اللي نشتري منه الخضار والأغراض؟|السوق|سوق|
+س|gen|2|ما اللي نطلع عليه للسطح ونقدر نشيله وننقله؟|السلم|سلم،السلّم|
+ش|herit|1|ما الغترة الحمرا والبيضا اللي يلبسها الرجال؟|الشماغ|شماغ|
+ش|gen|1|ما الأكل السائل الحار اللي نشربه بالملعقة وقت الفطور في رمضان؟|الشوربة|شوربة،الشوربه|
+ص|gen|1|ما اللي نحط فيه الأكل على السفرة؟|الصحن|صحن|
+ص|gen|1|ما العلبة الكبيرة اللي نحط فيها الأغراض ونقفلها؟|الصندوق|صندوق|
+ض|gen|3|ما المبلغ اللي تاخذه الحكومة على المشتريات مثل القيمة المضافة؟|الضريبة|ضريبة،ضريبه|
+ط|gen|1|ما الجهاز اللي يطبع الأوراق من الكمبيوتر؟|الطابعة|طابعة،طابعه|
+ط|gen|2|ما اللي كان يكتب فيه المدرس على السبورة الخضرا زمان؟|الطباشير|طباشير،الطبشور،طبشور|
+ظ|geo|2|ما المحافظة العمانية المشهورة بالخريف ومدينة صلالة؟|ظفار|محافظة ظفار|
+ع|gen|2|ما العصا اللي يتكي عليها كبير السن وهو يمشي؟|العكاز|عكاز|
+ع|nat|1|ما الحيوان الصغير اللي له ذيل فيه سم ولدغته تعوّر؟|العقرب|عقرب|
+غ|herit|1|ما اللي يلبسه الرجل الخليجي على راسه وفوقها العقال؟|الغترة|غترة،الغتره|
+ف|gen|1|ما اللبس الطويل اللي تلبسه البنات في الحفلات؟|الفستان|فستان|
+ف|gen|1|ما أول وجبة ناكلها في الصباح؟|الفطور|فطور،الريوق|
+ق|gen|1|ما اللي نلبسه على راسنا عشان الشمس وله حافة؟|القبعة|قبعة،قبعه|
+ق|gen|1|ما اللي نركبه عشان نعبر البحر أو نصيد السمك؟|القارب|قارب|
+ك|herit|1|ما أكلة الرز واللحم المشهورة في السعودية والخليج؟|الكبسة|كبسة،كبسه|
+ل|geo|1|ما الدولة اللي عاصمتها بيروت؟|لبنان|جمهورية لبنان|
+ل|gen|2|ما اللي نتغطى فيه وقت النوم بالشتاء؟|اللحاف|لحاف|
+م|gen|1|ما اللي ناكل فيه الشوربة والرز؟|الملعقة|ملعقة،الملعقه|
+م|nat|1|ما اللي ينزل من الغيوم ويبلل الأرض؟|المطر|مطر|
+ن|nat|1|ما الحشرة اللي تسوي العسل؟|النحلة|نحلة،النحل|
+ه|herit|1|ما البهار الأخضر اللي نحطه في القهوة العربية؟|الهيل|هيل|
+و|gen|1|ما الشغل اللي يعطيك الأستاذ تسويه في البيت؟|الواجب|واجب،الواجب المنزلي|
+ي|gen|2|ما اللعبة الدائرية اللي تطلع وتنزل على خيط؟|اليويو|يويو،يو يو|
+ا|nat|2|ما الحيوان البحري اللي جسمه مليان ثقوب ويستخدمونه قديماً في التنظيف والاستحمام؟|الإسفنج|اسفنج،الاسفنج|
+ا|geo|1|ما الدولة اللي فازت بكأس العالم 2022 في قطر؟|الأرجنتين|الارجنتين،ارجنتين|
+ب|geo|2|ما المدينة الإيطالية اللي شوارعها قنوات ماي ويتنقلون فيها بالقوارب؟|البندقية|بندقية،فينيسيا،البندقيه|
+ب|nat|1|ما الخضار اللي يسوون منه الفرايز والشيبس؟|البطاطس|بطاطس،بطاط،البطاط،بطاطا،البطاطا|
+ت|geo|1|ما الدولة اللي عاصمتها بانكوك؟|تايلاند|تايلند،تايلاندا|
+ج|nat|2|ما الحيوان البحري اللي يسمونه في الخليج «الربيان»؟|الجمبري|جمبري،جمبرى|
+ح|gen|2|ما المعدن اللي يصدّي إذا تعرّض للماي والهوا؟|الحديد|حديد|
+د|geo|2|ما المدينة السعودية اللي فيها مطار الملك فهد الدولي؟|الدمام|دمام|
+ز|geo|3|ما الجزيرة الأفريقية المشهورة بالقرنفل والتوابل، وحكمها سلاطين من عُمان؟|زنجبار|زنزبار|
+س|geo|2|ما الدولة الجزيرة جنوب الهند المشهورة بشاي سيلان؟|سريلانكا|سيريلانكا،سري لانكا|
+ش|gen|1|ما اسم الماي اللي ينزل من مكان عالي مثل نياغرا؟|الشلال|شلال،الشلالات|
+ض|gen|3|ما الصوت اللي داخلك يأنبك إذا غلطت؟|الضمير|ضمير|
+ط|geo|1|ما عاصمة اليابان؟|طوكيو|توكيو|
+ع|geo|2|ما أصغر إمارة في الإمارات من حيث المساحة؟|عجمان|امارة عجمان|
+غ|geo|2|ما الدولة الأفريقية اللي عاصمتها أكرا؟|غانا|جانا|
+ف|nat|1|ما المكسرات الخضرا اللي ينرشّ فوق الكنافة والحلويات؟|الفستق|فستق،الفستق الحلبي|
+ك|nat|2|ما الحبوب اللي يسوون منها الشوكولاتة؟|الكاكاو|كاكاو|
+م|geo|1|ما عاصمة إسبانيا؟|مدريد|مدريد|
+ن|geo|2|ما الدولة الإسكندنافية اللي عاصمتها أوسلو؟|النرويج|نرويج،النروج|
+ه|gen|2|ما الطيارة اللي لها مروحة فوقها وتقدر توقف في الهوا؟|الهليكوبتر|هليكوبتر،الهيليكوبتر،هليكوبتر|
+و|nat|3|ما الحيوان الجبلي اللي له قرون طويلة معكوفة ويتسلق الصخور الوعرة؟|الوعل|وعل|
+ق|geo|2|ما الدولة الخليجية اللي عاصمتها الدوحة؟|قطر|دولة قطر|
+ر|geo|2|ما الإمارة اللي فيها أعلى قمة جبلية في الإمارات، جبل جيس؟|رأس الخيمة|راس الخيمة،رأس الخيمه|
+ل|geo|3|ما أكبر ميناء سوري على البحر المتوسط؟|اللاذقية|لاذقية،اللادقية|
+ص|geo|2|ما المدينة العمانية المشهورة بالخريف وأشجار اللبان؟|صلالة|صلاله|
+ي|gen|1|ما الموقع اللي ترفع فيه فيديوهاتك ويصير عندك مشتركين؟|يوتيوب|اليوتيوب،يوتيوپ|
+ا|geo|2|ما الدولة الأفريقية اللي عاصمتها أديس أبابا؟|إثيوبيا|اثيوبيا،أثيوبيا|
+ت|geo|2|ما الدولة اللي عاصمتها سانتياغو وطولها على المحيط الهادئ؟|تشيلي|شيلي،تشيلى|
+ح|nat|1|ما أكبر حيوان عاش على الأرض ويعيش في البحر؟|الحوت الأزرق|حوت ازرق،الحوت الازرق،الحوت|
+د|geo|2|ما الدولة الأوروبية اللي عاصمتها كوبنهاغن؟|الدنمارك|دنمارك،الدانمارك|
+س|geo|2|ما الدولة الأوروبية اللي عاصمتها ستوكهولم؟|السويد|سويد|
+ش|gen|1|ما الشي اللي نفتحه فوق راسنا يحمينا من المطر والشمس؟|الشمسية|شمسية،شمسيه،الشمسيه،المظلة|
+ط|nat|1|ما الخضار الأحمر اللي نسوي منه الصلصة؟|الطماط|طماط،طماطم،الطماطم،طماطة|
+ك|nat|2|ما الحيوان الأسترالي اللي ينام أغلب يومه ويأكل ورق الكينا؟|الكوالا|كوالا|
+م|geo|2|ما الدولة الآسيوية اللي عاصمتها كوالالمبور؟|ماليزيا|ماليزيه|
+و|nat|1|ما الزهرة اللي ريحتها حلوة ولها شوك وتنهدى في المناسبات؟|الورد|ورد،وردة،الوردة،ورده|
+ر|geo|2|ما الدولة الأوروبية اللي عاصمتها بوخارست؟|رومانيا|رومانيه|
+ا|geo|3|ما الدولة الأفريقية اللي عاصمتها كمبالا؟|أوغندا|اوغندا|
+ا|geo|2|ما الدولة الأوروبية اللي عاصمتها كييف؟|أوكرانيا|اوكرانيا|
+ا|geo|2|ما الدولة اللي عاصمتها طهران؟|إيران|ايران|
+ب|geo|2|ما الدولة الأوروبية اللي عاصمتها وارسو؟|بولندا|بولنده|
+ب|geo|2|ما الدولة الأوروبية اللي عاصمتها لشبونة؟|البرتغال|برتغال|
+ب|geo|2|ما الدولة الأوروبية اللي عاصمتها بروكسل؟|بلجيكا|بلجيكه|
+ب|nat|1|ما الطائر الملوّن اللي يقلّد كلام الإنسان؟|الببغاء|ببغاء،ببغاوي،الببغاوي|
+ت|geo|3|ما الدولة الأفريقية اللي عاصمتها دودوما؟|تنزانيا|تنزانيه|
+ج|geo|3|ما الدولة اللي عاصمتها تبليسي؟|جورجيا||
+ج|geo|2|ما الدولة الأفريقية اللي عاصمتها الإدارية بريتوريا؟|جنوب أفريقيا|جنوب افريقيا|
+ز|geo|3|ما الدولة الأفريقية اللي عاصمتها لوساكا؟|زامبيا|زامبيه|
+س|geo|2|ما الدولة الأفريقية اللي عاصمتها داكار؟|السنغال|سنغال|
+س|geo|1|ما الدولة العربية اللي عاصمتها الخرطوم؟|السودان|سودان|
+ع|geo|1|ما الدولة العربية اللي عاصمتها بغداد؟|العراق|عراق|
+ف|geo|2|ما الدولة الإسكندنافية اللي عاصمتها هلسنكي؟|فنلندا|فنلنده|
+ف|geo|2|ما الدولة الآسيوية اللي عاصمتها هانوي؟|فيتنام||
+ق|geo|3|ما الدولة الآسيوية اللي عاصمتها بيشكيك؟|قيرغيزستان|قرغيزستان،قيرغيزيا|
+ك|geo|2|ما الدولة الأفريقية اللي عاصمتها نيروبي؟|كينيا|كينيه|
+م|geo|1|ما الدولة العربية اللي عاصمتها الرباط؟|المغرب|مغرب|
+ه|geo|3|ما الدولة الأوروبية اللي عاصمتها بودابست؟|هنغاريا|المجر|
+`;
+const LETTERS='ابتثجحخدذرزسشصضطظعغفقكلمنهوي'.split('');
+const LNAME={'ا':'الألف','ب':'الباء','ت':'التاء','ث':'الثاء','ج':'الجيم','ح':'الحاء','خ':'الخاء','د':'الدال','ذ':'الذال','ر':'الراء','ز':'الزاي','س':'السين','ش':'الشين','ص':'الصاد','ض':'الضاد','ط':'الطاء','ظ':'الظاء','ع':'العين','غ':'الغين','ف':'الفاء','ق':'القاف','ك':'الكاف','ل':'اللام','م':'الميم','ن':'النون','ه':'الهاء','و':'الواو','ي':'الياء'};
+const disp=l=>l==='ه'?'هـ':l;
+function norm(s){return s.replace(/[ً-ْـ]/g,'').trim().replace(/^ال(?=\S)/,'').replace(/^[أإآ]/,'ا')}
+function firstLetter(s){let c=norm(s)[0]||'';if(c==='ة')c='ه';if(c==='ى')c='ي';return c}
+const store={get(k,d){try{const v=localStorage.getItem('huroof:'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('huroof:'+k,JSON.stringify(v))}catch(e){}}};
+const BASE=RAW.trim().split('\n').map((l,i)=>{const [L,c,d,q,a,alts,note]=l.split('|');return{id:'h2_'+i,letter:L,cat:c,diff:+d,q,a,alts:alts?alts.split('،').filter(Boolean):[],note:note||''}});
+let CUSTOM=store.get('custom',[]);
+const bank=()=>BASE.concat(CUSTOM);
+/* ذاكرة الجهاز: الأسئلة اللي انسألت قبل ما تتكرر إلا بعد ما تخلص أسئلة الحرف */
+function seenSet(){const ids=new Set(bank().map(q=>q.id));const s=new Set(store.get('seen',[]).filter(id=>ids.has(id)));
+  s.add=function(v){Set.prototype.add.call(this,v);store.set('seen',[...this]);return this};
+  s.delete=function(v){const r=Set.prototype.delete.call(this,v);store.set('seen',[...this]);return r};return s}
+
+/* =====================================================================
+   GameSettings
+   ===================================================================== */
+const DEF={muted:true,sfxVol:.8,musicVol:.35,voiceVol:1,musicOn:true,hostOn:true,readQ:true,voiceURI:'',qSecs:20,secondSecs:10,answerSecs:8,size:5,rounds:3,mode:'classic',diff:'all',gName:'الفريق الأخضر',rName:'الفريق الأحمر',gPlayers:'',rPlayers:'',display:'auto'};
+const S=Object.assign({},DEF,store.get('settings',{}));
+const saveS=()=>store.set('settings',S);
+if(!S.silentV1){S.muted=true;S.silentV1=1;saveS()}
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* =====================================================================
+   AudioManager — all effects synthesised with Web Audio (original sounds)
+   ===================================================================== */
+const AM={ctx:null,custom:{},active:{},
+  init(){
+    if(this.ctx){if(this.ctx.state==='suspended')this.ctx.resume();return}
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+    const x=this.ctx=new C();
+    this.master=x.createGain();this.master.connect(x.destination);
+    const comp=x.createDynamicsCompressor();comp.connect(this.master);
+    this.sfx=x.createGain();this.sfx.connect(comp);
+    /* studio room: short synthetic reverb send */
+    const len=x.sampleRate*1.6,ir=x.createBuffer(2,len,x.sampleRate);for(let c=0;c<2;c++){const d=ir.getChannelData(c);for(let i=0;i<len;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/len,3.2)}
+    this.verb=x.createConvolver();this.verb.buffer=ir;const wet=x.createGain();wet.gain.value=.16;this.sfx.connect(this.verb);this.verb.connect(wet);wet.connect(comp);
+    this.musicBus=x.createGain();this.duckG=x.createGain();this.musicBus.connect(this.duckG);this.duckG.connect(comp);
+    const n=x.createBuffer(1,x.sampleRate,x.sampleRate),d=n.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;this.noiseBuf=n;
+    this.apply();
+    IDB.all().then(m=>Object.entries(m).forEach(([k,buf])=>{x.decodeAudioData(buf.slice(0)).then(ab=>{this.custom[k]=ab}).catch(()=>{})}));
+  },
+  apply(){if(!this.ctx)return;this.master.gain.value=S.muted?0:1;this.sfx.gain.value=S.sfxVol;this.musicBus.gain.value=S.musicOn?S.musicVol:0},
+  duck(on){if(!this.ctx)return;this.duckG.gain.setTargetAtTime(on?.22:1,this.ctx.currentTime,.08)},
+  tone(f,t,dur,o={}){const x=this.ctx,osc=x.createOscillator(),g=x.createGain();osc.type=o.type||'square';osc.frequency.setValueAtTime(f,t);if(o.to)osc.frequency.exponentialRampToValueAtTime(o.to,t+dur);const v=o.vol??.25,a=o.attack??.005;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+dur);let out=g;if(o.lp){const f2=x.createBiquadFilter();f2.type='lowpass';f2.frequency.value=o.lp;g.connect(f2);out=f2}osc.connect(g);out.connect(o.dest||this.sfx);osc.start(t);osc.stop(t+dur+.05);return osc},
+  bell(f,t,dur,v=.18,ratio=3.5,idx=2.2){const x=this.ctx,c=x.createOscillator(),m=x.createOscillator(),mg=x.createGain(),g=x.createGain();c.type='sine';m.type='sine';c.frequency.value=f;m.frequency.value=f*ratio;mg.gain.setValueAtTime(f*idx,t);mg.gain.exponentialRampToValueAtTime(f*.05,t+dur);m.connect(mg);mg.connect(c.frequency);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+dur);c.connect(g);g.connect(this.sfx);c.start(t);m.start(t);c.stop(t+dur+.05);m.stop(t+dur+.05)},
+  brass(f,t,dur,v=.14){const x=this.ctx,f2=x.createBiquadFilter(),g=x.createGain();f2.type='lowpass';f2.Q.value=4;f2.frequency.setValueAtTime(400,t);f2.frequency.linearRampToValueAtTime(3200,t+.06);f2.frequency.exponentialRampToValueAtTime(900,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.03);g.gain.setValueAtTime(v,t+dur*.7);g.gain.exponentialRampToValueAtTime(.0001,t+dur);[-7,0,7].forEach(dt=>{const o=x.createOscillator();o.type='sawtooth';o.frequency.value=f;o.detune.value=dt;o.connect(f2);o.start(t);o.stop(t+dur+.05)});f2.connect(g);g.connect(this.sfx)},
+  sweep(t,dur,from,to,v=.25){const x=this.ctx,s=x.createBufferSource(),f=x.createBiquadFilter(),g=x.createGain();s.buffer=this.noiseBuf;f.type='bandpass';f.Q.value=6;f.frequency.setValueAtTime(from,t);f.frequency.exponentialRampToValueAtTime(to,t+dur);g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+dur*.6);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(this.sfx);s.start(t);s.stop(t+dur+.02)},
+  drum(t,v=.5){this.tone(150,t,.35,{type:'sine',to:45,vol:v,attack:.002})},
+  noise(t,dur,o={}){const x=this.ctx,s=x.createBufferSource(),f=x.createBiquadFilter(),g=x.createGain();s.buffer=this.noiseBuf;f.type=o.type||'bandpass';f.frequency.value=o.freq||2000;f.Q.value=o.q||1;const v=o.vol??.2;g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f);f.connect(g);g.connect(o.dest||this.sfx);s.start(t,Math.random()*.5);s.stop(t+dur+.02);return s},
+  applause(t,dur){for(let i=0;i<dur*55;i++){const tt=t+Math.random()*dur,fade=1-(tt-t)/dur;this.noise(tt,.04,{freq:1200+Math.random()*2200,q:2,vol:.18*fade*(.4+Math.random())})}this.noise(t,dur,{type:'lowpass',freq:3000,vol:.05})},
+  SYN:{
+    intro(t){AM.sweep(t,.6,300,4000,.3);[[0,262],[.5,330],[.75,392],[1,523]].forEach(([d,f],i)=>{AM.brass(f,t+.5+d*.5,i===3?.9:.22,.13);AM.brass(f/2,t+.5+d*.5,i===3?.9:.22,.1)});[.5,.75,1,1.25].forEach(d=>AM.drum(t+d));AM.bell(1047,t+1.05,1.2,.12);AM.bell(1568,t+1.12,1,.08);AM.noise(t+1,.6,{type:'highpass',freq:6000,vol:.1})},
+    select(t){AM.bell(988,t,.25,.14,2,1.4);AM.bell(1480,t+.06,.35,.12,2,1.4);AM.tone(1976,t+.12,.12,{type:'triangle',vol:.08})},
+    suspense(t){AM.sweep(t,.45,200,1800,.18);[392,466,523,622].forEach((f,i)=>AM.tone(f,t+.1+i*.13,.16,{type:'triangle',vol:.2}));AM.tone(784,t+.62,.9,{type:'sawtooth',vol:.07,lp:1800,attack:.06});AM.drum(t+.62,.35)},
+    buzzer(t){[[523,.22],[1046,.12],[1569,.06]].forEach(([f,v])=>{AM.tone(f,t,.55,{type:'square',vol:v,attack:.001,lp:5000})});AM.bell(2093,t,.6,.1,1.5,1);AM.noise(t,.04,{freq:5000,vol:.3});AM.drum(t,.4)},
+    correct(t){[523,659,784,1047].forEach((f,i)=>AM.bell(f,t+i*.07,.9,.15,3.5,1.8));AM.brass(523,t+.3,.5,.08);AM.brass(784,t+.3,.5,.06);AM.noise(t+.28,.5,{type:'highpass',freq:7000,vol:.08})},
+    wrong(t){[0,.32].forEach(d=>{AM.tone(110,t+d,.3,{type:'sawtooth',vol:.32,lp:700,attack:.005});AM.tone(116.5,t+d,.3,{type:'square',vol:.18,lp:700,attack:.005})})},
+    timeup(t){[784,622,523,392].forEach((f,i)=>AM.bell(f,t+i*.18,i===3?1.1:.3,.16,1.4,1.2));AM.drum(t+.54,.5)},
+    tick(t,o){AM.tone(o&&o.hi?1760:1320,t,.045,{type:'square',vol:.12,attack:.001,lp:4000});AM.noise(t,.015,{freq:6000,vol:.12})},
+    claim(t){AM.sweep(t,.25,600,3000,.22);AM.drum(t+.2,.45);AM.bell(1319,t+.2,.5,.13,2,1.2);AM.tone(659,t+.2,.25,{type:'triangle',vol:.15})},
+    roundWin(t){[[0,392],[.16,523],[.32,659],[.48,784]].forEach(([d,f])=>AM.brass(f,t+d,.2,.12));[523,659,784].forEach(f=>AM.brass(f,t+.68,1.5,.09));AM.brass(131,t+.68,1.5,.12);[0,.16,.32,.48,.68].forEach(d=>AM.drum(t+d,.4));AM.bell(2093,t+.7,1.4,.08);AM.applause(t+.6,3)},
+    matchWin(t){const m=[[0,523],[.14,523],[.28,523],[.42,659],[.7,784],[.98,659],[1.12,784]];m.forEach(([d,f])=>{AM.brass(f,t+d,.18,.12);AM.drum(t+d,.3)});[523,659,784,1047].forEach(f=>AM.brass(f,t+1.4,2.2,.08));AM.brass(131,t+1.4,2.2,.12);[1047,1319,1568,2093].forEach((f,i)=>AM.bell(f,t+1.4+i*.1,1.8,.07));AM.applause(t+1.2,5)}
+  },
+  play(key,o){
+    this.init();if(!this.ctx)return;const t=this.ctx.currentTime+.005;
+    if(['correct','wrong','timeup'].includes(key))['correct','wrong','timeup'].forEach(k=>this.stop(k));
+    if(this.custom[key]){this.stop(key);const s=this.ctx.createBufferSource();s.buffer=this.custom[key];s.connect(this.sfx);s.start(t);this.active[key]=[s];return}
+    this.SYN[key]&&this.SYN[key](t,o);
+  },
+  stop(k){(this.active[k]||[]).forEach(n=>{try{n.stop()}catch(e){}});this.active[k]=[]}
+};
+const IDB={db:null,
+  open(){if(this.db)return Promise.resolve(this.db);return new Promise(res=>{try{const r=indexedDB.open('huroof',1);r.onupgradeneeded=()=>r.result.createObjectStore('sfx');r.onsuccess=()=>res(this.db=r.result);r.onerror=()=>res(null)}catch(e){res(null)}})},
+  async run(mode,fn){const db=await this.open();if(!db)return null;return new Promise(res=>{try{const tx=db.transaction('sfx',mode),st=tx.objectStore('sfx');const r=fn(st);tx.oncomplete=()=>res(r&&r.result);tx.onerror=()=>res(null)}catch(e){res(null)}})},
+  put(k,v){return this.run('readwrite',st=>st.put(v,k))},del(k){return this.run('readwrite',st=>st.delete(k))},
+  async all(){const db=await this.open();if(!db)return{};return new Promise(res=>{try{const out={},c=db.transaction('sfx').objectStore('sfx').openCursor();c.onsuccess=()=>{const cur=c.result;if(cur){out[cur.key]=cur.value;cur.continue()}else res(out)};c.onerror=()=>res({})}catch(e){res({})}})}
+};
+const SFX_LABELS={intro:'افتتاحية',select:'اختيار الحرف',suspense:'ظهور السؤال',buzzer:'الجرس',correct:'إجابة صحيحة',wrong:'إجابة خاطئة',timeup:'انتهاء الوقت',tick:'العد التنازلي',claim:'امتلاك الخلية',roundWin:'الفوز بالجولة',matchWin:'الفوز بالمباراة'};
+
+/* Interactive music: a lookahead step sequencer whose tempo and pattern follow the match */
+const MUS={mode:'off',step:0,next:0,timer:null,bpm:96,
+  PROG:{minor:[[57,60,64],[53,57,60],[60,64,67],[55,59,62]],tension:[[57,60,64],[57,60,64],[53,57,60],[52,56,59]],major:[[60,64,67],[53,57,60],[55,59,62],[60,64,67]]},
+  setMode(m){if(m===this.mode)return;this.mode=m;this.bpm={calm:96,think:84,fast:146,tension:128,win:120}[m]||100;
+    if(m==='off'||!AM.ctx){clearInterval(this.timer);this.timer=null;return}
+    if(!this.timer){this.next=AM.ctx.currentTime+.06;this.timer=setInterval(()=>this.sched(),25)}},
+  sched(){const x=AM.ctx;if(!x)return;while(this.next<x.currentTime+.12){this.play(this.step,this.next);this.next+=60/this.bpm/4;this.step++}},
+  play(n,t){const mf=m=>440*Math.pow(2,(m-69)/12),pos=n%16,bar=Math.floor(n/16)%4,d=AM.musicBus,m=this.mode;
+    const ch=(m==='tension'?this.PROG.tension:m==='win'?this.PROG.major:this.PROG.minor)[bar],root=ch[0];
+    if(m==='calm'){if(pos%4===0)AM.tone(mf(root-24),t,.25,{type:'triangle',vol:.32,dest:d});if(pos%2===0)AM.tone(mf(ch[(pos/2)%3]+12),t,.1,{vol:.05,dest:d,lp:2500})}
+    else if(m==='think'){if(pos===0)ch.forEach(k=>AM.tone(mf(k),t,2.6,{type:'sine',vol:.05,attack:.4,dest:d}));if(pos%8===0)AM.tone(mf(root-24),t,.5,{type:'triangle',vol:.25,dest:d});if(pos%4===2)AM.noise(t,.03,{freq:7000,vol:.03,dest:d})}
+    else if(m==='fast'){if(pos%2===0)AM.tone(mf(root-24+(pos%4?7:0)),t,.1,{type:'triangle',vol:.32,dest:d});AM.tone(mf(ch[pos%3]+12),t,.06,{vol:.05,dest:d,lp:3000});if(pos%2)AM.noise(t,.03,{freq:8000,vol:.06,dest:d})}
+    else if(m==='tension'){if(pos%2===0)AM.tone(mf(root-24),t,.12,{type:'sawtooth',vol:.13,lp:500,dest:d});if(pos%4===0)AM.noise(t,.08,{type:'lowpass',freq:180,vol:.4,dest:d});AM.tone(mf(ch[pos%3]+12+(pos>11?2:0)),t,.07,{vol:.05,dest:d,lp:2600});if(pos%2)AM.noise(t,.025,{freq:9000,vol:.05,dest:d})}
+    else if(m==='win'){if(pos%4===0)AM.tone(mf(root-12),t,.22,{type:'triangle',vol:.3,dest:d});if(pos%2===0)AM.tone(mf(ch[(pos/2)%3]+12),t,.12,{vol:.06,dest:d})}
+  }
+};
+
+/* =====================================================================
+   VirtualHost — Arabic speech via the device's own voices, with on-screen caption
+   ===================================================================== */
+const VH={voices:[],voice:null,ok:'speechSynthesis' in window,capT:null,
+  load(){if(!this.ok)return;const all=speechSynthesis.getVoices();this.voices=all.filter(v=>/^ar/i.test(v.lang));
+    const pref=['ar-AE','ar-SA','ar-KW','ar-QA','ar-BH','ar-OM','ar-EG'];
+    this.voice=this.voices.find(v=>v.voiceURI===S.voiceURI)||pref.map(p=>this.voices.find(v=>v.lang.replace('_','-')===p)).find(Boolean)||this.voices[0]||null;
+    fillVoices()},
+  caption(text){const c=$('#caption');if(!S.hostOn){c.classList.add('off');return}c.querySelector('span').textContent=text;c.classList.remove('off');clearTimeout(this.capT);this.capT=setTimeout(()=>c.classList.add('off'),Math.max(2500,text.length*90))},
+  stop(){if(this.ok)try{speechSynthesis.cancel()}catch(e){}AM.duck(false)},
+  say(text){
+    this.caption(text);
+    if(!S.hostOn||S.muted||!this.ok)return Promise.resolve();
+    if(!this.voice)this.load();
+    if(!this.voice)return Promise.resolve();
+    return new Promise(res=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.voice=this.voice;u.lang=this.voice.lang;u.rate=1;u.volume=S.voiceVol;let done=false;const fin=()=>{if(done)return;done=true;AM.duck(false);res()};u.onstart=()=>AM.duck(true);u.onend=fin;u.onerror=fin;setTimeout(fin,1800+text.length*110);speechSynthesis.speak(u)}catch(e){res()}})
+  }
+};
+if(VH.ok){speechSynthesis.onvoiceschanged=()=>VH.load();setTimeout(()=>VH.load(),300)}
+
+/* =====================================================================
+   TimerEngine
+   ===================================================================== */
+class TimerEngine{
+  constructor(render,opts={}){this.render=render;this.opts=opts;this.id=null;this.total=0;this.rem=0}
+  start(sec,cb){this.stop();this.total=this.rem=sec*1000;this.cb=cb;this.paused=false;this.key='';this.said=false;this.last=performance.now();this.id=setInterval(()=>this.tick(),100);this.render(this)}
+  tick(){const now=performance.now();if(!this.paused)this.rem-=now-this.last;this.last=now;
+    if(this.rem<=0){this.rem=0;const cb=this.cb;this.stop();this.render(this);cb&&cb();return}
+    if(this.rem<=5000&&!this.paused){const k=this.rem<=2000?'h'+Math.ceil(this.rem/500):'s'+Math.ceil(this.rem/1000);if(k!==this.key){this.key=k;AM.play('tick',{hi:this.rem<=2000})}
+      if(!this.said&&this.total>7000){this.said=true;this.opts.onFive&&this.opts.onFive()}}
+    this.render(this)}
+  stop(){clearInterval(this.id);this.id=null;this.paused=false}
+  get running(){return!!this.id}
+  toggle(){if(!this.id)return;this.paused=!this.paused;this.render(this)}
+}
+
+/* =====================================================================
+   VictoryDetector — hex grid in "odd-r" offset layout (odd rows shifted half a cell)
+   Six edge-sharing neighbours only; corner contact is never a link.
+   ===================================================================== */
+function neighbors(i,R,C){const r=Math.floor(i/C),c=i%C,odd=c%2===1;
+  /* flat-top hexes, "odd-q" columns: odd columns sit half a cell lower */
+  const d=odd?[[-1,0],[1,0],[0,-1],[1,-1],[0,1],[1,1]]:[[-1,0],[1,0],[-1,-1],[0,-1],[-1,1],[0,1]];
+  return d.map(([a,b])=>[r+a,c+b]).filter(([a,b])=>a>=0&&a<R&&b>=0&&b<C).map(([a,b])=>a*C+b)}
+const isStart=(t,i,R,C)=>t==='g'?Math.floor(i/C)===0:i%C===0;
+const isGoal=(t,i,R,C)=>t==='g'?Math.floor(i/C)===R-1:i%C===C-1;
+function findPath(owners,t,R,C){const prev=new Map(),q=[];owners.forEach((o,i)=>{if(o===t&&isStart(t,i,R,C)){prev.set(i,-1);q.push(i)}});
+  while(q.length){const i=q.shift();if(isGoal(t,i,R,C)){const p=[];let k=i;while(k!==-1){p.unshift(k);k=prev.get(k)}return p}
+    for(const n of neighbors(i,R,C))if(owners[n]===t&&!prev.has(n)){prev.set(n,i);q.push(n)}}return null}
+function cellsNeeded(owners,t,R,C){const N=R*C,dist=new Array(N).fill(Infinity),cost=i=>owners[i]===t?0:owners[i]==null?1:Infinity;const q=[];
+  for(let i=0;i<N;i++)if(isStart(t,i,R,C)&&cost(i)<Infinity){dist[i]=cost(i);q.push(i)}
+  while(q.length){q.sort((a,b)=>dist[a]-dist[b]);const i=q.shift();for(const n of neighbors(i,R,C)){const c=cost(n);if(c<Infinity&&dist[i]+c<dist[n]){dist[n]=dist[i]+c;q.push(n)}}}
+  let best=Infinity;for(let i=0;i<N;i++)if(isGoal(t,i,R,C))best=Math.min(best,dist[i]);return best}
+
+/* =====================================================================
+   GameBoard / TeamManager / QuestionEngine / BuzzerSystem
+   ===================================================================== */
+let G=null;
+const tName=t=>t==='g'?(S.gName||DEF.gName):(S.rName||DEF.rName);
+const other=t=>t==='g'?'r':'g';
+const players=t=>(t==='g'?S.gPlayers:S.rPlayers).split(/[\n،,]/).map(s=>s.trim()).filter(Boolean);
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const gameTimer=new TimerEngine(renderTimer,{onFive(){VH.say('باقي خمس ثواني!');MUS.setMode('fast')}});
+
+function diffOK(q){const d=S.mode==='family'&&S.diff==='all'?'2':S.diff;return d==='all'||q.diff<=+d}
+function boardLetters(n){const avail=LETTERS.filter(l=>bank().some(q=>q.letter===l));let out=shuffle(avail.slice());while(out.length<n)out=out.concat(shuffle(avail.slice()));return shuffle(out.slice(0,n))}
+function pickQ(L){const b=bank().filter(q=>q.letter===L);let pool=b.filter(q=>diffOK(q)&&!G.used.has(q.id)&&q.id!==(G.q&&G.q.id));
+  if(!pool.length)pool=b.filter(q=>!G.used.has(q.id)&&q.id!==(G.q&&G.q.id));
+  if(!pool.length){b.forEach(q=>G.used.delete(q.id));pool=b.filter(q=>q.id!==(G.q&&G.q.id));if(!pool.length)pool=b}
+  return pool[Math.floor(Math.random()*pool.length)]}
+
+function newMatch(){G={R:+S.size,C:+S.size,round:1,wins:{g:0,r:0},need:Math.ceil(+S.rounds/2),used:seenSet(),pIdx:{g:0,r:0},points:{g:0,r:0},edit:false};newRound()}
+function newRound(){
+  Object.assign(G,{cells:boardLetters(G.R*G.C).map(l=>({l,o:null})),sel:null,q:null,phase:'idle',ans:null,tried:[],resolved:null,over:false,hist:[],near:{g:false,r:false},winPath:null,showAns:false,revealed:false,tok:0});
+  gameTimer.stop();buildBoard();renderAll();MUS.setMode('calm');
+  setTimeout(()=>flash('الجولة '+G.round,G.round===1?'حياكم الله في مسابقة حروف':'أفضل من '+S.rounds,'var(--gold)',true),150);
+  VH.say(G.round===1?'حياكم الله في مسابقة حروف! جاهزين للتحدي؟ اختار الحرف!':'الجولة رقم '+G.round+'. اختار الحرف!');
+}
+
+async function selectCell(i){
+  AM.init();
+  if(G.edit){editCell(i);return}
+  if(G.over||G.cells[i].o)return;
+  if(G.phase==='open'||G.phase==='answer'){VH.caption('أنهوا السؤال الحالي أولاً');return}
+  G.sel=i;openQuestion();
+}
+async function openQuestion(){
+  const L=G.cells[G.sel].l;G.q=pickQ(L);G.phase='open';G.ans=null;G.tried=[];G.resolved=null;G.showAns=false;G.revealed=false;const tok=++G.tok;
+  gameTimer.stop();renderAll();AM.play('select');setTimeout(()=>AM.play('suspense'),260);MUS.setMode('think');
+  const intro='حرف '+LNAME[L]+'… والسؤال يقول: ';
+  await Promise.race([VH.say(S.readQ?intro+G.q.q:intro),wait(12000)]);
+  if(tok===G.tok&&G.phase==='open'&&!gameTimer.running){gameTimer.start(+S.qSecs,onTimeout);if(!G.ans)VH.caption('من يعرف الإجابة؟')}
+}
+function buzz(t){
+  AM.init();if(!G||G.phase!=='open'||G.tried.includes(t)||$('#scr-game').hidden)return;
+  VH.stop();G.ans=t;G.phase='answer';G.tok++;AM.play('buzzer');
+  const b=t==='g'?$('#bzG'):$('#bzR');b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');
+  const pb=t==='g'?$('#bzG2'):$('#bzR2');pb.classList.remove('hit');void pb.offsetWidth;pb.classList.add('hit');setTimeout(()=>pb.classList.remove('hit'),500);
+  flash(tName(t),'ضغط الجرس أولاً',t==='g'?'var(--green)':'var(--red)');
+  gameTimer.start(+S.answerSecs,()=>wrong());VH.caption(tName(t)+' ضغط الجرس أولاً!');renderAll();
+}
+function pushHist(){G.hist.push({o:G.cells.map(c=>c.o),wins:{...G.wins},points:{...G.points},over:G.over,winPath:G.winPath,near:{...G.near}});if(G.hist.length>60)G.hist.shift()}
+function advance(t){G.pIdx[t]++}
+function correct(t){
+  if(G.phase!=='open'&&G.phase!=='answer')return;t=t||G.ans;if(!t)return;
+  gameTimer.stop();VH.stop();G.tok++;pushHist();
+  G.cells[G.sel].o=t;G.points[t]+=10;G.used.add(G.q.id);G.phase='done';G.resolved={ok:true,t};G.revealed=true;advance(t);
+  AM.play('correct');setTimeout(()=>AM.play('claim'),420);VH.say('إجابة صحيحة!');
+  const sel=G.sel;renderAll();const el=$(`.cell[data-i="${sel}"]`);if(el){el.classList.remove('claim');void el.getBBox();el.classList.add('claim')}
+  afterClaim(t);
+}
+function wrong(){
+  if(G.phase!=='answer')return;gameTimer.stop();VH.stop();G.tok++;
+  const t=G.ans;G.tried.push(t);advance(t);AM.play('wrong');
+  const o=other(t);
+  if(!G.tried.includes(o)){G.phase='open';G.ans=null;renderAll();VH.say('للأسف، إجابة خاطئة! الفرصة لـ'+tName(o)+'!');gameTimer.start(+S.secondSecs,onTimeout)}
+  else{endNeutral();VH.say('للأسف، إجابة خاطئة!')}
+}
+function giveOther(){
+  if(G.phase==='answer'){gameTimer.stop();G.tried.push(G.ans);const o=other(G.ans);if(G.tried.includes(o)){endNeutral();return}G.ans=o;gameTimer.start(+S.answerSecs,()=>wrong());VH.say('الفرصة لـ'+tName(o)+'!');renderAll();return}
+  if(G.phase==='open'){const o=G.tried.length?other(G.tried[0]):null;if(o){G.ans=o;G.phase='answer';gameTimer.start(+S.answerSecs,()=>wrong());renderAll()}}
+}
+function onTimeout(){if(G.phase!=='open')return;AM.play('timeup');VH.say('الوقت انتهى!');endNeutral()}
+function endNeutral(){gameTimer.stop();G.used.add(G.q.id);G.phase='done';G.resolved={ok:false};G.revealed=true;G.ans=null;MUS.setMode(G.near.g||G.near.r?'tension':'calm');renderAll()}
+function newQuestion(){if(G.sel==null||G.over||G.cells[G.sel].o)return;if(G.q)G.used.add(G.q.id);openQuestion()}
+function closeQ(){gameTimer.stop();VH.stop();G.tok++;G.phase='idle';G.sel=null;G.q=null;G.ans=null;MUS.setMode(G.near.g||G.near.r?'tension':'calm');renderAll()}
+
+function afterClaim(t){
+  const owners=G.cells.map(c=>c.o);
+  for(const team of[t,other(t)]){const p=findPath(owners,team,G.R,G.C);if(p){roundWin(team,p);return}}
+  let tense=false;
+  for(const team of['g','r']){const n=cellsNeeded(owners,team,G.R,G.C);if(n<=2)tense=true;
+    if(n===1&&!G.near[team]){G.near[team]=true;setTimeout(()=>{if(!G.over)VH.say(tName(team)+' قريب من الفوز!')},1400)}if(n>1)G.near[team]=false}
+  MUS.setMode(tense?'tension':'calm');
+}
+function roundWin(t,path){
+  G.over=true;G.winPath=path;G.wins[t]++;G.points[t]+=50;gameTimer.stop();MUS.setMode('off');renderAll();
+  const match=G.wins[t]>=G.need;
+  setTimeout(()=>{AM.play(match?'matchWin':'roundWin');VH.say('مبروك لـ'+tName(t)+'!')},650);
+  setTimeout(()=>{if(G.over)showOverlay(t,match)},1900);
+}
+function editCell(i){pushHist();const c=G.cells[i];c.o=c.o==null?'g':c.o==='g'?'r':null;AM.play('claim');renderAll();if(c.o)afterClaim(c.o)}
+function undo(){const h=G.hist.pop();if(!h)return;gameTimer.stop();VH.stop();G.cells.forEach((c,i)=>c.o=h.o[i]);G.wins=h.wins;G.points=h.points;G.over=h.over;G.winPath=h.winPath;G.near=h.near;G.phase='idle';G.sel=null;G.q=null;G.ans=null;$('#ovl').hidden=true;MUS.setMode('calm');renderAll()}
+function adjWins(t,d){pushHist();G.wins[t]=Math.max(0,G.wins[t]+d);renderTeams()}
+
+/* ---------- Board drawing ---------- */
+function hexPts(cx,cy,s,flat=true,ky=1){const p=[];for(let k=0;k<6;k++){const a=Math.PI/180*(60*k-(flat?0:30));p.push((cx+s*Math.cos(a)).toFixed(1)+','+(cy+s*ky*Math.sin(a)).toFixed(1))}return p.join(' ')}
+function buildBoard(){drawBoard($('#board'),G.R,G.C,G.cells,true)}
+/* Flat-top honeycomb; a ring of frame hexes outside the grid (green top/bottom, red sides) is clipped by the viewBox into the zigzag bands */
+function drawBoard(svg,R,C,cells,interactive){
+  const s=50,KY=.62,h=Math.sqrt(3)*s*KY,cxOf=c=>s+c*1.5*s,cyOf=(r,c)=>h/2+r*h+(c%2?h/2:0);
+  const x0=cxOf(-1)-.1*s,x1=cxOf(C)+.1*s,y0=-.5*h,y1=R*h+h;
+  let frame='';
+  for(let c=-1;c<=C;c++)for(const r of[-1,R]){if(c<0||c>=C)continue;frame+=`<polygon class="fG" points="${hexPts(cxOf(c),cyOf(r,c),s*.95,true,KY)}"/>`}
+  for(const c of[-1,C])for(let r=-1;r<=R;r++)frame+=`<polygon class="fR" points="${hexPts(cxOf(c),cyOf(r,c),s*.95,true,KY)}"/>`;
+  let out=`
+  <rect class="bgCyan" x="${x0}" y="${y0}" width="${x1-x0}" height="${y1-y0}"/>${frame}<g filter="url(#sh)">`;
+  cells.forEach((c,i)=>{const r=Math.floor(i/C),col=i%C,x=cxOf(col),y=cyOf(r,col);
+    out+=`<g class="cell${c.o?' own-'+c.o:''}" data-i="${i}"${interactive?` tabindex="0" role="button" aria-label="حرف ${LNAME[c.l]}"`:''}><polygon class="hx" points="${hexPts(x,y,s*.94,true,KY)}"/><polygon class="hi" points="${hexPts(x,y-h*.08,s*.72,true,KY*.85)}"/><text x="${x.toFixed(1)}" y="${(y+2).toFixed(1)}">${disp(c.l)}</text></g>`});
+  svg.setAttribute('viewBox',`${x0.toFixed(1)} ${y0.toFixed(1)} ${(x1-x0).toFixed(1)} ${(y1-y0).toFixed(1)}`);if(svg.parentNode)svg.parentNode.style.setProperty('--ar',((x1-x0)/(y1-y0)).toFixed(4));svg.innerHTML=out+'</g>';
+}
+
+/* ---------- Rendering ---------- */
+function renderBoard(){
+  const win=new Map((G.winPath||[]).map((i,k)=>[i,k]));
+  $$('#board .cell').forEach(el=>{const i=+el.dataset.i,c=G.cells[i];
+    el.classList.toggle('own-g',c.o==='g');el.classList.toggle('own-r',c.o==='r');
+    const isSel=i===G.sel&&(G.phase==='open'||G.phase==='answer');el.classList.toggle('sel',isSel);if(isSel&&el.nextSibling)el.parentNode.appendChild(el);
+    el.classList.toggle('win',win.has(i));if(win.has(i))el.style.setProperty('--d',(win.get(i)*.12)+'s');
+    el.setAttribute('aria-label',`حرف ${LNAME[c.l]}${c.o?(' — '+tName(c.o)):''}`)});
+  $('#board').classList.toggle('edit',G.edit);
+}
+function renderTeams(){
+  for(const t of['g','r']){const U=t.toUpperCase();
+    $('#tn'+U).textContent=tName(t);
+    $('#tc'+U).textContent=String(G.points[t]).padStart(4,'0');
+    const pl=players(t);$('#tp'+U).textContent=pl.length?'اللاعب: '+pl[G.pIdx[t]%pl.length]:'';
+    $('#pp'+U).textContent=G.wins[t];
+    const team=$('#team'+U);team.classList.toggle('active',G.ans===t);
+    team.classList.toggle('locked',G.phase==='open'&&G.tried.includes(t));
+    $('#pb'+U).textContent=tName(t);$('#bz'+U+'2').classList.toggle('off',G.phase!=='open'||G.tried.includes(t));
+  }
+  $('#g-round').textContent=`الجولة ${G.round} · ${G.wins.g} - ${G.wins.r}`;
+}
+function renderQ(){
+  const p=$('#qpanel');
+  if(!G.q){p.innerHTML=`<div class="qletter">؟</div><div class="qbody"><div class="qidle">${G.over?'انتهت الجولة':G.edit?'وضع التعديل: اضغط خلية لتغيير لونها':'اختاروا حرفاً من اللوحة'}</div><div class="note">الأخضر يصل الأعلى بالأسفل، والأحمر يصل اليمين باليسار.</div></div>`;return}
+  const q=G.q;let st='',cls='';
+  if(G.phase==='open'){st=G.tried.length?'الفرصة لـ'+tName(other(G.tried[0])):'من يعرف الإجابة؟ اضغطوا الجرس';cls=G.tried.length?other(G.tried[0]):''}
+  else if(G.phase==='answer'){st=tName(G.ans)+' ضغط الجرس أولاً!';cls=G.ans}
+  else if(G.resolved){st=G.resolved.ok?'إجابة صحيحة! الخلية لـ'+tName(G.resolved.t):'لم يحصل أحد على الخلية';cls=G.resolved.ok?G.resolved.t:''}
+  const showPub=G.revealed;
+  p.innerHTML=`<div class="qletter">${disp(q.letter)}</div><div class="qbody">
+    <div class="qmeta"><span class="chip">${CATS[q.cat]||''}</span><span class="chip">${['','سهل','متوسط','صعب'][q.diff]||''}</span></div>
+    <div class="qtext">${esc(q.q)}</div>
+    <div class="tline"><div class="tbar"><div class="tfill" id="tfill"></div></div><div class="tdig" id="tdig">–</div></div>
+    <div class="status ${cls}">${esc(st)}</div>
+    ${showPub?`<div class="pubans">الإجابة: <b style="color:var(--gold)">${esc(q.a)}</b>${q.note?` <span class="note">— ${esc(q.note)}</span>`:''}</div>`:''}</div>`;
+  renderTimer(gameTimer);
+}
+function renderTimer(T){const f=$('#tfill'),d=$('#tdig');if(!f||!d)return;
+  if(!T.running&&(G.phase!=='open'&&G.phase!=='answer')){f.style.width='0%';d.textContent='–';return}
+  const pct=T.total?Math.max(0,T.rem/T.total*100):0;f.style.width=pct+'%';const sec=Math.ceil(T.rem/1000);d.textContent=T.paused?'⏸':sec;
+  const low=T.rem<=5000&&T.running;f.classList.toggle('low',low);d.classList.toggle('low',low&&!T.paused);
+  $('#h-pause').textContent=T.paused?'تشغيل المؤقت':'إيقاف المؤقت';}
+function renderHost(){
+  const live=G.phase==='open'||G.phase==='answer';
+  $('#h-ans').textContent=G.q?G.q.a:'—';$('#h-ans').classList.toggle('blur',!G.showAns);
+  $('#h-alts').textContent=G.q&&G.showAns&&G.q.alts.length?'يُقبل أيضاً: '+G.q.alts.join('، '):'';
+  $('#h-eye').textContent=G.showAns?'إخفاء':'إظهار للمقدم';
+  $('#h-okG').disabled=$('#h-okR').disabled=!live;
+  $('#h-okG').classList.toggle('on',G.ans==='g');$('#h-okR').classList.toggle('on',G.ans==='r');
+  $('#h-wrong').disabled=G.phase!=='answer';
+  $('#h-other').disabled=!(G.phase==='answer'||(G.phase==='open'&&G.tried.length));
+  $('#h-new').disabled=G.sel==null||G.over||(G.sel!=null&&!!G.cells[G.sel].o);
+  $('#h-pause').disabled=!gameTimer.running;$('#h-close').disabled=!G.q;$('#h-reveal').disabled=!G.q||G.revealed;
+  $('#g-undo').disabled=!G.hist.length;$('#g-edit').classList.toggle('on',G.edit);
+  $('#g-mute').textContent=S.muted?'تشغيل الصوت':'كتم الصوت';
+}
+function renderAll(){renderBoard();renderTeams();renderQ();renderHost()}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- Overlay + confetti ---------- */
+function showOverlay(t,match){
+  const o=$('#ovl');o.hidden=false;const col=t==='g'?'var(--green)':'var(--red)';
+  $('#ovl-title').textContent=(match?'بطل المباراة: ':'مبروك لـ')+tName(t);$('#ovl-title').style.color=col;
+  $('#ovl-tally').textContent=`${G.wins.g} - ${G.wins.r}`;
+  $('#ovl-sub').textContent=match?'أكمل المسار وفاز بأغلبية الجولات.':`فاز بالجولة ${G.round}. المطلوب للفوز بالمباراة: ${G.need} جولات.`;
+  const b=$('#ovl-btns');b.innerHTML='';
+  const mk=(txt,cls,fn)=>{const e=document.createElement('button');e.className='btn '+cls;e.textContent=txt;e.onclick=fn;b.appendChild(e)};
+  if(match){mk('مباراة جديدة','gold',()=>{o.hidden=true;newMatch()});mk('القائمة','',()=>{o.hidden=true;go('home')})}
+  else{mk('الجولة التالية','gold',()=>{o.hidden=true;G.round++;newRound()});mk('عرض اللوحة','',()=>{o.hidden=true});mk('تراجع','',()=>{undo()})}
+  confetti(match?5000:2500);
+}
+function confetti(ms){const cv=$('#confetti'),x=cv.getContext('2d'),dpr=devicePixelRatio||1;cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;
+  const cs=getComputedStyle(document.documentElement),cols=['--gold','--green','--red','--violet','--ink'].map(v=>cs.getPropertyValue(v).trim());
+  const ps=Array.from({length:160},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height*.5,vx:(Math.random()-.5)*3*dpr,vy:(2+Math.random()*4)*dpr,r:Math.random()*6,s:(4+Math.random()*7)*dpr,c:cols[Math.floor(Math.random()*cols.length)]}));
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const end=performance.now()+ms;
+  (function f(now){x.clearRect(0,0,cv.width,cv.height);if(now>end||$('#ovl').hidden)return;ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=.08;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()});requestAnimationFrame(f)})(performance.now())}
+
+/* =====================================================================
+   Minute challenge
+   ===================================================================== */
+const MC={on:false,score:0,q:null,used:new Set(),show:false};
+const mcTimer=new TimerEngine(T=>{const s=Math.ceil(T.rem/1000);$('#mc-clock').textContent=s;$('#mc-clock').classList.toggle('low',T.rem<=10000);if(MC.on&&MUS.mode==='fast')MUS.bpm=128+Math.round((60000-T.rem)/1000)*1.1});
+function mcRecord(){const r=store.get('minuteRecord',{score:0,name:''});$('#mc-rec').textContent=r.score;$('#mc-recname').textContent=r.name;return r}
+function mcNext(){const pool=bank().filter(q=>!MC.used.has(q.id));if(!pool.length)MC.used.clear();const p=pool.length?pool:bank();MC.q=p[Math.floor(Math.random()*p.length)];MC.used.add(MC.q.id);MC.show=false;
+  $('#mc-letter').textContent=disp(MC.q.letter);$('#mc-q').textContent=MC.q.q;$('#mc-ans').textContent=MC.q.a;$('#mc-ans').classList.add('blur');$('#mc-eye').textContent='إظهار للمقدم'}
+function mcStart(){AM.init();MC.on=true;MC.score=0;MC.used.clear();$('#mc-score').textContent=0;$('#mc-result').textContent='';$('#mc-play').hidden=false;$('#mc-start-row').hidden=true;
+  AM.play('intro');VH.say('تحدي الدقيقة! ابدأ!');MUS.setMode('fast');mcNext();mcTimer.start(60,mcEnd)}
+function mcEnd(){MC.on=false;MUS.setMode('off');$('#mc-play').hidden=true;$('#mc-start-row').hidden=false;
+  const r=mcRecord(),name=$('#mc-name').value.trim()||'لاعب';
+  if(MC.score>r.score){store.set('minuteRecord',{score:MC.score,name});mcRecord();$('#mc-result').innerHTML=`<span class="ok">رقم قياسي جديد! ${MC.score} نقطة لـ${esc(name)}</span>`;AM.play('matchWin');VH.say('رقم قياسي جديد! مبروك!')}
+  else{$('#mc-result').textContent=`انتهى الوقت: ${MC.score} نقطة`;AM.play('timeup');VH.say('الوقت انتهى!')}
+  $('#mc-letter').textContent='؟';$('#mc-q').textContent='انتهت الدقيقة. اضغط «ابدأ الدقيقة» لمحاولة جديدة.';$('#mc-ans').textContent='—'}
+$('#mc-start').onclick=mcStart;
+$('#mc-ok').onclick=()=>{if(!MC.on)return;MC.score++;$('#mc-score').textContent=MC.score;AM.play('correct');mcNext()};
+$('#mc-no').onclick=()=>{if(!MC.on)return;AM.play('wrong');mcNext()};
+$('#mc-skip').onclick=()=>{if(!MC.on)return;AM.play('select');mcNext()};
+$('#mc-eye').onclick=()=>{MC.show=!MC.show;$('#mc-ans').classList.toggle('blur',!MC.show);$('#mc-eye').textContent=MC.show?'إخفاء':'إظهار للمقدم'};
+$('#mc-back').onclick=()=>{mcTimer.stop();MC.on=false;$('#mc-play').hidden=true;$('#mc-start-row').hidden=false;MUS.setMode('off');go('home')};
+
+/* =====================================================================
+   Question bank screen
+   ===================================================================== */
+let bankLetter=null;
+function renderBank(){
+  const b=bank();$('#bank-sum').textContent=`${b.length} سؤالاً موثّقاً (${CUSTOM.length} من إضافتك) موزعة على ${LETTERS.length} حرفاً. لا يتكرر السؤال في المباراة الواحدة.`;
+  $('#bank-letters').innerHTML=LETTERS.map(l=>`<button class="lc${bankLetter===l?' on':''}" data-l="${l}"><b>${disp(l)}</b><span>${b.filter(q=>q.letter===l).length}</span></button>`).join('');
+  const cat=$('#bank-cat').value;
+  const list=b.filter(q=>(!bankLetter||q.letter===bankLetter)&&(!cat||q.cat===cat));
+  $('#bank-list').innerHTML=list.slice(0,400).map(q=>`<details><summary><b style="color:var(--gold)">${disp(q.letter)}</b> · ${esc(q.q)} <span class="chip">${CATS[q.cat]||''}</span></summary><div class="ans">${esc(q.a)}</div>${q.alts.length?`<div class="note">بدائل: ${esc(q.alts.join('، '))}</div>`:''}${q.note?`<div class="note">${esc(q.note)}</div>`:''}${q.id.startsWith('c')?`<button class="btn sm" data-del="${q.id}">حذف</button>`:''}</details>`).join('')||'<p class="muted">لا توجد أسئلة بهذا التصفية.</p>';
+}
+$('#bank-letters').onclick=e=>{const b=e.target.closest('.lc');if(!b)return;bankLetter=bankLetter===b.dataset.l?null:b.dataset.l;renderBank()};
+$('#bank-all').onclick=()=>{bankLetter=null;$('#bank-cat').value='';renderBank()};
+$('#bank-cat').onchange=renderBank;
+$('#bank-list').onclick=e=>{const d=e.target.closest('[data-del]');if(!d)return;CUSTOM=CUSTOM.filter(q=>q.id!==d.dataset.del);store.set('custom',CUSTOM);renderBank()};
+$('#nq-add').onclick=()=>{
+  const L=$('#nq-letter').value,q=$('#nq-q').value.trim(),a=$('#nq-a').value.trim(),m=$('#nq-msg');
+  if(!q||!a){m.className='err';m.textContent='اكتب السؤال والإجابة.';return}
+  if(firstLetter(a)!==L){m.className='err';m.textContent=`الإجابة «${a}» لا تبدأ بحرف ${disp(L)} بعد حذف «ال».`;return}
+  CUSTOM.push({id:'c'+Date.now(),letter:L,cat:$('#nq-cat').value,diff:+$('#nq-diff').value,q,a,alts:$('#nq-alts').value.split(/[،,]/).map(s=>s.trim()).filter(Boolean),note:$('#nq-note').value.trim()});
+  store.set('custom',CUSTOM);m.className='ok';m.textContent='تم الحفظ.';['#nq-q','#nq-a','#nq-alts','#nq-note'].forEach(s=>$(s).value='');renderBank()};
+$('#nq-export').onclick=()=>{const t=JSON.stringify(CUSTOM,null,1);const m=$('#nq-exmsg');navigator.clipboard?.writeText(t).then(()=>m.textContent='تم النسخ.',()=>m.textContent='تعذّر النسخ.')||(m.textContent='تعذّر النسخ.')};
+
+/* =====================================================================
+   Settings screen
+   ===================================================================== */
+function fillVoices(){const sel=$('#st-voice');if(!sel)return;
+  sel.innerHTML=VH.voices.length?VH.voices.map(v=>`<option value="${esc(v.voiceURI)}"${VH.voice&&v.voiceURI===VH.voice.voiceURI?' selected':''}>${esc(v.name)} (${v.lang})</option>`).join(''):'<option>لا يوجد صوت عربي</option>';
+  $('#st-voicenote').textContent=!VH.ok?'هذا المتصفح لا يدعم تحويل النص إلى كلام. سيظهر كلام المذيع مكتوباً فقط.':VH.voices.length?'يُستخدم صوت الجهاز العربي. اللهجة الإماراتية غير متوفرة في أصوات الأجهزة غالباً، لذا يُختار أقرب صوت خليجي ثم الفصحى.':'لم يُعثر على صوت عربي في هذا الجهاز. سيظهر كلام المذيع مكتوباً على الشاشة. ثبّت صوتاً عربياً من إعدادات النظام لسماعه.'}
+function bindSettings(){
+  const ck=(id,k)=>{$(id).checked=S[k];$(id).onchange=e=>{S[k]=e.target.checked;saveS();AM.apply()}};
+  const rg=(id,k)=>{$(id).value=S[k];$(id).oninput=e=>{S[k]=+e.target.value;saveS();AM.apply()}};
+  const nm=(id,k)=>{$(id).value=S[k];$(id).onchange=e=>{S[k]=Math.max(+e.target.min||1,+e.target.value||DEF[k]);e.target.value=S[k];saveS()}};
+  ck('#st-muted','muted');ck('#st-music','musicOn');ck('#st-host','hostOn');ck('#st-readq','readQ');
+  rg('#st-mvol','musicVol');rg('#st-svol','sfxVol');rg('#st-vvol','voiceVol');
+  nm('#st-qsecs','qSecs');nm('#st-ssecs','secondSecs');nm('#st-asecs','answerSecs');
+  $('#st-voice').onchange=e=>{S.voiceURI=e.target.value;saveS();VH.load()};
+  $('#st-testvoice').onclick=()=>{AM.init();VH.say('حرف السين… والسؤال يقول!')};
+  const drawSounds=keys=>{$('#st-sounds').innerHTML=Object.entries(SFX_LABELS).map(([k,l])=>`<span>${l} ${keys.includes(k)?'<span class="tagc">مخصص</span>':''}</span><div class="row" style="gap:6px"><button class="btn sm" data-test="${k}">تشغيل</button>${keys.includes(k)?`<button class="btn sm" data-reset="${k}">افتراضي</button>`:''}</div><input type="file" accept="audio/*" data-up="${k}" aria-label="رفع صوت ${l}">`).join('')};
+  const refresh=()=>IDB.all().then(m=>drawSounds(Object.keys(m)));drawSounds(Object.keys(AM.custom));refresh();
+  $('#st-sounds').onclick=e=>{const b=e.target.closest('[data-test]');if(b){AM.play(b.dataset.test,{hi:false});return}const r=e.target.closest('[data-reset]');if(r){delete AM.custom[r.dataset.reset];IDB.del(r.dataset.reset).then(refresh)}};
+  $('#st-sounds').onchange=e=>{const f=e.target.files&&e.target.files[0],k=e.target.dataset.up;if(!f)return;AM.init();f.arrayBuffer().then(buf=>{const keep=buf.slice(0);return AM.ctx.decodeAudioData(buf).then(ab=>{AM.custom[k]=ab;AM.play(k);return IDB.put(k,keep)})}).then(refresh).catch(()=>{e.target.value='';const n=document.createElement('span');n.className='err';n.textContent='تعذّر قراءة الملف. جرّب MP3 أو WAV.';e.target.after(n);setTimeout(()=>n.remove(),4000)})};
+  $('#st-view').value=S.display;$('#st-view').onchange=e=>{S.display=e.target.value;saveS();applyLayout()};
+  fillVoices();
+}
+
+/* Studio backdrop: lit ceiling panels, window wall onto a night skyline over water, glossy floor */
+function studioSVG(){
+  const W=1600,H=900,R=Math.random;let g='';
+  g+=`<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--bg)"/><stop offset="1" style="stop-color:var(--steel)"/></linearGradient>
+  <linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--steel2)"/><stop offset=".35" style="stop-color:var(--steel)"/><stop offset="1" style="stop-color:var(--bg)"/></linearGradient>
+  <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--lime)"/></linearGradient>
+  <linearGradient id="streak" x1="0" y1="0" x2="0" y2="1"><stop offset="0" style="stop-color:var(--ink);stop-opacity:.22"/><stop offset="1" style="stop-color:var(--ink);stop-opacity:0"/></linearGradient></defs>`;
+  g+=`<rect width="${W}" height="${H}" style="fill:var(--bg)"/>`;
+  for(let i=0;i<16;i++)g+=`<rect x="${i*104+4}" y="0" width="96" height="74" rx="3" style="fill:url(#panel);opacity:${.55+R()*.4}"/>`;
+  g+=`<rect y="74" width="${W}" height="26" style="fill:var(--steel2)"/><rect y="98" width="${W}" height="4" style="fill:var(--cyan);opacity:.6"/>`;
+  g+=`<rect y="102" width="${W}" height="438" style="fill:url(#sky)"/>`;
+  let x=0;const hz=470;
+  while(x<W){const w=30+R()*70,tall=R()<.12,h=tall?160+R()*140:40+R()*110,y=hz-h;
+    g+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" style="fill:var(--bg2)"/>`;
+    if(tall)g+=`<rect x="${x+w/2-2}" y="${y-40}" width="4" height="40" style="fill:var(--bg2)"/><rect x="${x+w/2-6}" y="${y-28}" width="12" height="10" rx="3" style="fill:var(--cyan);opacity:.8"/>`;
+    for(let yy=y+8;yy<hz-6;yy+=11)for(let xx=x+5;xx<x+w-5;xx+=9)if(R()<.4)g+=`<rect x="${xx}" y="${yy}" width="3" height="5" style="fill:${R()<.75?'var(--gold)':'var(--cyan)'};opacity:${.5+R()*.5}"/>`;
+    x+=w+2+R()*16}
+  g+=`<rect y="${hz}" width="${W}" height="70" style="fill:var(--bg);opacity:.85"/>`;
+  for(let i=0;i<140;i++){const xx=R()*W;g+=`<rect x="${xx}" y="${hz+4+R()*55}" width="${2+R()*10}" height="2" style="fill:${R()<.7?'var(--gold)':'var(--cyan)'};opacity:${.25+R()*.4}"/>`}
+  for(const mx of[0,380,780,1180,1580])g+=`<rect x="${mx-10}" y="102" width="40" height="440" style="fill:var(--steel)"/><rect x="${mx+4}" y="102" width="6" height="440" style="fill:var(--steel2)"/>`;
+  g+=`<rect y="300" width="${W}" height="10" style="fill:var(--steel);opacity:.7"/>`;
+  g+=`<rect y="540" width="${W}" height="360" style="fill:url(#floor)"/><rect y="540" width="${W}" height="6" style="fill:var(--steel2)"/>`;
+  for(let i=0;i<18;i++){const xx=i*92+R()*40;g+=`<rect x="${xx}" y="546" width="${8+R()*20}" height="${120+R()*200}" style="fill:url(#streak)"/>`}
+  return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">${g}</svg>`;
+}
+
+/* Display mode */
+const VIEW_LABEL={auto:'العرض: تلقائي',tv:'العرض: شاشة عريضة',phone:'العرض: جوال'};
+function applyLayout(){const m=S.display==='auto'?(innerWidth<=860||innerHeight>innerWidth*1.15?'phone':'tv'):S.display;
+  document.body.classList.toggle('lay-tv',m==='tv');document.body.classList.toggle('lay-phone',m==='phone');
+  $('#g-view').textContent=VIEW_LABEL[S.display];$$('.vp').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.view===S.display)))}
+addEventListener('resize',()=>{if(S.display==='auto')applyLayout()});
+$$('.vp').forEach(b=>b.onclick=()=>{S.display=b.dataset.view;saveS();applyLayout()});
+$('#g-view').onclick=()=>{const order=['auto','tv','phone'];S.display=order[(order.indexOf(S.display)+1)%3];saveS();applyLayout()};
+function flash(text,sub,color,gold){const f=$('#flash');f.hidden=false;f.classList.toggle('gold',!!gold);f.style.setProperty('--fc',color);$('#flash-txt').textContent=text;$('#flash-sub').textContent=sub||'';
+  const b=f.querySelector('.flash-band');b.style.animation='none';void b.offsetWidth;b.style.animation='';clearTimeout(flash.t);flash.t=setTimeout(()=>f.hidden=true,1300)}
+function setHost(open){$('#hmore').hidden=!open;$('#h-toggle').setAttribute('aria-expanded',String(open));$('#h-toggle').textContent=open?'إخفاء لوحة المقدم':'لوحة المقدم'}
+$('#h-toggle').onclick=()=>setHost($('#hmore').hidden);
+applyLayout();setHost(false);
+
+/* =====================================================================
+   Navigation + wiring
+   ===================================================================== */
+function go(id){
+  $$('.screen').forEach(s=>s.hidden=s.id!=='scr-'+id);document.body.classList.toggle('on-home',id==='home');document.body.classList.toggle('in-game',id==='game');window.scrollTo(0,0);
+  if(id!=='game'){gameTimer.stop();if(id!=='minute')MUS.setMode('off')}
+  if(id==='home'){$('#hmG').textContent=tName('g');$('#hmR').textContent=tName('r')}
+  if(id==='setup')fillSetup();if(id==='bank')renderBank();if(id==='minute')mcRecord();if(id==='settings')bindSettings();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){AM.init();go(b.dataset.go)}});
+$('#btn-play').addEventListener('click',()=>AM.play('intro'));
+function fillSetup(){['gName','rName','gPlayers','rPlayers','mode','rounds','diff','size','qSecs','answerSecs'].forEach(k=>{const el=$('#s-'+k.toLowerCase().replace('secs','secs'));if(el)el.value=S[k]});
+  $('#s-gname').value=S.gName;$('#s-rname').value=S.rName;$('#s-gplayers').value=S.gPlayers;$('#s-rplayers').value=S.rPlayers;$('#s-mode').value=S.mode;$('#s-rounds').value=S.rounds;$('#s-diff').value=S.diff;$('#s-size').value=S.size;$('#s-qsecs').value=S.qSecs;$('#s-asecs').value=S.answerSecs}
+$('#s-mode').onchange=e=>{if(e.target.value==='family'&&$('#s-diff').value==='all')$('#s-diff').value='2'};
+$('#btn-start').onclick=()=>{
+  AM.init();
+  Object.assign(S,{gName:$('#s-gname').value.trim()||DEF.gName,rName:$('#s-rname').value.trim()||DEF.rName,gPlayers:$('#s-gplayers').value,rPlayers:$('#s-rplayers').value,mode:$('#s-mode').value,rounds:+$('#s-rounds').value,diff:$('#s-diff').value,size:+$('#s-size').value,qSecs:Math.max(5,+$('#s-qsecs').value||20),answerSecs:Math.max(3,+$('#s-asecs').value||8)});
+  saveS();go('game');newMatch();
+};
+$('#board').addEventListener('click',e=>{const c=e.target.closest('.cell');if(c)selectCell(+c.dataset.i)});
+$('#board').addEventListener('keydown',e=>{const c=e.target.closest('.cell');if(c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.stopPropagation();selectCell(+c.dataset.i)}});
+$('#bzG').addEventListener('pointerdown',e=>{e.preventDefault();buzz('g')});
+$('#bzR').addEventListener('pointerdown',e=>{e.preventDefault();buzz('r')});
+$('#bzG2').addEventListener('pointerdown',e=>{e.preventDefault();buzz('g')});
+$('#bzR2').addEventListener('pointerdown',e=>{e.preventDefault();buzz('r')});
+$('#h-okG').onclick=()=>correct('g');$('#h-okR').onclick=()=>correct('r');
+$('#h-wrong').onclick=wrong;$('#h-other').onclick=giveOther;$('#h-new').onclick=newQuestion;
+$('#h-pause').onclick=()=>gameTimer.toggle();$('#h-close').onclick=closeQ;
+$('#h-reveal').onclick=()=>{if(!G.q)return;G.revealed=true;renderQ();renderHost()};
+$('#h-eye').onclick=()=>{G.showAns=!G.showAns;renderHost()};
+$('#g-undo').onclick=undo;
+$('#g-edit').onclick=()=>{G.edit=!G.edit;if(G.edit&&G.q)closeQ();renderAll()};
+$('#g-mute').onclick=()=>{S.muted=!S.muted;saveS();AM.apply();if(S.muted)VH.stop();renderHost()};
+$('#g-full').onclick=()=>{try{const d=document;if(d.fullscreenElement)d.exitFullscreen();else d.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('#g-menu').onclick=()=>{VH.stop();go('home')};
+$$('[data-adj]').forEach(b=>b.onclick=()=>{const[t,d]=b.dataset.adj.split(',');adjWins(t,+d)});
+document.addEventListener('keydown',e=>{
+  if($('#scr-game').hidden||!G||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
+  if(e.ctrlKey||e.metaKey||e.altKey)return;
+  if(e.code==='KeyA'){buzz('g')}else if(e.code==='KeyL'){buzz('r')}
+  else if(e.code==='Digit1'||e.code==='Numpad1'){correct('g')}else if(e.code==='Digit2'||e.code==='Numpad2'){correct('r')}
+  else if(e.code==='KeyX'){wrong()}else if(e.code==='KeyO'){giveOther()}else if(e.code==='KeyN'){newQuestion()}else if(e.code==='KeyH'){setHost($('#hmore').hidden)}
+  else if(e.code==='Space'&&!e.target.closest('.cell,button')){e.preventDefault();gameTimer.toggle()}
+});
+
+/* Populate selects + logo */
+$('#nq-letter').innerHTML=LETTERS.map(l=>`<option value="${l}">${disp(l)}</option>`).join('');
+const catOpts=Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+$('#nq-cat').innerHTML=catOpts;$('#bank-cat').innerHTML='<option value="">كل التصنيفات</option>'+catOpts;
+(function homeScene(){
+  const L=boardLetters(25),own={6:'r',8:'g',21:'g',23:'g'};
+  drawBoard($('#homeBoard'),5,5,L.map((l,i)=>({l,o:own[i]||null})),false);
+  $('#hmG').textContent=tName('g');$('#hmR').textContent=tName('r');
+  $('#studio').innerHTML=studioSVG();document.body.classList.add('on-home');
+})();
+</script>
+
+<!--FCNET--><script>window.FCNET_CFG = { game: 'huroof', label: 'حروف', pos: 'tl', nobuzz: true, priv: ['#h-ans', '#h-alts', '#mc-ans'],
+  playerBody(bc) { return bc.replace(/\blay-(tv|phone)\b/g, '').trim() + (innerWidth < 760 ? ' lay-phone' : ' lay-tv'); },
+  init(net) { document.addEventListener('click', e => { const b = e.target.closest && e.target.closest('[data-go="rooms"]'); if (b && !b.closest('#fcnet-mirror')) { e.stopImmediatePropagation(); e.preventDefault(); net.open(); } }, true); } };</script><script src="../fcnet.js"></script><!--/FCNET--></body></html>

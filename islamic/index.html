@@ -1,0 +1,1518 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>تحدي الأسئلة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+/* Layout: a night majlis. Home is a single centred column; play is the phone laid flat between two players, split into two mirrored halves. */
+:root{
+  --bg:#0C2126; --bg2:#11303A; --card:#16404A; --line:rgba(209,174,104,.24);
+  --brass:#D1AE68; --turq:#4CC3B8; --sand:#F2EADA; --muted:#95ACA9;
+  --ok:#6CC98D; --bad:#E2735C;
+  --f-disp:'Aref Ruqaa','Amiri',serif;
+  --f-body:'IBM Plex Sans Arabic',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;
+  --f-text:'Amiri','Times New Roman',serif;
+  color-scheme:dark;
+}
+html{height:100%;box-sizing:border-box}
+[hidden]{display:none!important}
+*,*::before,*::after{box-sizing:inherit}
+body{height:100%;margin:0;background:var(--bg);color:var(--sand);font-family:var(--f-body);font-size:16px;line-height:1.6;-webkit-tap-highlight-color:transparent}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23D1AE68' stroke-width='1.2'%3E%3Crect x='28' y='28' width='40' height='40'/%3E%3Crect x='28' y='28' width='40' height='40' transform='rotate(45 48 48)'/%3E%3Ccircle cx='48' cy='48' r='9'/%3E%3Cpath d='M0 48h20M76 48h20M48 0v20M48 76v20'/%3E%3C/g%3E%3C/svg%3E");}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+#app{position:relative;min-height:100%;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+.p1c{--pc:var(--brass)} .p2c{--pc:var(--turq)}
+
+/* ---------- Home ---------- */
+.home{max-width:560px;margin:0 auto;padding-block:28px 40px;display:flex;flex-direction:column;gap:22px}
+.hero{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.seal{width:64px;height:64px;color:var(--brass)}
+h1{font-family:var(--f-disp);font-weight:700;font-size:clamp(44px,12vw,68px);line-height:1.1;margin:0;color:var(--brass);text-wrap:balance}
+.lede{margin:0;color:var(--muted);max-width:34ch;text-wrap:balance}
+.panel{background:linear-gradient(180deg,var(--bg2),rgba(17,48,58,.6));border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:18px}
+.players{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px}
+.pl{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 10px;min-width:0}
+.pl .dot{flex:none}
+.pl input{all:unset;width:100%;min-width:0;font-weight:700;padding-block:6px}
+.pl input::placeholder{color:var(--muted);font-weight:500}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--pc);display:inline-block;box-shadow:0 0 10px var(--pc)}
+.vs{font-family:var(--f-disp);color:var(--muted);font-size:20px}
+.field{display:flex;flex-direction:column;gap:8px}
+.flabel{font-size:13px;color:var(--muted);letter-spacing:.02em}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 0;min-width:64px;padding:9px 8px;border-radius:10px;background:var(--bg);border:1px solid var(--line);font-weight:500;font-variant-numeric:tabular-nums}
+.seg button small{display:block;font-size:11.5px;color:var(--muted);font-weight:400;line-height:1.3}
+.seg button[aria-pressed="true"]{background:var(--brass);color:#1d1606;border-color:var(--brass)}
+.seg button[aria-pressed="true"] small{color:#3d3011}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);font-size:14px;color:var(--muted)}
+.chip b{font-weight:500;font-variant-numeric:tabular-nums;margin-inline-start:4px;opacity:.75}
+.chip[aria-pressed="true"]{color:var(--sand);border-color:var(--brass);background:rgba(209,174,104,.14)}
+.cta{background:var(--brass);color:#1d1606;font-weight:700;font-size:19px;padding:14px;border-radius:14px;box-shadow:0 6px 24px rgba(209,174,104,.25)}
+.cta:disabled{opacity:.4}
+.hint{margin:-8px 0 0;text-align:center;font-size:13px;color:var(--muted)}
+.how h2,.bank h2{font-family:var(--f-disp);font-weight:400;color:var(--brass);font-size:26px;margin:0 0 6px}
+.how ol{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:6px;color:#d4cdbd}
+.foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.link{color:var(--brass);text-decoration:underline;text-underline-offset:4px;padding:6px 0}
+.muted-btn{color:var(--muted);padding:6px 0}
+
+/* ---------- Play: table mode ---------- */
+.scr-play{height:100%;overflow:hidden;padding-left:0!important;padding-right:0!important;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+.table{height:100%;display:grid;grid-template-rows:1fr auto 1fr}
+.half{position:relative;min-height:0;display:flex;flex-direction:column;padding:12px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));overflow:hidden}
+.half::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 70% at 50% 100%,color-mix(in srgb,var(--pc) 13%,transparent),transparent 70%)}
+.flip{transform:rotate(180deg)}
+.half.active-ask{background:linear-gradient(0deg,rgba(255,255,255,.02),transparent)}
+.mid{display:flex;align-items:center;gap:10px;padding:6px max(16px,env(safe-area-inset-right,0px)) 6px max(16px,env(safe-area-inset-left,0px));border-block:1px solid var(--line);background:var(--bg2);position:relative;z-index:2}
+.pips{flex:1;display:flex;gap:4px;justify-content:center;flex-wrap:wrap}
+.pip{width:14px;height:5px;border-radius:3px;background:rgba(255,255,255,.12)}
+.pip.ok{background:var(--ok)} .pip.bad{background:var(--bad)} .pip.now{background:var(--sand)}
+.quit{font-size:13px;color:var(--muted);padding:4px 8px;border-radius:8px;border:1px solid var(--line);white-space:nowrap}
+.quit.armed{color:var(--bad);border-color:var(--bad)}
+.hh{display:flex;justify-content:space-between;align-items:center;gap:10px;position:relative;z-index:1}
+.who{display:flex;align-items:center;gap:8px;min-width:0}
+.who b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.role{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--pc);color:var(--pc);white-space:nowrap}
+.sc{display:flex;align-items:baseline;gap:8px;font-variant-numeric:tabular-nums}
+.sc .mine{font-size:30px;font-weight:700;color:var(--pc);line-height:1}
+.sc small{color:var(--muted);font-size:12.5px;white-space:nowrap}
+.bd{position:relative;z-index:1;flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;justify-content:center;gap:12px;padding-top:8px;-webkit-overflow-scrolling:touch}
+.bd.center{align-items:center;text-align:center}
+.eyebrow{margin:0;font-size:13px;color:var(--muted)}
+.cat{align-self:flex-start;font-size:12px;color:var(--pc);border-bottom:1px solid var(--pc);padding-bottom:1px}
+.center .cat{align-self:center}
+.q{margin:0;font-family:var(--f-body);font-weight:700;font-size:clamp(21px,5.6vw,34px);line-height:1.45;text-wrap:balance}
+.q.sm{font-size:clamp(16px,4.2vw,22px);font-weight:500;color:#dcd4c3}
+.peek{position:relative;border:1px dashed var(--line);border-radius:12px;padding:12px 14px;min-height:52px;display:grid;place-items:center;text-align:center;cursor:pointer;touch-action:none}
+.peek .peek-a{visibility:hidden;font-family:var(--f-text);font-size:20px;font-weight:700;color:var(--pc)}
+.peek .peek-l{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px}
+.peek.show .peek-a{visibility:visible}
+.peek.show .peek-l{visibility:hidden}
+.peek.show{border-style:solid;border-color:var(--pc);background:rgba(255,255,255,.03)}
+.acts,.judge{display:flex;gap:10px}
+.btn{flex:1;padding:13px 10px;border-radius:12px;font-weight:700;font-size:17px}
+.btn.pri{background:var(--pc,var(--brass));color:#0b1a1d}
+.btn.ghost{flex:0 0 auto;padding-inline:16px;border:1px solid var(--line);color:var(--muted);font-weight:500;font-size:15px}
+.btn.ok{background:var(--ok);color:#0b2213;font-size:21px;padding-block:16px}
+.btn.bad{background:var(--bad);color:#2a0c06;font-size:21px;padding-block:16px}
+.btn:active{transform:scale(.98)}
+.ans{border-radius:12px;padding:10px 14px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-family:var(--f-text);font-size:21px;font-weight:700;color:var(--sand);line-height:1.5}
+.ans .lbl{display:block;font-family:var(--f-body);font-size:12px;font-weight:500;color:var(--muted)}
+.note{margin:0;font-family:var(--f-text);font-size:17px;line-height:1.75;color:#cfc7b5;max-width:46ch}
+.timer-sm{align-self:flex-start;font-variant-numeric:tabular-nums;color:var(--pc);font-weight:700;font-size:15px;padding:2px 10px;border:1px solid var(--pc);border-radius:999px}
+.timer-sm .tm-num{font-size:18px}
+.ring{--p:1;width:min(22vh,44vw,210px);aspect-ratio:1;max-width:100%;border-radius:50%;display:grid;place-items:center;position:relative;flex:none;
+  background:conic-gradient(var(--pc) calc(var(--p)*360deg),rgba(255,255,255,.08) 0)}
+.ring::before{content:"";position:absolute;inset:9px;border-radius:50%;background:var(--bg)}
+.ring .tm-num{position:relative;font-size:clamp(44px,10vh,88px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.ring.hurry{--pc:var(--bad)}
+.ring.hurry .tm-num{color:var(--bad);animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{to{transform:scale(1.08)}}
+.big{margin:0;font-family:var(--f-disp);font-size:clamp(30px,8vw,46px);line-height:1.25;color:var(--pc)}
+.sub{margin:0;color:var(--muted)}
+.waitseal{width:56px;height:56px;color:var(--pc);animation:spin 14s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.verdict{margin:0;font-family:var(--f-disp);font-size:clamp(30px,8vw,46px);line-height:1.2}
+.res.good .verdict{color:var(--ok)} .res.badr .verdict{color:var(--bad)}
+.res .btn{flex:none;min-width:60%}
+
+/* ---------- Play: single screen ---------- */
+.single{height:100%;max-width:760px;margin:0 auto;display:flex;flex-direction:column;padding:14px max(16px,env(safe-area-inset-right,0px)) 18px max(16px,env(safe-area-inset-left,0px))}
+.board{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.bp{display:flex;flex-direction:column;gap:2px;min-width:0}
+.bp:last-child{align-items:flex-end;text-align:left}
+.bp b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bp .n{font-size:34px;font-weight:700;color:var(--pc);line-height:1;font-variant-numeric:tabular-nums}
+.single .bd{padding-top:16px}
+.single .ring{width:min(30vh,50vw,220px)}
+
+/* ---------- End ---------- */
+.end{max-width:560px;margin:0 auto;padding-block:32px 40px;display:flex;flex-direction:column;gap:20px;text-align:center}
+.end .crown{font-family:var(--f-disp);font-size:clamp(40px,11vw,64px);line-height:1.15;color:var(--brass);margin:0;text-wrap:balance}
+.final{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fp{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--bg2);display:flex;flex-direction:column;gap:4px;min-width:0}
+.fp.win{border-color:var(--pc);box-shadow:0 0 0 1px var(--pc) inset}
+.fp b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp .n{font-size:48px;font-weight:700;color:var(--pc);line-height:1.1;font-variant-numeric:tabular-nums}
+.fp small{color:var(--muted)}
+.review{text-align:start;display:flex;flex-direction:column;gap:10px}
+.review h2{font-family:var(--f-disp);font-weight:400;color:var(--brass);font-size:24px;margin:0}
+.rv{border-inline-start:3px solid var(--bad);padding:4px 12px}
+.rv p{margin:0}
+.rv .rq{font-weight:500}
+.rv .ra{font-family:var(--f-text);font-size:18px;color:var(--brass)}
+.rv .rw{font-size:12.5px;color:var(--muted)}
+.endacts{display:flex;gap:10px}
+.endacts .btn{background:var(--brass);color:#1d1606}
+.endacts .btn.ghost{background:none;color:var(--muted)}
+
+/* ---------- Bank ---------- */
+.bank{max-width:640px;margin:0 auto;padding-block:20px 40px;display:flex;flex-direction:column;gap:18px}
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.form{display:flex;flex-direction:column;gap:10px}
+.form label{font-size:13px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.form input,.form textarea,.form select{font:inherit;color:var(--sand);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
+.form textarea{min-height:90px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.small-btn{align-self:flex-start;background:var(--brass);color:#1d1606;font-weight:700;padding:9px 18px;border-radius:10px}
+.msg{font-size:13.5px;color:var(--ok);min-height:1.2em;margin:0}
+.grp h3{margin:10px 0 6px;font-size:15px;color:var(--brass);font-weight:700}
+.qi{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:10px 0;border-bottom:1px solid rgba(209,174,104,.12)}
+.qi .qq{font-weight:500;min-width:0}
+.qi .qa{font-family:var(--f-text);color:var(--brass);font-size:17px;grid-column:1;min-width:0}
+.qi .src{font-size:11.5px;color:var(--muted);white-space:nowrap;align-self:start}
+.qi .del{font-size:12px;color:var(--bad);grid-row:2;grid-column:2;justify-self:end}
+details.box{border:1px solid var(--line);border-radius:14px;padding:12px 16px;background:var(--bg2)}
+details.box summary{cursor:pointer;font-weight:700;color:var(--sand)}
+details.box[open] summary{margin-bottom:12px}
+.fmt{font-size:12.5px;color:var(--muted);margin:0}
+code{font-family:ui-monospace,Menlo,monospace;font-size:12px;background:var(--bg);padding:1px 5px;border-radius:5px}
+
+/* ---------- Solo ---------- */
+.lifes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.life{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;border-radius:12px;border:1px solid var(--line);background:var(--bg2);position:relative}
+.life .li{font-weight:700;font-size:17px;color:var(--brass);line-height:1.3;font-variant-numeric:tabular-nums}
+.life .ln{font-size:12.5px;color:var(--muted)}
+.life b{display:none}
+.life:disabled{opacity:.35;cursor:not-allowed}
+.life.on{border-color:var(--brass);background:rgba(209,174,104,.12);opacity:.7}
+.helps{display:flex;flex-direction:column;gap:8px;width:100%;max-width:520px}
+.help{border:1px dashed var(--brass);border-radius:12px;padding:8px 12px;color:var(--sand);font-size:16px}
+.help .hl{display:block;font-size:11.5px;color:var(--brass)}
+.pattern{font-size:24px;font-weight:700;letter-spacing:.04em;white-space:pre-wrap;word-break:break-word}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:560px}
+.choice{padding:14px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg2);font-weight:500;font-size:16px;line-height:1.4}
+.choice:active,.choice:hover{border-color:var(--brass)}
+.btn.reveal{flex:none;border:1.5px solid var(--brass);color:var(--brass);padding:10px 22px}
+.rvd summary{cursor:pointer;color:var(--brass);font-size:13.5px}
+@media (max-width:420px){.choices{grid-template-columns:1fr}}
+.gamesw button{padding-block:12px;font-size:16px;font-weight:700}
+.solo{max-width:640px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;gap:12px;padding-block:14px 24px}
+.sbar{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.snum{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.sscore{display:flex;align-items:baseline;gap:6px}
+.sscore .mine{font-size:30px;font-weight:700;color:var(--pc);line-height:1;font-variant-numeric:tabular-nums}
+.sscore small{color:var(--muted);font-size:12.5px}
+.sbody{display:flex;flex-direction:column;align-items:center;text-align:center;gap:12px;padding-block:8px}
+.solo .ring{width:min(24vh,40vw,180px)}
+.solo .ring .tm-num{font-size:clamp(40px,8vh,72px)}
+.sres{display:flex;flex-direction:column;align-items:center;gap:10px;width:100%}
+.sres.good .verdict{color:var(--ok)} .sres.badr .verdict{color:var(--bad)}
+.sres .ans{width:100%;max-width:520px}
+.sform{display:flex;gap:8px}
+.sform input{flex:1;min-width:0;font:inherit;font-size:19px;font-weight:500;color:var(--sand);background:var(--bg2);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px}
+.sform input:focus{border-color:var(--pc);outline:none}
+.sform input[readonly]{opacity:.6}
+.sform .btn{flex:0 0 auto;min-width:96px}
+.srow{display:flex;justify-content:space-between;gap:10px}
+.srow .btn[hidden]{display:none}
+
+@media (max-width:420px){
+  .players{grid-template-columns:1fr;}
+  .vs{text-align:center;margin-block:-4px}
+  .row2{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}
+</style>
+
+<div id="app"></div>
+
+<script>
+document.documentElement.lang='ar';
+document.documentElement.dir='rtl';
+
+const CATS = {
+  quran:'القرآن الكريم',
+  nabi:'النبي ﷺ والسيرة',
+  anbiya:'الأنبياء',
+  sahaba:'الصحابة',
+  ghayb:'الغيب واليوم الآخر',
+  aqeeda:'العقيدة',
+  fiqh:'الفقه والآداب'
+};
+
+/* src = رقم المقطع الذي أُخذ منه السؤال */
+/* src = "جديد": دفعة الأسئلة الجديدة */
+const BUILTIN = [
+  {id:"n101",src:"جديد",c:"quran",q:"كم عدد سور القرآن الكريم؟",a:"١١٤ سورة",n:"أولها الفاتحة وآخرها سورة الناس."},
+  {id:"n102",src:"جديد",c:"quran",q:"ما أطول سورة في القرآن؟",a:"سورة البقرة",n:"عدد آياتها ٢٨٦ آية، وفيها آية الكرسي وأطول آية في القرآن."},
+  {id:"n103",src:"جديد",c:"quran",q:"ما أقصر سورة في القرآن؟",a:"سورة الكوثر",n:"ثلاث آيات قصار: ﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ﴾."},
+  {id:"n104",src:"جديد",c:"quran",q:"ما السورة الوحيدة التي لا تبدأ بالبسملة؟",a:"سورة التوبة",n:"وتُسمّى أيضاً سورة براءة."},
+  {id:"n105",src:"جديد",c:"quran",q:"ما السورة التي تكررت فيها البسملة مرتين؟",a:"سورة النمل",n:"في أولها، وفي رسالة سليمان: ﴿إِنَّهُ مِن سُلَيْمَانَ وَإِنَّهُ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ﴾ [النمل: ٣٠]"},
+  {id:"n106",src:"جديد",c:"quran",q:"ما السورة التي تعدل ثلث القرآن؟",a:"سورة الإخلاص",n:"قال ﷺ: «والذي نفسي بيده إنها لتعدل ثلث القرآن» (البخاري)."},
+  {id:"n107",src:"جديد",c:"quran",q:"ما السورة التي سُمّيت باسم امرأة؟",a:"سورة مريم",n:"ومريم هي المرأة الوحيدة المذكورة باسمها في القرآن."},
+  {id:"n108",src:"جديد",c:"quran",q:"ما أعظم آية في كتاب الله؟",a:"آية الكرسي",n:"سأل ﷺ أُبيّ بن كعب: «أي آية من كتاب الله معك أعظم؟» قال: الله لا إله إلا هو الحي القيوم، فقال: «ليهنك العلم أبا المنذر» (مسلم)."},
+  {id:"n109",src:"جديد",c:"quran",q:"ما أطول آية في القرآن؟",a:"آية الدَّين",n:"الآية ٢٨٢ من سورة البقرة، وفيها الأمر بكتابة الدَّين."},
+  {id:"n110",src:"جديد",c:"quran",q:"ما السورة التي يُستحب قراءتها يوم الجمعة؟",a:"سورة الكهف",n:"«من قرأ سورة الكهف يوم الجمعة أضاء له من النور ما بين الجمعتين» (الحاكم، وصححه الألباني)."},
+  {id:"n111",src:"جديد",c:"quran",q:"ما السورة التي تُسمّى «المانعة» لأنها تمنع من عذاب القبر؟",a:"سورة الملك",n:"قال ﷺ: «هي المانعة، هي المنجية، تنجيه من عذاب القبر» (الترمذي)."},
+  {id:"n112",src:"جديد",c:"quran",q:"ما أول سورة نزل منها القرآن؟",a:"سورة العلق",n:"نزلت أول آياتها ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ على النبي ﷺ في غار حراء."},
+  {id:"n113",src:"جديد",c:"quran",q:"كم مرة ذُكر اسم «محمد» ﷺ في القرآن؟",a:"٤ مرات",n:"في آل عمران والأحزاب ومحمد والفتح، وذُكر باسم «أحمد» مرة في سورة الصف."},
+  {id:"n201",src:"جديد",c:"nabi",q:"في أي عام وُلد النبي ﷺ؟",a:"عام الفيل",n:"سُمّي بذلك لأن أبرهة الحبشي جاء بالفيل ليهدم الكعبة فأهلكه الله."},
+  {id:"n202",src:"جديد",c:"nabi",q:"من هي مرضعة النبي ﷺ في بادية بني سعد؟",a:"حليمة السعدية",n:"أخذته ﷺ إلى البادية صغيراً، وهناك وقعت حادثة شق الصدر."},
+  {id:"n203",src:"جديد",c:"nabi",q:"ما اسم الغار الذي اختبأ فيه النبي ﷺ وأبو بكر في الهجرة؟",a:"غار ثور",n:"﴿ثَانِيَ اثْنَيْنِ إِذْ هُمَا فِي الْغَارِ إِذْ يَقُولُ لِصَاحِبِهِ لَا تَحْزَنْ إِنَّ اللَّهَ مَعَنَا﴾ [التوبة: ٤٠]"},
+  {id:"n204",src:"جديد",c:"nabi",q:"ما اسم والد النبي ﷺ؟",a:"عبد الله بن عبد المطلب",n:"توفي بالمدينة والنبي ﷺ ما زال في بطن أمه."},
+  {id:"n205",src:"جديد",c:"nabi",q:"من هو عم النبي ﷺ الملقب بـ«سيد الشهداء»؟",a:"حمزة بن عبد المطلب",n:"استُشهد في غزوة أُحد، وكان يُلقّب أيضاً بأسد الله."},
+  {id:"n206",src:"جديد",c:"nabi",q:"كم سنة مكث النبي ﷺ في مكة يدعو بعد البعثة؟",a:"١٣ سنة",n:"ثم هاجر إلى المدينة ومكث فيها عشر سنين."},
+  {id:"n207",src:"جديد",c:"nabi",q:"ما أول مسجد بُني في الإسلام؟",a:"مسجد قباء",n:"بناه النبي ﷺ عند وصوله مهاجراً قبل دخول المدينة، و«صلاة فيه كعمرة» (ابن ماجه)."},
+  {id:"n208",src:"جديد",c:"nabi",q:"كم كان عمر النبي ﷺ عند نزول الوحي عليه؟",a:"٤٠ سنة",n:"نزل عليه جبريل في غار حراء وهو في الأربعين."},
+  {id:"n209",src:"جديد",c:"nabi",q:"ما اسم الصلح الذي عقده النبي ﷺ مع قريش في السنة السادسة للهجرة؟",a:"صلح الحديبية",n:"وسمّاه الله فتحاً: ﴿إِنَّا فَتَحْنَا لَكَ فَتْحًا مُّبِينًا﴾ [الفتح: ١]"},
+  {id:"n210",src:"جديد",c:"nabi",q:"ما آخر غزوة غزاها النبي ﷺ؟",a:"غزوة تبوك",n:"في السنة التاسعة للهجرة، وتُسمّى غزوة العُسرة."},
+  {id:"n211",src:"جديد",c:"nabi",q:"أين دُفن النبي ﷺ؟",a:"في حجرة عائشة رضي الله عنها بالمدينة",n:"دُفن ﷺ حيث قُبض، في بيت عائشة الملاصق لمسجده."},
+  {id:"n212",src:"جديد",c:"nabi",q:"من آخر زوجات النبي ﷺ زواجاً؟",a:"ميمونة بنت الحارث",n:"تزوجها ﷺ في عمرة القضاء سنة سبع للهجرة."},
+  {id:"n301",src:"جديد",c:"anbiya",q:"من هو أول رسول بعثه الله إلى أهل الأرض؟",a:"نوح عليه السلام",n:"في حديث الشفاعة: «ائتوا نوحاً، فإنه أول رسول بعثه الله إلى أهل الأرض» (البخاري ومسلم)."},
+  {id:"n302",src:"جديد",c:"anbiya",q:"من النبي الذي كلّمه الله تكليماً؟",a:"موسى عليه السلام",n:"﴿وَكَلَّمَ اللَّهُ مُوسَىٰ تَكْلِيمًا﴾ [النساء: ١٦٤]"},
+  {id:"n303",src:"جديد",c:"anbiya",q:"من النبي الذي أُلقي في النار فكانت برداً وسلاماً عليه؟",a:"إبراهيم عليه السلام",n:"﴿قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ﴾ [الأنبياء: ٦٩]"},
+  {id:"n304",src:"جديد",c:"anbiya",q:"من النبي الذي ألقاه إخوته في البئر وهو صغير؟",a:"يوسف عليه السلام",n:"﴿وَأَلْقُوهُ فِي غَيَابَتِ الْجُبِّ يَلْتَقِطْهُ بَعْضُ السَّيَّارَةِ﴾ [يوسف: ١٠]"},
+  {id:"n305",src:"جديد",c:"anbiya",q:"من النبي الذي ألان الله له الحديد فكان يصنع الدروع؟",a:"داود عليه السلام",n:"﴿وَأَلَنَّا لَهُ الْحَدِيدَ ۝ أَنِ اعْمَلْ سَابِغَاتٍ﴾ [سبأ: ١٠–١١]"},
+  {id:"n306",src:"جديد",c:"anbiya",q:"من النبي الذي ابتُلي في جسده وأهله وماله فصبر حتى صار مضرب المثل؟",a:"أيوب عليه السلام",n:"﴿إِنَّا وَجَدْنَاهُ صَابِرًا ۚ نِّعْمَ الْعَبْدُ ۖ إِنَّهُ أَوَّابٌ﴾ [ص: ٤٤]"},
+  {id:"n307",src:"جديد",c:"anbiya",q:"إلى أي قوم أُرسل نبي الله صالح عليه السلام؟",a:"ثمود",n:"وكانوا ينحتون من الجبال بيوتاً، وآيتهم الناقة."},
+  {id:"n308",src:"جديد",c:"anbiya",q:"إلى أي قوم أُرسل نبي الله هود عليه السلام؟",a:"عاد",n:"أصحاب «إرم ذات العماد»، وأُهلكوا بريح صرصر عاتية."},
+  {id:"n309",src:"جديد",c:"anbiya",q:"من النبي الذي رُزق بيحيى على كِبَر سنّه؟",a:"زكريا عليه السلام",n:"﴿يَا زَكَرِيَّا إِنَّا نُبَشِّرُكَ بِغُلَامٍ اسْمُهُ يَحْيَىٰ﴾ [مريم: ٧]"},
+  {id:"n310",src:"جديد",c:"anbiya",q:"كم عدد الأنبياء والرسل المذكورين بأسمائهم في القرآن؟",a:"٢٥ نبياً ورسولاً",n:"منهم ١٨ في سورة الأنعام (الآيات ٨٣–٨٦)، والباقون متفرقون في السور."},
+  {id:"n311",src:"جديد",c:"anbiya",q:"من النبي الذي رفع قواعد الكعبة مع أبيه إبراهيم؟",a:"إسماعيل عليه السلام",n:"﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ﴾ [البقرة: ١٢٧]"},
+  {id:"n312",src:"جديد",c:"anbiya",q:"في أي يوم خُلق آدم عليه السلام؟",a:"يوم الجمعة",n:"«خير يوم طلعت عليه الشمس يوم الجمعة، فيه خُلق آدم، وفيه أُدخل الجنة، وفيه أُخرج منها» (مسلم)."},
+  {id:"n401",src:"جديد",c:"sahaba",q:"من الصحابي الملقب بـ«سيف الله المسلول»؟",a:"خالد بن الوليد رضي الله عنه",n:"لقّبه النبي ﷺ بذلك في غزوة مؤتة، وقاد معركة اليرموك."},
+  {id:"n402",src:"جديد",c:"sahaba",q:"من الصحابي الملقب بـ«أمين هذه الأمة»؟",a:"أبو عبيدة بن الجراح رضي الله عنه",n:"قال ﷺ: «لكل أمة أمين، وأمين هذه الأمة أبو عبيدة بن الجراح» (البخاري ومسلم)."},
+  {id:"n403",src:"جديد",c:"sahaba",q:"من أول من أسلم من الصبيان؟",a:"علي بن أبي طالب رضي الله عنه",n:"أسلم صغيراً وكان يعيش في بيت النبي ﷺ."},
+  {id:"n404",src:"جديد",c:"sahaba",q:"من أول من أسلم على الإطلاق؟",a:"خديجة بنت خويلد رضي الله عنها",n:"آمنت بالنبي ﷺ أول ما نزل عليه الوحي، وثبّتته وواسته بمالها."},
+  {id:"n405",src:"جديد",c:"sahaba",q:"من الصحابي الملقب بـ«حبر الأمة» و«ترجمان القرآن»؟",a:"عبد الله بن عباس رضي الله عنهما",n:"دعا له النبي ﷺ: «اللهم فقّهه في الدين وعلّمه التأويل» (أحمد)."},
+  {id:"n406",src:"جديد",c:"sahaba",q:"من أكثر الصحابة رواية لحديث النبي ﷺ؟",a:"أبو هريرة رضي الله عنه",n:"روى أكثر من خمسة آلاف حديث، ولازم النبي ﷺ."},
+  {id:"n407",src:"جديد",c:"sahaba",q:"من الصحابي الذي قال عنه النبي ﷺ: «لكل نبي حواري، وحواريّ …»؟",a:"الزبير بن العوام رضي الله عنه",n:"«إن لكل نبي حوارياً، وحواريّ الزبير» (البخاري ومسلم)."},
+  {id:"n408",src:"جديد",c:"sahaba",q:"من أول من رمى بسهم في سبيل الله؟",a:"سعد بن أبي وقاص رضي الله عنه",n:"وهو قائد معركة القادسية، وفدّاه النبي ﷺ بأبويه يوم أُحد."},
+  {id:"n409",src:"جديد",c:"sahaba",q:"من الصحابي الذي رأى الأذان في منامه؟",a:"عبد الله بن زيد رضي الله عنه",n:"قصّ الرؤيا على النبي ﷺ فقال: «إنها لرؤيا حق… فقم مع بلال فألقِ عليه ما رأيت» (أبو داود)."},
+  {id:"n410",src:"جديد",c:"sahaba",q:"من الصحابي الذي غسّلته الملائكة بعد استشهاده؟",a:"حنظلة بن أبي عامر رضي الله عنه",n:"خرج إلى أُحد ليلة عرسه فاستُشهد، فلُقّب بـ«غسيل الملائكة»."},
+  {id:"n411",src:"جديد",c:"sahaba",q:"من أول سفير في الإسلام، أرسله النبي ﷺ ليعلّم أهل المدينة؟",a:"مصعب بن عمير رضي الله عنه",n:"أسلم على يده كثير من الأنصار، وحمل اللواء يوم أُحد حتى استُشهد."},
+  {id:"n412",src:"جديد",c:"sahaba",q:"من الصحابي الملقب بـ«ذي الجناحين» أو «الطيّار»؟",a:"جعفر بن أبي طالب رضي الله عنه",n:"قُطعت يداه في مؤتة فأبدله الله جناحين يطير بهما في الجنة."},
+  {id:"n501",src:"جديد",c:"ghayb",q:"ما اسم الملك الموكّل بالنفخ في الصور؟",a:"إسرافيل عليه السلام",n:"ينفخ في الصور نفخة الصعق ثم نفخة البعث."},
+  {id:"n502",src:"جديد",c:"ghayb",q:"ما اسم خازن النار؟",a:"مالك",n:"﴿وَنَادَوْا يَا مَالِكُ لِيَقْضِ عَلَيْنَا رَبُّكَ﴾ [الزخرف: ٧٧]"},
+  {id:"n503",src:"جديد",c:"ghayb",q:"ما اسما الملكين اللذين يسألان الميت في قبره؟",a:"منكر ونكير",n:"ورد اسماهما في حديث عند الترمذي، ويسألان: من ربك؟ وما دينك؟ ومن نبيك؟"},
+  {id:"n504",src:"جديد",c:"ghayb",q:"كم عدد أبواب الجنة؟",a:"ثمانية أبواب",n:"«فُتحت له أبواب الجنة الثمانية يدخل من أيها شاء» (مسلم)."},
+  {id:"n505",src:"جديد",c:"ghayb",q:"كم عدد أبواب جهنم؟",a:"سبعة أبواب",n:"﴿لَهَا سَبْعَةُ أَبْوَابٍ لِّكُلِّ بَابٍ مِّنْهُمْ جُزْءٌ مَّقْسُومٌ﴾ [الحجر: ٤٤]"},
+  {id:"n506",src:"جديد",c:"ghayb",q:"ما اسم النهر الذي أعطاه الله لنبيه ﷺ في الجنة؟",a:"الكوثر",n:"قال ﷺ: «الكوثر نهر في الجنة، حافتاه من ذهب» (الترمذي)."},
+  {id:"n507",src:"جديد",c:"ghayb",q:"ما أعلى درجة في الجنة؟",a:"الفردوس الأعلى",n:"«فإذا سألتم الله فاسألوه الفردوس، فإنه أوسط الجنة وأعلى الجنة، وفوقه عرش الرحمن» (البخاري)."},
+  {id:"n508",src:"جديد",c:"ghayb",q:"ما اسم المكان بين الجنة والنار الذي يقف عليه قوم تساوت حسناتهم وسيئاتهم؟",a:"الأعراف",n:"﴿وَعَلَى الْأَعْرَافِ رِجَالٌ يَعْرِفُونَ كُلًّا بِسِيمَاهُمْ﴾ [الأعراف: ٤٦]"},
+  {id:"n509",src:"جديد",c:"ghayb",q:"ما اسم الحياة التي بين الموت والبعث؟",a:"البرزخ",n:"﴿وَمِن وَرَائِهِم بَرْزَخٌ إِلَىٰ يَوْمِ يُبْعَثُونَ﴾ [المؤمنون: ١٠٠]"},
+  {id:"n510",src:"جديد",c:"ghayb",q:"من أول من ينشق عنه القبر يوم القيامة؟",a:"النبي محمد ﷺ",n:"قال ﷺ: «أنا سيد ولد آدم يوم القيامة، وأول من ينشق عنه القبر، وأول شافع وأول مشفّع» (مسلم)."},
+  {id:"n601",src:"جديد",c:"aqeeda",q:"كم عدد أركان الإسلام؟",a:"خمسة أركان",n:"الشهادتان، والصلاة، والزكاة، وصوم رمضان، وحج البيت لمن استطاع."},
+  {id:"n602",src:"جديد",c:"aqeeda",q:"كم عدد أركان الإيمان؟",a:"ستة أركان",n:"الإيمان بالله، وملائكته، وكتبه، ورسله، واليوم الآخر، والقدر خيره وشره."},
+  {id:"n603",src:"جديد",c:"aqeeda",q:"ما أعلى مراتب الدين الثلاث؟",a:"الإحسان",n:"«أن تعبد الله كأنك تراه، فإن لم تكن تراه فإنه يراك» (مسلم، حديث جبريل)."},
+  {id:"n604",src:"جديد",c:"aqeeda",q:"ما الذنب الذي لا يغفره الله لمن مات عليه؟",a:"الشرك بالله",n:"﴿إِنَّ اللَّهَ لَا يَغْفِرُ أَن يُشْرَكَ بِهِ وَيَغْفِرُ مَا دُونَ ذَٰلِكَ لِمَن يَشَاءُ﴾ [النساء: ٤٨]"},
+  {id:"n605",src:"جديد",c:"aqeeda",q:"ما اسم الكتاب الذي أُنزل على داود عليه السلام؟",a:"الزبور",n:"﴿وَآتَيْنَا دَاوُودَ زَبُورًا﴾ [النساء: ١٦٣]"},
+  {id:"n606",src:"جديد",c:"aqeeda",q:"كم اسماً لله ورد في الحديث: «من أحصاها دخل الجنة»؟",a:"٩٩ اسماً",n:"«إن لله تسعة وتسعين اسماً، مئة إلا واحداً، من أحصاها دخل الجنة» (البخاري ومسلم)."},
+  {id:"n607",src:"جديد",c:"aqeeda",q:"من هم أولو العزم من الرسل؟",a:"نوح وإبراهيم وموسى وعيسى ومحمد ﷺ",n:"ذُكروا معاً في قوله تعالى: ﴿وَإِذْ أَخَذْنَا مِنَ النَّبِيِّينَ مِيثَاقَهُمْ وَمِنكَ وَمِن نُّوحٍ وَإِبْرَاهِيمَ وَمُوسَىٰ وَعِيسَى ابْنِ مَرْيَمَ﴾ [الأحزاب: ٧]"},
+  {id:"n701",src:"جديد",c:"fiqh",q:"كم عدد ركعات صلاة المغرب؟",a:"ثلاث ركعات",n:"وهي وتر النهار."},
+  {id:"n702",src:"جديد",c:"fiqh",q:"ما الصلاة التي ليس فيها ركوع ولا سجود؟",a:"صلاة الجنازة",n:"أربع تكبيرات: الفاتحة، ثم الصلاة على النبي ﷺ، ثم الدعاء للميت، ثم التسليم."},
+  {id:"n703",src:"جديد",c:"fiqh",q:"ما مقدار زكاة المال (النقود) إذا بلغت النصاب وحال عليها الحول؟",a:"ربع العشر (٢.٥٪)",n:"في كل ألف درهم خمسة وعشرون درهماً."},
+  {id:"n704",src:"جديد",c:"fiqh",q:"في أي صلاة كان النبي ﷺ يقرأ سورتي «السجدة» و«الإنسان»؟",a:"فجر يوم الجمعة",n:"«كان النبي ﷺ يقرأ في الجمعة في صلاة الفجر: الم تنزيل السجدة، وهل أتى على الإنسان» (البخاري ومسلم)."},
+  {id:"n705",src:"جديد",c:"fiqh",q:"على قول كثير من العلماء، متى تكون ساعة الإجابة يوم الجمعة؟",a:"آخر ساعة بعد العصر",n:"ورد: «فالتمسوها آخر ساعة بعد العصر» (أبو داود والنسائي)، وقيل: من جلوس الإمام على المنبر حتى تنقضي الصلاة."},
+  {id:"n706",src:"جديد",c:"fiqh",q:"ما اسم الطواف الذي يكون آخر عهد الحاج بالبيت قبل مغادرة مكة؟",a:"طواف الوداع",n:"«لا ينفرنّ أحد حتى يكون آخر عهده بالبيت» (مسلم)."},
+  {id:"n707",src:"جديد",c:"fiqh",q:"في أي يوم يقف الحجاج بعرفة؟",a:"التاسع من ذي الحجة",n:"وهو يوم عرفة، و«الحج عرفة» (الترمذي)."},
+  {id:"n708",src:"جديد",c:"fiqh",q:"ما اسم الصلاة التي تُصلّى لطلب نزول المطر؟",a:"صلاة الاستسقاء",n:"من السُّقيا، وفيها خطبة ودعاء وتحويل الرداء."},
+  {id:"n709",src:"جديد",c:"fiqh",q:"ما اسم الصلاة التي يصليها المسلم إذا تردّد في أمر وطلب الخير من الله؟",a:"صلاة الاستخارة",n:"ركعتان من غير الفريضة ثم دعاء الاستخارة (البخاري)."},
+  {id:"n710",src:"جديد",c:"fiqh",q:"ما أقل عدد ركعات صلاة الوتر؟",a:"ركعة واحدة",n:"«الوتر ركعة من آخر الليل» (مسلم)."},
+  {id:"n711",src:"جديد",c:"fiqh",q:"ما حكم صيام يوم العيد؟",a:"حرام",n:"نهى النبي ﷺ عن صيام يومين: يوم الفطر ويوم الأضحى (البخاري ومسلم)."},
+  {id:"d261121_01",src:"جديد",c:"quran",q:"ما السورة التي تُسمّى «قلب القرآن» عند كثير من الناس؟",a:"سورة يس",n:"اشتهرت بهذا الوصف، وهي السورة السادسة والثلاثون في ترتيب المصحف."},
+  {id:"d261121_02",src:"جديد",c:"quran",q:"كم عدد أجزاء القرآن الكريم؟",a:"٣٠ جزءاً",n:"وكل جزء حزبان، فمجموع الأحزاب ستون حزباً."},
+  {id:"d261121_03",src:"جديد",c:"quran",q:"ما السورة التي ذُكرت فيها قصة أصحاب الفيل؟",a:"سورة الفيل",n:"﴿أَلَمْ تَرَ كَيْفَ فَعَلَ رَبُّكَ بِأَصْحَابِ الْفِيلِ﴾ [الفيل: ١]"},
+  {id:"d261121_04",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بقوله تعالى: ﴿تَبَارَكَ الَّذِي بِيَدِهِ الْمُلْكُ﴾؟",a:"سورة الملك",n:"وهي ثلاثون آية، وتُسمّى أيضاً «تبارك»."},
+  {id:"d261121_05",src:"جديد",c:"quran",q:"ما السورة التي سُمّيت باسم حشرة تبني بيوتها وتصنع العسل؟",a:"سورة النحل",n:"﴿وَأَوْحَىٰ رَبُّكَ إِلَى النَّحْلِ أَنِ اتَّخِذِي مِنَ الْجِبَالِ بُيُوتًا﴾ [النحل: ٦٨]"},
+  {id:"d261121_06",src:"جديد",c:"nabi",q:"ما اسم أم النبي ﷺ؟",a:"آمنة بنت وهب",n:"توفيت بالأبواء بين مكة والمدينة والنبي ﷺ في السادسة من عمره."},
+  {id:"d261121_07",src:"جديد",c:"nabi",q:"من الذي كفل النبي ﷺ بعد وفاة جده عبد المطلب؟",a:"عمه أبو طالب",n:"كفله وهو ابن ثماني سنين، وظل يحميه حتى توفي في عام الحزن."},
+  {id:"d261121_08",src:"جديد",c:"nabi",q:"ما اسم ناقة النبي ﷺ التي بركت في موضع المسجد النبوي؟",a:"القصواء",n:"قال ﷺ: «دعوها فإنها مأمورة»، فبركت في موضع المسجد."},
+  {id:"d261121_09",src:"جديد",c:"nabi",q:"ما أول غزوة كبرى انتصر فيها المسلمون في رمضان السنة الثانية للهجرة؟",a:"غزوة بدر",n:"وسمّاها الله «يوم الفرقان»."},
+  {id:"d261121_10",src:"جديد",c:"anbiya",q:"من النبي الذي التقمه الحوت؟",a:"يونس عليه السلام",n:"﴿فَالْتَقَمَهُ الْحُوتُ وَهُوَ مُلِيمٌ﴾ [الصافات: ١٤٢]، ويُلقّب بذي النون."},
+  {id:"d261121_11",src:"جديد",c:"anbiya",q:"من النبي الذي كان يفهم لغة الطير والنمل؟",a:"سليمان عليه السلام",n:"﴿وَقَالَ يَا أَيُّهَا النَّاسُ عُلِّمْنَا مَنطِقَ الطَّيْرِ﴾ [النمل: ١٦]"},
+  {id:"d261121_12",src:"جديد",c:"anbiya",q:"من النبي الذي أُرسل إلى أهل مدين؟",a:"شعيب عليه السلام",n:"دعاهم إلى التوحيد وإيفاء الكيل والميزان."},
+  {id:"d261121_13",src:"جديد",c:"sahaba",q:"من الصحابي الذي لُقّب بـ«الصدّيق»؟",a:"أبو بكر الصديق رضي الله عنه",n:"لتصديقه النبي ﷺ في حادثة الإسراء والمعراج دون تردد."},
+  {id:"d261121_14",src:"جديد",c:"sahaba",q:"من الصحابي الذي كان مؤذن النبي ﷺ؟",a:"بلال بن رباح رضي الله عنه",n:"وكان يُعذَّب في مكة فيقول: «أحدٌ أحد»."},
+  {id:"d261121_15",src:"جديد",c:"sahaba",q:"من الصحابي الذي أشار بحفر الخندق حول المدينة؟",a:"سلمان الفارسي رضي الله عنه",n:"في غزوة الأحزاب سنة خمس للهجرة."},
+  {id:"d261121_16",src:"جديد",c:"ghayb",q:"ما اسم الملك الموكّل بالوحي؟",a:"جبريل عليه السلام",n:"ويُسمّى «الروح الأمين»: ﴿نَزَلَ بِهِ الرُّوحُ الْأَمِينُ﴾ [الشعراء: ١٩٣]"},
+  {id:"d261121_17",src:"جديد",c:"ghayb",q:"ما اسم الباب في الجنة الذي يدخل منه الصائمون؟",a:"باب الريّان",n:"«إن في الجنة باباً يقال له الريّان يدخل منه الصائمون يوم القيامة» (البخاري ومسلم)."},
+  {id:"d261121_18",src:"جديد",c:"aqeeda",q:"ما الكتاب الذي أُنزل على موسى عليه السلام؟",a:"التوراة",n:"﴿إِنَّا أَنزَلْنَا التَّوْرَاةَ فِيهَا هُدًى وَنُورٌ﴾ [المائدة: ٤٤]"},
+  {id:"d261121_19",src:"جديد",c:"fiqh",q:"كم تكبيرة في الركعة الأولى من صلاة العيد على قول جمهور العلماء؟",a:"سبع تكبيرات",n:"وخمس في الركعة الثانية، لحديث: «التكبير في الفطر سبع في الأولى وخمس في الآخرة» (أبو داود)."},
+  {id:"d261121_20",src:"جديد",c:"fiqh",q:"ما مقدار زكاة الفطر عن كل شخص؟",a:"صاع من طعام",n:"«فرض رسول الله ﷺ زكاة الفطر صاعاً من تمر أو صاعاً من شعير» (البخاري ومسلم)."},
+  {id:"d261121_21",src:"جديد",c:"fiqh",q:"ما الشهر الذي فيه يوم عاشوراء؟",a:"شهر الله المحرّم",n:"وهو العاشر منه، وصيامه «يكفّر السنة التي قبله» (مسلم)."},
+  {id:"d261121_22",src:"جديد",c:"nabi",q:"في أي شهر وُلد النبي ﷺ على المشهور؟",a:"ربيع الأول",n:"وُلد ﷺ يوم الاثنين في شهر ربيع الأول من عام الفيل."},
+  {id:"d261122_01",src:"جديد",c:"quran",q:"ما السورة التي تُسمّى أيضاً «سورة بني إسرائيل»؟",a:"سورة الإسراء",n:"تبدأ بقوله تعالى: ﴿سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا﴾."},
+  {id:"d261122_02",src:"جديد",c:"quran",q:"ما السورة التي تشتهر عند الناس بلقب «عروس القرآن»؟",a:"سورة الرحمن",n:"وتتكرر فيها آية ﴿فَبِأَيِّ آلَاءِ رَبِّكُمَا تُكَذِّبَانِ﴾."},
+  {id:"d261122_03",src:"جديد",c:"quran",q:"كم مرة وردت البسملة كاملة في القرآن الكريم؟",a:"١١٤ مرة",n:"في أول كل سورة عدا سورة التوبة (١١٣ مرة)، ومرة داخل سورة النمل."},
+  {id:"d261122_04",src:"جديد",c:"quran",q:"ما السورة التي سُمّيت باسم معدن؟",a:"سورة الحديد",n:"وفيها: ﴿وَأَنزَلْنَا الْحَدِيدَ فِيهِ بَأْسٌ شَدِيدٌ﴾."},
+  {id:"d261122_05",src:"جديد",c:"quran",q:"في أي سورة ذُكر اسم الصحابي زيد بن حارثة، وهو الصحابي الوحيد المذكور باسمه في القرآن؟",a:"سورة الأحزاب",n:"﴿فَلَمَّا قَضَىٰ زَيْدٌ مِّنْهَا وَطَرًا﴾ [الأحزاب: ٣٧]"},
+  {id:"d261122_06",src:"جديد",c:"quran",q:"ما السورة التي وصف الله قصتها بأنها «أحسن القصص»؟",a:"سورة يوسف",n:"﴿نَحْنُ نَقُصُّ عَلَيْكَ أَحْسَنَ الْقَصَصِ﴾ [يوسف: ٣]"},
+  {id:"d261122_07",src:"جديد",c:"quran",q:"ما السورة التي ذُكرت فيها قصة أصحاب الأخدود؟",a:"سورة البروج",n:"﴿قُتِلَ أَصْحَابُ الْأُخْدُودِ﴾ [البروج: ٤]"},
+  {id:"d261122_08",src:"جديد",c:"quran",q:"ما السورة التي جاءت فيها قصة قارون وكنوزه؟",a:"سورة القصص",n:"﴿إِنَّ قَارُونَ كَانَ مِن قَوْمِ مُوسَىٰ﴾ [القصص: ٧٦]"},
+  {id:"d261122_09",src:"جديد",c:"anbiya",q:"من النبي الذي أُرسل إلى قوم ثمود وكانت آيته الناقة؟",a:"صالح عليه السلام",n:"﴿هَٰذِهِ نَاقَةُ اللَّهِ لَكُمْ آيَةً﴾ [الأعراف: ٧٣]"},
+  {id:"d261122_10",src:"جديد",c:"anbiya",q:"من النبي الذي أُرسل إلى قوم عاد؟",a:"هود عليه السلام",n:"﴿وَإِلَىٰ عَادٍ أَخَاهُمْ هُودًا﴾ [الأعراف: ٦٥]"},
+  {id:"d261122_11",src:"جديد",c:"anbiya",q:"من النبي الذي قال الله عنه: ﴿وَرَفَعْنَاهُ مَكَانًا عَلِيًّا﴾؟",a:"إدريس عليه السلام",n:"[مريم: ٥٧]"},
+  {id:"d261122_12",src:"جديد",c:"anbiya",q:"من النبي الذي وُلد من غير أب؟",a:"عيسى عليه السلام",n:"﴿إِنَّ مَثَلَ عِيسَىٰ عِندَ اللَّهِ كَمَثَلِ آدَمَ﴾ [آل عمران: ٥٩]"},
+  {id:"d261122_13",src:"جديد",c:"anbiya",q:"من النبي الذي أنكر على قومه عبادة صنم اسمه «بعل»؟",a:"إلياس عليه السلام",n:"﴿أَتَدْعُونَ بَعْلًا وَتَذَرُونَ أَحْسَنَ الْخَالِقِينَ﴾ [الصافات: ١٢٥]"},
+  {id:"d261122_14",src:"جديد",c:"anbiya",q:"من هو أبو البشر وأول الأنبياء؟",a:"آدم عليه السلام",n:"خلقه الله بيده وأسجد له الملائكة."},
+  {id:"d261122_15",src:"جديد",c:"anbiya",q:"من النبي الذي آمن بإبراهيم عليه السلام وأُرسل إلى قوم سدوم؟",a:"لوط عليه السلام",n:"﴿فَآمَنَ لَهُ لُوطٌ﴾ [العنكبوت: ٢٦]"},
+  {id:"d261122_16",src:"جديد",c:"nabi",q:"كم كان عمر النبي ﷺ حين توفي؟",a:"٦٣ سنة",n:"توفي ﷺ في ربيع الأول سنة ١١ للهجرة."},
+  {id:"d261122_17",src:"جديد",c:"nabi",q:"من جدّ النبي ﷺ الذي كفله بعد وفاة أمه آمنة؟",a:"عبد المطلب",n:"ولما توفي عبد المطلب كفله عمه أبو طالب."},
+  {id:"d261122_18",src:"جديد",c:"nabi",q:"ما الغزوة التي تُسمّى أيضاً «غزوة الأحزاب»؟",a:"غزوة الخندق",n:"وكانت في السنة الخامسة للهجرة."},
+  {id:"d261122_19",src:"جديد",c:"nabi",q:"في أي سنة هجرية كان فتح مكة؟",a:"السنة الثامنة للهجرة",n:"في شهر رمضان."},
+  {id:"d261122_20",src:"جديد",c:"nabi",q:"من ابنة النبي ﷺ التي تزوجها علي بن أبي طالب رضي الله عنه؟",a:"فاطمة الزهراء رضي الله عنها",n:"وهي أم الحسن والحسين رضي الله عنهما."},
+  {id:"d261122_21",src:"جديد",c:"sahaba",q:"من الصحابي الملقّب بـ«الفاروق»؟",a:"عمر بن الخطاب رضي الله عنه",n:"ثاني الخلفاء الراشدين."},
+  {id:"d261122_22",src:"جديد",c:"sahaba",q:"من الصحابي الذي كان من كُتّاب الوحي وكُلّف بجمع القرآن في عهد أبي بكر؟",a:"زيد بن ثابت رضي الله عنه",n:"وشارك أيضاً في نسخ المصاحف في عهد عثمان رضي الله عنه."},
+  {id:"d261122_23",src:"جديد",c:"sahaba",q:"من الصحابية الملقّبة بـ«ذات النطاقين»؟",a:"أسماء بنت أبي بكر رضي الله عنهما",n:"شقّت نطاقها نصفين لتحمل الطعام للنبي ﷺ وأبيها في الهجرة."},
+  {id:"d261122_24",src:"جديد",c:"sahaba",q:"من الصحابي الذي فتح مصر؟",a:"عمرو بن العاص رضي الله عنه",n:"في خلافة عمر بن الخطاب رضي الله عنه."},
+  {id:"d261122_25",src:"جديد",c:"sahaba",q:"من الصحابي الذي اهتز لموته عرش الرحمن؟",a:"سعد بن معاذ رضي الله عنه",n:"كما ثبت في الصحيحين."},
+  {id:"d261122_26",src:"جديد",c:"fiqh",q:"كم ركعة في صلاة الفجر (الفريضة)؟",a:"ركعتان",n:"ويُسنّ قبلها ركعتان هما سنة الفجر."},
+  {id:"d261122_27",src:"جديد",c:"fiqh",q:"كم شوطاً يطوف المسلم حول الكعبة في الطواف؟",a:"سبعة أشواط",n:"يبدأ من الحجر الأسود وينتهي عنده."},
+  {id:"d261122_28",src:"جديد",c:"fiqh",q:"ما اسم الماء المبارك الذي يشربه الحجاج والمعتمرون في مكة؟",a:"ماء زمزم",n:"قال ﷺ: «ماء زمزم لما شُرب له»."},
+  {id:"d261122_29",src:"جديد",c:"fiqh",q:"متى يجب إخراج زكاة الفطر على الأفضل؟",a:"قبل صلاة عيد الفطر",n:"ويجوز إخراجها قبل العيد بيوم أو يومين."},
+  {id:"d261122_30",src:"جديد",c:"aqeeda",q:"ما اسم الكتاب الذي أُنزل على عيسى عليه السلام؟",a:"الإنجيل",n:"﴿وَآتَيْنَاهُ الْإِنجِيلَ﴾ [المائدة: ٤٦]"},
+  {id:"d261122_31",src:"جديد",c:"ghayb",q:"ما اسم الجسر المنصوب على جهنم يمرّ عليه الناس يوم القيامة؟",a:"الصراط",n:"يمرّ عليه الناس على قدر أعمالهم."},
+  {id:"d261122_32",src:"جديد",c:"ghayb",q:"من الملَك المشهور بأنه موكّل بالمطر والنبات؟",a:"ميكائيل عليه السلام",n:"وهو من الملائكة المقرّبين المذكورين في القرآن [البقرة: ٩٨]."},
+  {id:"d261123_01",src:"جديد",c:"quran",q:"ما السورة التي تُسمّى «أم الكتاب» و«السبع المثاني»؟",a:"سورة الفاتحة",n:"تُقرأ في كل ركعة من الصلاة."},
+  {id:"d261123_02",src:"جديد",c:"quran",q:"ما السورة التي سُمّيت باسم قبيلة النبي ﷺ؟",a:"سورة قريش",n:"﴿لِإِيلَافِ قُرَيْشٍ﴾ [قريش: ١]"},
+  {id:"d261123_03",src:"جديد",c:"quran",q:"في أي سورة ورد اسم «مكة» صريحاً؟",a:"سورة الفتح",n:"﴿وَهُوَ الَّذِي كَفَّ أَيْدِيَهُمْ عَنكُمْ... بِبَطْنِ مَكَّةَ﴾ [الفتح: ٢٤]"},
+  {id:"d261123_04",src:"جديد",c:"quran",q:"ما السورة التي جاءت فيها وصايا لقمان لابنه؟",a:"سورة لقمان",n:"﴿وَإِذْ قَالَ لُقْمَانُ لِابْنِهِ وَهُوَ يَعِظُهُ﴾ [لقمان: ١٣]"},
+  {id:"d261123_05",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بقوله تعالى ﴿قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ﴾؟",a:"سورة الفلق",n:"وهي والناس تُسمّيان «المعوّذتين»."},
+  {id:"d261123_06",src:"جديد",c:"quran",q:"ما السورة التي تُسمّى أيضاً «سورة المؤمن»؟",a:"سورة غافر",n:"سُمّيت بذلك لذكر مؤمن آل فرعون فيها."},
+  {id:"d261123_07",src:"جديد",c:"quran",q:"ما السورة التي ذُكر فيها طلب الحواريين مائدة من السماء؟",a:"سورة المائدة",n:"﴿هَلْ يَسْتَطِيعُ رَبُّكَ أَن يُنَزِّلَ عَلَيْنَا مَائِدَةً مِّنَ السَّمَاءِ﴾ [المائدة: ١١٢]"},
+  {id:"d261123_08",src:"جديد",c:"anbiya",q:"من النبي الذي قال الله عنه: ﴿وَآتَيْنَاهُ الْحُكْمَ صَبِيًّا﴾؟",a:"يحيى عليه السلام",n:"[مريم: ١٢]"},
+  {id:"d261123_09",src:"جديد",c:"anbiya",q:"من والد النبي يوسف عليه السلام؟",a:"يعقوب عليه السلام",n:"ويُلقّب بإسرائيل."},
+  {id:"d261123_10",src:"جديد",c:"anbiya",q:"ما اسم والد إبراهيم عليه السلام كما ورد في القرآن؟",a:"آزر",n:"﴿وَإِذْ قَالَ إِبْرَاهِيمُ لِأَبِيهِ آزَرَ﴾ [الأنعام: ٧٤]"},
+  {id:"d261123_11",src:"جديد",c:"nabi",q:"في أي سنة هجرية كانت غزوة بدر الكبرى؟",a:"السنة الثانية للهجرة",n:"في السابع عشر من رمضان."},
+  {id:"d261123_12",src:"جديد",c:"nabi",q:"ما اسم المدينة المنورة قبل الهجرة؟",a:"يثرب",n:"وسمّاها النبي ﷺ «طيبة» و«طابة»."},
+  {id:"d261123_13",src:"جديد",c:"nabi",q:"كم سنة عاش النبي ﷺ في المدينة بعد الهجرة؟",a:"١٠ سنوات",n:"من الهجرة سنة ١ إلى وفاته سنة ١١ للهجرة."},
+  {id:"d261123_14",src:"جديد",c:"nabi",q:"من حاضنة النبي ﷺ التي ورثها عن أبيه؟",a:"أم أيمن (بركة) رضي الله عنها",n:"وكان ﷺ يقول عنها: «أم أيمن أمي بعد أمي»."},
+  {id:"d261123_15",src:"جديد",c:"nabi",q:"عند أي جبل وقعت الغزوة التي استُشهد فيها حمزة رضي الله عنه؟",a:"جبل أُحد",n:"قال ﷺ: «أُحُد جبل يحبنا ونحبه»."},
+  {id:"d261123_16",src:"جديد",c:"nabi",q:"في أي سنة هجرية كانت حجة الوداع؟",a:"السنة العاشرة للهجرة",n:"وهي الحجة الوحيدة التي حجّها النبي ﷺ بعد الهجرة."},
+  {id:"d261123_17",src:"جديد",c:"nabi",q:"ما اسم الدابة التي ركبها النبي ﷺ ليلة الإسراء؟",a:"البراق",n:"دابة فوق الحمار ودون البغل كما في الحديث."},
+  {id:"d261123_18",src:"جديد",c:"ghayb",q:"ما اسم الشجرة التي رآها النبي ﷺ عندها جبريل ليلة المعراج؟",a:"سدرة المنتهى",n:"﴿عِندَ سِدْرَةِ الْمُنتَهَىٰ﴾ [النجم: ١٤]"},
+  {id:"d261123_19",src:"جديد",c:"sahaba",q:"من الصحابي الذي قال عنه النبي ﷺ إنه أقرأ الصحابة للقرآن؟",a:"أُبيّ بن كعب رضي الله عنه",n:"«وأقرؤهم أُبيّ بن كعب» كما في الحديث."},
+  {id:"d261123_20",src:"جديد",c:"sahaba",q:"من الصحابي الذي وصفه النبي ﷺ بأنه أعلم الأمة بالحلال والحرام؟",a:"معاذ بن جبل رضي الله عنه",n:"وبعثه النبي ﷺ إلى اليمن معلّماً وقاضياً."},
+  {id:"d261123_21",src:"جديد",c:"sahaba",q:"من الصحابي الملقّب بـ«شاعر رسول الله ﷺ»؟",a:"حسان بن ثابت رضي الله عنه",n:"كان يدافع بشعره عن النبي ﷺ."},
+  {id:"d261123_22",src:"جديد",c:"sahaba",q:"من أول شهيدة في الإسلام؟",a:"سمية بنت خياط رضي الله عنها",n:"أم عمار بن ياسر رضي الله عنهما."},
+  {id:"d261123_23",src:"جديد",c:"sahaba",q:"من الصحابي الغني المبشّر بالجنة الذي تصدّق بقافلة تجارية كاملة؟",a:"عبد الرحمن بن عوف رضي الله عنه",n:"وهو من العشرة المبشرين بالجنة."},
+  {id:"d261123_24",src:"جديد",c:"fiqh",q:"كم ركعة في صلاة الظهر؟",a:"أربع ركعات",n:"وكذلك العصر والعشاء."},
+  {id:"d261123_25",src:"جديد",c:"fiqh",q:"ما الصلاة التي تُصلّى عند احتجاب ضوء الشمس نهاراً؟",a:"صلاة الكسوف",n:"سنّة مؤكدة، تُصلّى ركعتين في كل ركعة ركوعان."},
+  {id:"d261123_26",src:"جديد",c:"fiqh",q:"ما اسم المكان الذي يُحرم منه الحاج أو المعتمر؟",a:"الميقات",n:"مثل ذي الحليفة لأهل المدينة."},
+  {id:"d261123_27",src:"جديد",c:"fiqh",q:"ماذا يقول المسلم إذا عطس؟",a:"الحمد لله",n:"ويقول له من سمعه: يرحمك الله."},
+  {id:"d261124_01",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿إِذَا جَاءَ نَصْرُ اللَّهِ وَالْفَتْحُ﴾؟",a:"سورة النصر",n:"نزلت في أواخر حياة النبي ﷺ."},
+  {id:"d261124_02",src:"جديد",c:"quran",q:"ما السورة التي سُمّيت باسم حشرة تتخذ أوهن البيوت؟",a:"سورة العنكبوت",n:"﴿وَإِنَّ أَوْهَنَ الْبُيُوتِ لَبَيْتُ الْعَنكَبُوتِ﴾ [العنكبوت: ٤١]"},
+  {id:"d261124_03",src:"جديد",c:"quran",q:"ما السورة التي ذُكرت فيها قصة سيل العرم؟",a:"سورة سبأ",n:"﴿فَأَرْسَلْنَا عَلَيْهِمْ سَيْلَ الْعَرِمِ﴾ [سبأ: ١٦]"},
+  {id:"d261124_04",src:"جديد",c:"quran",q:"في أي سورة جاء الأمر بالسعي إلى ذكر الله إذا نودي للصلاة يوم الجمعة؟",a:"سورة الجمعة",n:"[الجمعة: ٩]"},
+  {id:"d261124_05",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بقَسَم الله بالعصر؟",a:"سورة العصر",n:"﴿وَالْعَصْرِ * إِنَّ الْإِنسَانَ لَفِي خُسْرٍ﴾"},
+  {id:"d261124_06",src:"جديد",c:"quran",q:"ما السورة التي يقسم الله في أولها بالتين والزيتون؟",a:"سورة التين",n:"﴿وَالتِّينِ وَالزَّيْتُونِ﴾"},
+  {id:"d261124_07",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿قُلْ يَا أَيُّهَا الْكَافِرُونَ﴾؟",a:"سورة الكافرون",n:"وتعدل ربع القرآن كما ورد في بعض الأحاديث."},
+  {id:"d261124_08",src:"جديد",c:"quran",q:"في أي سورة وردت عبارة ﴿حَمَّالَةَ الْحَطَبِ﴾؟",a:"سورة المسد",n:"نزلت في أبي لهب وامرأته."},
+  {id:"d261124_09",src:"جديد",c:"quran",q:"في أي سورة وردت الآية ﴿إِنَّمَا الْمُؤْمِنُونَ إِخْوَةٌ﴾؟",a:"سورة الحجرات",n:"[الحجرات: ١٠]"},
+  {id:"d261124_10",src:"جديد",c:"nabi",q:"ما اسم ابن النبي ﷺ من مارية القبطية الذي توفي صغيراً؟",a:"إبراهيم",n:"توفي وعمره نحو سنة ونصف."},
+  {id:"d261124_11",src:"جديد",c:"nabi",q:"بماذا كانت قريش تلقّب النبي ﷺ قبل البعثة؟",a:"الصادق الأمين",n:"لصدقه وأمانته."},
+  {id:"d261124_12",src:"جديد",c:"nabi",q:"في أي جبل يقع غار حراء؟",a:"جبل النور",n:"يقع في مكة المكرمة."},
+  {id:"d261124_13",src:"جديد",c:"nabi",q:"كم كان عدد بنات النبي ﷺ؟",a:"أربع بنات",n:"زينب ورقية وأم كلثوم وفاطمة رضي الله عنهن."},
+  {id:"d261124_14",src:"جديد",c:"anbiya",q:"ما اسم أخي موسى الذي جعله الله نبياً معه؟",a:"هارون عليه السلام",n:"﴿وَاجْعَل لِّي وَزِيرًا مِّنْ أَهْلِي * هَارُونَ أَخِي﴾"},
+  {id:"d261124_15",src:"جديد",c:"anbiya",q:"ما اسم أم إسماعيل عليه السلام؟",a:"هاجر",n:"سعت بين الصفا والمروة تبحث عن الماء."},
+  {id:"d261124_16",src:"جديد",c:"anbiya",q:"ما اسم امرأة فرعون المؤمنة؟",a:"آسية بنت مزاحم",n:"ضربها الله مثلاً للذين آمنوا في سورة التحريم."},
+  {id:"d261124_17",src:"جديد",c:"sahaba",q:"مَن الصحابي الملقب بـ«ذي النورين»؟",a:"عثمان بن عفان رضي الله عنه",n:"لأنه تزوج ابنتي النبي ﷺ رقية ثم أم كلثوم."},
+  {id:"d261124_18",src:"جديد",c:"sahaba",q:"مَن الصحابي الملقب بـ«طلحة الخير»؟",a:"طلحة بن عبيد الله رضي الله عنه",n:"من العشرة المبشرين بالجنة."},
+  {id:"d261124_19",src:"جديد",c:"sahaba",q:"مَن الصحابي من قبيلة غفار المشهور بالزهد والصدق؟",a:"أبو ذر الغفاري رضي الله عنه",n:"من السابقين إلى الإسلام."},
+  {id:"d261124_20",src:"جديد",c:"sahaba",q:"مَن أم المؤمنين التي لُقّبت بـ«أم المساكين»؟",a:"زينب بنت خزيمة رضي الله عنها",n:"لكثرة إحسانها إلى المساكين."},
+  {id:"d261124_21",src:"جديد",c:"sahaba",q:"مَن أم المؤمنين التي روت أحاديث كثيرة وكانت من أعلم النساء؟",a:"عائشة بنت أبي بكر رضي الله عنهما",n:"ابنة أبي بكر الصديق."},
+  {id:"d261124_22",src:"جديد",c:"ghayb",q:"ما اسم الشجرة التي هي طعام أهل النار؟",a:"شجرة الزقوم",n:"﴿إِنَّ شَجَرَتَ الزَّقُّومِ * طَعَامُ الْأَثِيمِ﴾"},
+  {id:"d261124_23",src:"جديد",c:"ghayb",q:"ما اسم العين في الجنة التي ذُكرت في سورة الإنسان؟",a:"سلسبيل",n:"﴿عَيْنًا فِيهَا تُسَمَّى سَلْسَبِيلًا﴾"},
+  {id:"d261124_24",src:"جديد",c:"aqeeda",q:"ما الركن السادس من أركان الإيمان؟",a:"الإيمان بالقدر خيره وشره",n:"كما في حديث جبريل."},
+  {id:"d261124_25",src:"جديد",c:"fiqh",q:"في أي يوم يرمي الحاج جمرة العقبة أول مرة؟",a:"يوم النحر (العاشر من ذي الحجة)",n:"وهو يوم عيد الأضحى."},
+  {id:"d261124_26",src:"جديد",c:"fiqh",q:"ما نصاب زكاة الذهب؟",a:"عشرون مثقالاً (نحو ٨٥ غراماً)",n:"إذا حال عليه الحول."},
+  {id:"d261124_27",src:"جديد",c:"fiqh",q:"ما أول ما يُحاسب عليه العبد يوم القيامة من عمله؟",a:"الصلاة",n:"كما في الحديث الذي رواه الترمذي وغيره."},
+  {id:"d261124_28",src:"جديد",c:"fiqh",q:"ما حكم صلاة الوتر عند جمهور العلماء؟",a:"سنة مؤكدة",n:"وأقلها ركعة واحدة."},
+  {id:"d261125_01",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الْقَارِعَةُ * مَا الْقَارِعَةُ﴾؟",a:"سورة القارعة",n:"من أسماء يوم القيامة."},
+  {id:"d261125_02",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿أَلْهَاكُمُ التَّكَاثُرُ﴾؟",a:"سورة التكاثر",n:"تذكّر بأن التفاخر بالكثرة يُلهي عن الآخرة."},
+  {id:"d261125_03",src:"جديد",c:"quran",q:"في أي سورة وردت الآية ﴿فَإِنَّ مَعَ الْعُسْرِ يُسْرًا﴾؟",a:"سورة الشرح",n:"وتسمّى أيضاً سورة الانشراح."},
+  {id:"d261125_04",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالْفَجْرِ * وَلَيَالٍ عَشْرٍ﴾؟",a:"سورة الفجر",n:"الليالي العشر قيل هي عشر ذي الحجة."},
+  {id:"d261125_05",src:"جديد",c:"quran",q:"ما السورة التي نزلت في عتاب النبي ﷺ حين أقبل عليه الأعمى؟",a:"سورة عبس",n:"والأعمى هو عبدالله بن أم مكتوم رضي الله عنه."},
+  {id:"d261125_06",src:"جديد",c:"quran",q:"ما السورة التي سُمّيت باسم الليلة التي هي خير من ألف شهر؟",a:"سورة القدر",n:"﴿لَيْلَةُ الْقَدْرِ خَيْرٌ مِّنْ أَلْفِ شَهْرٍ﴾"},
+  {id:"d261125_07",src:"جديد",c:"quran",q:"ما السورة التي سُمّيت بالإبل والبقر والغنم مجتمعة؟",a:"سورة الأنعام",n:"من السور المكية الطويلة."},
+  {id:"d261125_08",src:"جديد",c:"nabi",q:"كم كان عمر النبي ﷺ حين تزوج خديجة رضي الله عنها؟",a:"٢٥ سنة",n:"وكانت هي أكبر منه سناً."},
+  {id:"d261125_09",src:"جديد",c:"nabi",q:"في أي مكان توفيت آمنة بنت وهب أم النبي ﷺ؟",a:"الأبواء",n:"بين مكة والمدينة، وكان عمره ﷺ ست سنوات."},
+  {id:"d261125_10",src:"جديد",c:"nabi",q:"ما اسم بغلة النبي ﷺ البيضاء؟",a:"دُلدُل",n:"أهداها له المقوقس حاكم مصر."},
+  {id:"d261125_11",src:"جديد",c:"anbiya",q:"ما اسم ابن إبراهيم عليه السلام الذي بُشّرت به سارة؟",a:"إسحاق عليه السلام",n:"﴿فَبَشَّرْنَاهَا بِإِسْحَاقَ وَمِن وَرَاءِ إِسْحَاقَ يَعْقُوبَ﴾"},
+  {id:"d261125_12",src:"جديد",c:"anbiya",q:"ما اسم أم عيسى عليه السلام؟",a:"مريم بنت عمران",n:"السورة التاسعة عشرة سُمّيت باسمها."},
+  {id:"d261125_13",src:"جديد",c:"sahaba",q:"مَن الصحابي الذي نزل النبي ﷺ في بيته أول ما قدم المدينة؟",a:"أبو أيوب الأنصاري رضي الله عنه",n:"بركت الناقة عند داره."},
+  {id:"d261125_14",src:"جديد",c:"sahaba",q:"مَن الصحابي الملقب بـ«ذي الشهادتين»؟",a:"خزيمة بن ثابت رضي الله عنه",n:"جعل النبي ﷺ شهادته بشهادة رجلين."},
+  {id:"d261125_15",src:"جديد",c:"sahaba",q:"مَن أول من جهر بالقرآن في مكة بعد النبي ﷺ؟",a:"عبدالله بن مسعود رضي الله عنه",n:"قرأ سورة الرحمن عند الكعبة."},
+  {id:"d261125_16",src:"جديد",c:"sahaba",q:"مَن الصحابية التي دافعت عن النبي ﷺ يوم أحد وتُكنى «أم عمارة»؟",a:"نسيبة بنت كعب رضي الله عنها",n:"من الأنصار."},
+  {id:"d261125_17",src:"جديد",c:"sahaba",q:"مَن الصحابي الملقب بـ«صاحب سر رسول الله ﷺ»؟",a:"حذيفة بن اليمان رضي الله عنه",n:"أسرّ له النبي ﷺ بأسماء المنافقين."},
+  {id:"d261125_18",src:"جديد",c:"sahaba",q:"مَن الصحابي الأعمى الذي كان مؤذناً للنبي ﷺ مع بلال؟",a:"عبدالله بن أم مكتوم رضي الله عنه",n:"ونزلت فيه سورة عبس."},
+  {id:"d261125_19",src:"جديد",c:"ghayb",q:"ما اسم الملك الموكل بقبض الأرواح كما ورد في القرآن؟",a:"ملك الموت",n:"﴿قُلْ يَتَوَفَّاكُم مَّلَكُ الْمَوْتِ﴾ [السجدة: ١١]"},
+  {id:"d261125_20",src:"جديد",c:"ghayb",q:"ما اسم الدابة التي تخرج من علامات الساعة الكبرى؟",a:"دابة الأرض",n:"ذُكرت في سورة النمل."},
+  {id:"d261125_21",src:"جديد",c:"fiqh",q:"ما اسم الطواف الذي هو ركن من أركان الحج ويكون بعد الوقوف بعرفة؟",a:"طواف الإفاضة",n:"ويسمّى أيضاً طواف الزيارة."},
+  {id:"d261125_22",src:"جديد",c:"fiqh",q:"كم حصاة يرمي بها الحاج الجمرة الواحدة؟",a:"سبع حصيات",n:"يكبّر مع كل حصاة."},
+  {id:"d261125_23",src:"جديد",c:"fiqh",q:"كم عدد الأشهر الحُرُم؟",a:"أربعة أشهر",n:"ذو القعدة وذو الحجة ومحرم ورجب."},
+  {id:"d261125_24",src:"جديد",c:"fiqh",q:"في أي شهر تُصلّى صلاة التراويح؟",a:"رمضان",n:"تُصلّى بعد صلاة العشاء."},
+  {id:"d261125_25",src:"جديد",c:"fiqh",q:"ما الصلاة التي يُسنّ فيها الجهر بالقراءة من صلوات النهار يوم الجمعة؟",a:"صلاة الجمعة",n:"ركعتان بعد خطبتين."},
+  {id:"d261125_26",src:"جديد",c:"aqeeda",q:"ما الكتاب السماوي الذي جاء مصدّقاً لما قبله ومهيمناً عليه؟",a:"القرآن الكريم",n:"﴿وَمُهَيْمِنًا عَلَيْهِ﴾ [المائدة: ٤٨]"},
+  {id:"d261126_01",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿إِذَا زُلْزِلَتِ الْأَرْضُ زِلْزَالَهَا﴾؟",a:"سورة الزلزلة",n:"تذكّر بأن الإنسان يرى جزاء عمله ولو كان مثقال ذرة."},
+  {id:"d261126_02",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالْعَادِيَاتِ ضَبْحًا﴾؟",a:"سورة العاديات",n:"العاديات هي الخيل تعدو مسرعة."},
+  {id:"d261126_03",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالشَّمْسِ وَضُحَاهَا﴾؟",a:"سورة الشمس",n:"وفيها ذكر ناقة صالح عليه السلام."},
+  {id:"d261126_04",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالضُّحَىٰ * وَاللَّيْلِ إِذَا سَجَىٰ﴾؟",a:"سورة الضحى",n:"نزلت تطميناً للنبي ﷺ بعد فترة انقطاع الوحي."},
+  {id:"d261126_05",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿لَا أُقْسِمُ بِهَٰذَا الْبَلَدِ﴾؟",a:"سورة البلد",n:"والبلد هو مكة المكرمة."},
+  {id:"d261126_06",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿عَمَّ يَتَسَاءَلُونَ﴾؟",a:"سورة النبأ",n:"أول سورة في جزء عمّ."},
+  {id:"d261126_07",src:"جديد",c:"quran",q:"ما آخر سورة في ترتيب المصحف؟",a:"سورة الناس",n:"وهي والفلق تُسمّيان المعوّذتين."},
+  {id:"d261126_08",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿أَرَأَيْتَ الَّذِي يُكَذِّبُ بِالدِّينِ﴾؟",a:"سورة الماعون",n:"تذم من يمنع الخير عن الناس."},
+  {id:"d261126_09",src:"جديد",c:"quran",q:"ما السورة التي سُمّيت باسم نبي لبث في قومه ألف سنة إلا خمسين عاماً؟",a:"سورة نوح",n:"﴿فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾ [العنكبوت: ١٤]"},
+  {id:"d261126_10",src:"جديد",c:"nabi",q:"مَن زوجة النبي ﷺ التي أشارت عليه يوم الحديبية أن يخرج فينحر ويحلق؟",a:"أم سلمة رضي الله عنها",n:"فلما فعل ﷺ تبعه الصحابة."},
+  {id:"d261126_11",src:"جديد",c:"nabi",q:"مَن زوجة النبي ﷺ ابنة عمر بن الخطاب؟",a:"حفصة بنت عمر رضي الله عنها",n:"حُفظت عندها صحف القرآن التي جمعها أبو بكر."},
+  {id:"d261126_12",src:"جديد",c:"nabi",q:"ما الغزوة التي نزل فيها ﴿إِذْ أَعْجَبَتْكُمْ كَثْرَتُكُمْ﴾؟",a:"غزوة حنين",n:"[التوبة: ٢٥] وكانت بعد فتح مكة."},
+  {id:"d261126_13",src:"جديد",c:"nabi",q:"ما الغزوة التي استشهد فيها حمزة رضي الله عنه في السنة الثالثة للهجرة؟",a:"غزوة أحد",n:"خالف فيها الرماة أمر النبي ﷺ."},
+  {id:"d261126_14",src:"جديد",c:"nabi",q:"ما اسم ابنة النبي ﷺ زوجة عثمان التي توفيت أيام غزوة بدر؟",a:"رقية رضي الله عنها",n:"ثم تزوج عثمان أختها أم كلثوم."},
+  {id:"d261126_15",src:"جديد",c:"anbiya",q:"ما النبي الذي ذُكر في سورة الأنبياء مع إسماعيل وإدريس وأنهم من الصابرين؟",a:"ذو الكفل عليه السلام",n:"﴿وَإِسْمَاعِيلَ وَإِدْرِيسَ وَذَا الْكِفْلِ ۖ كُلٌّ مِّنَ الصَّابِرِينَ﴾"},
+  {id:"d261126_16",src:"جديد",c:"sahaba",q:"مَن عم النبي ﷺ الذي كانت له سقاية الحجاج؟",a:"العباس بن عبد المطلب رضي الله عنه",n:"وأسلم وهاجر قبيل فتح مكة."},
+  {id:"d261126_17",src:"جديد",c:"sahaba",q:"مَن الصحابي الذي خدم النبي ﷺ عشر سنين؟",a:"أنس بن مالك رضي الله عنه",n:"قال: ما قال لي أفٍّ قط."},
+  {id:"d261126_18",src:"جديد",c:"sahaba",q:"مَن الصحابي الذي قال له النبي ﷺ: «لقد أوتيت مزماراً من مزامير آل داود» لحسن صوته؟",a:"أبو موسى الأشعري رضي الله عنه",n:"رواه البخاري ومسلم."},
+  {id:"d261126_19",src:"جديد",c:"sahaba",q:"مَن الصحابي الذي قال فيه النبي ﷺ: «تقتله الفئة الباغية»؟",a:"عمار بن ياسر رضي الله عنهما",n:"وأبوه ياسر وأمه سمية من أوائل الشهداء."},
+  {id:"d261126_20",src:"جديد",c:"ghayb",q:"مَن القوم المفسدون الذين بنى ذو القرنين السد دونهم؟",a:"يأجوج ومأجوج",n:"وخروجهم من علامات الساعة الكبرى."},
+  {id:"d261126_21",src:"جديد",c:"ghayb",q:"ما أعظم فتنة قبل قيام الساعة، ونستعيذ منها في آخر الصلاة؟",a:"فتنة المسيح الدجال",n:"«اللهم إني أعوذ بك ... ومن فتنة المسيح الدجال»."},
+  {id:"d261126_22",src:"جديد",c:"fiqh",q:"ما الطهارة التي فيها غسل الوجه واليدين ومسح الرأس وغسل الرجلين؟",a:"الوضوء",n:"﴿إِذَا قُمْتُمْ إِلَى الصَّلَاةِ فَاغْسِلُوا وُجُوهَكُمْ...﴾ [المائدة: ٦]"},
+  {id:"d261126_23",src:"جديد",c:"fiqh",q:"ما الطهارة التي تكون بالتراب عند فقد الماء؟",a:"التيمم",n:"﴿فَتَيَمَّمُوا صَعِيدًا طَيِّبًا﴾"},
+  {id:"d261126_24",src:"جديد",c:"fiqh",q:"كم تكبيرة في صلاة الجنازة؟",a:"أربع تكبيرات",n:"ولا ركوع فيها ولا سجود."},
+  {id:"d261126_25",src:"جديد",c:"fiqh",q:"ما اسم النسك الذي يجمع فيه الحاج بين الحج والعمرة بإحرام واحد؟",a:"القِران",n:"والأنساك ثلاثة: التمتع والقران والإفراد."},
+  {id:"d261126_26",src:"جديد",c:"fiqh",q:"ما الصلاة التي وقتها من ارتفاع الشمس إلى قبيل الظهر؟",a:"صلاة الضحى",n:"أقلها ركعتان."},
+  {id:"d261126_27",src:"جديد",c:"fiqh",q:"ما اسم صلاة الليل بعد النوم؟",a:"التهجد",n:"﴿وَمِنَ اللَّيْلِ فَتَهَجَّدْ بِهِ نَافِلَةً لَّكَ﴾"},
+  {id:"d261126_28",src:"جديد",c:"aqeeda",q:"ما معنى «لا إله إلا الله»؟",a:"لا معبود بحق إلا الله",n:"وهي كلمة التوحيد."},
+  {id:"d261127_01",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَيْلٌ لِّكُلِّ هُمَزَةٍ لُّمَزَةٍ﴾؟",a:"سورة الهمزة",n:"تذم من يعيب الناس ويجمع المال ويعدّه."},
+  {id:"d261127_02",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَاللَّيْلِ إِذَا يَغْشَىٰ﴾؟",a:"سورة الليل",n:"وفيها ﴿فَأَمَّا مَنْ أَعْطَىٰ وَاتَّقَىٰ﴾."},
+  {id:"d261127_03",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿إِذَا السَّمَاءُ انشَقَّتْ﴾؟",a:"سورة الانشقاق",n:"من سور جزء عمّ."},
+  {id:"d261127_04",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿إِذَا الشَّمْسُ كُوِّرَتْ﴾؟",a:"سورة التكوير",n:"تصف أهوال يوم القيامة."},
+  {id:"d261127_05",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿إِذَا السَّمَاءُ انفَطَرَتْ﴾؟",a:"سورة الانفطار",n:"وفيها ﴿وَإِنَّ عَلَيْكُمْ لَحَافِظِينَ﴾."},
+  {id:"d261127_06",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَيْلٌ لِّلْمُطَفِّفِينَ﴾؟",a:"سورة المطففين",n:"تذم من يُنقص الكيل والميزان."},
+  {id:"d261127_07",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿سَبِّحِ اسْمَ رَبِّكَ الْأَعْلَى﴾؟",a:"سورة الأعلى",n:"كان النبي ﷺ يقرؤها في صلاة الجمعة والعيدين."},
+  {id:"d261127_08",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿هَلْ أَتَاكَ حَدِيثُ الْغَاشِيَةِ﴾؟",a:"سورة الغاشية",n:"والغاشية من أسماء يوم القيامة."},
+  {id:"d261127_09",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالسَّمَاءِ وَالطَّارِقِ﴾؟",a:"سورة الطارق",n:"والطارق هو النجم الثاقب."},
+  {id:"d261127_10",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بحرفي «طه»؟",a:"سورة طه",n:"وفيها قصة موسى عليه السلام مفصّلة."},
+  {id:"d261127_11",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿ق ۚ وَالْقُرْآنِ الْمَجِيدِ﴾؟",a:"سورة ق",n:"كان النبي ﷺ يخطب بها كثيراً يوم الجمعة."},
+  {id:"d261127_12",src:"جديد",c:"quran",q:"بماذا أهلك الله قوم عاد كما ورد في القرآن؟",a:"بريح صرصر عاتية",n:"﴿وَأَمَّا عَادٌ فَأُهْلِكُوا بِرِيحٍ صَرْصَرٍ عَاتِيَةٍ﴾ [الحاقة: ٦]"},
+  {id:"d261127_13",src:"جديد",c:"nabi",q:"كم عدد أبناء النبي ﷺ الذكور؟",a:"ثلاثة",n:"القاسم وعبدالله وإبراهيم، وتوفوا صغاراً."},
+  {id:"d261127_14",src:"جديد",c:"nabi",q:"ما اسم أكبر أبناء النبي ﷺ الذي كان يُكنّى به «أبا ...»؟",a:"القاسم",n:"فكان يُكنّى ﷺ «أبا القاسم»."},
+  {id:"d261127_15",src:"جديد",c:"nabi",q:"ما الغزوة التي كانت في السنة السابعة وفُتحت فيها حصون اليهود شمال المدينة؟",a:"غزوة خيبر",n:"وفيها أُعطي الراية علي بن أبي طالب رضي الله عنه."},
+  {id:"d261127_16",src:"جديد",c:"nabi",q:"ما اسم البيعة التي بايع فيها الصحابة النبي ﷺ تحت الشجرة؟",a:"بيعة الرضوان",n:"﴿لَّقَدْ رَضِيَ اللَّهُ عَنِ الْمُؤْمِنِينَ إِذْ يُبَايِعُونَكَ تَحْتَ الشَّجَرَةِ﴾"},
+  {id:"d261127_17",src:"جديد",c:"anbiya",q:"ما النبي الذي ذُكر في سورة ص مع إسماعيل وذي الكفل؟",a:"اليسع عليه السلام",n:"﴿وَاذْكُرْ إِسْمَاعِيلَ وَالْيَسَعَ وَذَا الْكِفْلِ ۖ وَكُلٌّ مِّنَ الْأَخْيَارِ﴾"},
+  {id:"d261127_18",src:"جديد",c:"sahaba",q:"مَن الصحابي الذي تصدّق ببستانه «بيرحاء» لما نزلت ﴿لَن تَنَالُوا الْبِرَّ حَتَّىٰ تُنفِقُوا مِمَّا تُحِبُّونَ﴾؟",a:"أبو طلحة الأنصاري رضي الله عنه",n:"وكان أحب أمواله إليه."},
+  {id:"d261127_19",src:"جديد",c:"sahaba",q:"مَن الصحابي الشاب الذي أمّره النبي ﷺ على جيش قبيل وفاته؟",a:"أسامة بن زيد رضي الله عنهما",n:"ويُلقّب «حِبّ رسول الله ﷺ»."},
+  {id:"d261127_20",src:"جديد",c:"sahaba",q:"مَن زوجة النبي ﷺ التي تزوجها بعد وفاة خديجة رضي الله عنها؟",a:"سودة بنت زمعة رضي الله عنها",n:"ووهبت يومها لعائشة رضي الله عنها."},
+  {id:"d261127_21",src:"جديد",c:"sahaba",q:"مَن الصحابي ابن عمر بن الخطاب المشهور بشدة اتباعه للسنة؟",a:"عبدالله بن عمر رضي الله عنهما",n:"من أكثر الصحابة رواية للحديث."},
+  {id:"d261127_22",src:"جديد",c:"sahaba",q:"مَن الصحابي الذي آخى النبي ﷺ بينه وبين سلمان الفارسي؟",a:"أبو الدرداء رضي الله عنه",n:"وقال له سلمان: «إن لنفسك عليك حقاً»."},
+  {id:"d261127_23",src:"جديد",c:"ghayb",q:"ما اليوم الذي من أسمائه في القرآن «الحاقة» و«القارعة» و«الطامة»؟",a:"يوم القيامة",n:"وله أسماء كثيرة في القرآن."},
+  {id:"d261127_24",src:"جديد",c:"fiqh",q:"على ماذا كان النبي ﷺ يفطر إذا وجده؟",a:"رطبات",n:"فإن لم يجد فتمرات، فإن لم يجد حسا حسوات من ماء."},
+  {id:"d261127_25",src:"جديد",c:"fiqh",q:"ما اسم الدعاء الذي يُقال في صلاة الوتر؟",a:"القنوت",n:"«اللهم اهدني فيمن هديت...»."},
+  {id:"d261127_26",src:"جديد",c:"fiqh",q:"أين يبيت الحجاج ليلة العاشر من ذي الحجة؟",a:"مزدلفة",n:"ويُسمّى المكان أيضاً «المشعر الحرام»."},
+  {id:"d261127_27",src:"جديد",c:"fiqh",q:"في أي مكان يرمي الحجاج الجمرات؟",a:"منى",n:"وفيها أيام التشريق."},
+  {id:"d261127_28",src:"جديد",c:"fiqh",q:"ما اسم السجود عند قراءة آية فيها سجدة؟",a:"سجود التلاوة",n:"وهو سنة للقارئ والمستمع."},
+  {id:"d261127_29",src:"جديد",c:"fiqh",q:"ما اسم السجود الذي يكون لجبر النقص أو الشك في الصلاة؟",a:"سجود السهو",n:"سجدتان في آخر الصلاة."},
+  {id:"d261128_01",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالْمُرْسَلَاتِ عُرْفًا﴾؟",a:"سورة المرسلات",n:"وفيها تتكرر ﴿وَيْلٌ يَوْمَئِذٍ لِّلْمُكَذِّبِينَ﴾."},
+  {id:"d261128_02",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالنَّازِعَاتِ غَرْقًا﴾؟",a:"سورة النازعات",n:"من سور جزء عمّ."},
+  {id:"d261128_03",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿يَا أَيُّهَا الْمُزَّمِّلُ﴾؟",a:"سورة المزمل",n:"وفيها الأمر بقيام الليل."},
+  {id:"d261128_04",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿يَا أَيُّهَا الْمُدَّثِّرُ﴾؟",a:"سورة المدثر",n:"من أوائل ما نزل من القرآن."},
+  {id:"d261128_05",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿لَا أُقْسِمُ بِيَوْمِ الْقِيَامَةِ﴾؟",a:"سورة القيامة",n:"وفيها ﴿لَا تُحَرِّكْ بِهِ لِسَانَكَ لِتَعْجَلَ بِهِ﴾."},
+  {id:"d261128_06",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿قُلْ أُوحِيَ إِلَيَّ أَنَّهُ اسْتَمَعَ نَفَرٌ مِّنَ الْجِنِّ﴾؟",a:"سورة الجن",n:"تحكي إيمان نفر من الجن لما سمعوا القرآن."},
+  {id:"d261128_07",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿سَأَلَ سَائِلٌ بِعَذَابٍ وَاقِعٍ﴾؟",a:"سورة المعارج",n:"من سور جزء تبارك."},
+  {id:"d261128_08",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿ن ۚ وَالْقَلَمِ وَمَا يَسْطُرُونَ﴾؟",a:"سورة القلم",n:"وفيها ﴿وَإِنَّكَ لَعَلَىٰ خُلُقٍ عَظِيمٍ﴾."},
+  {id:"d261128_09",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الْحَاقَّةُ * مَا الْحَاقَّةُ﴾؟",a:"سورة الحاقة",n:"والحاقة من أسماء يوم القيامة."},
+  {id:"d261128_10",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿اقْتَرَبَتِ السَّاعَةُ وَانشَقَّ الْقَمَرُ﴾؟",a:"سورة القمر",n:"وفيها ﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ﴾."},
+  {id:"d261128_11",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالنَّجْمِ إِذَا هَوَىٰ﴾؟",a:"سورة النجم",n:"وفيها ذكر سدرة المنتهى."},
+  {id:"d261128_12",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿إِذَا وَقَعَتِ الْوَاقِعَةُ﴾؟",a:"سورة الواقعة",n:"تذكر أصناف الناس يوم القيامة."},
+  {id:"d261128_13",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿لَمْ يَكُنِ الَّذِينَ كَفَرُوا مِنْ أَهْلِ الْكِتَابِ﴾؟",a:"سورة البينة",n:"من سور جزء عمّ."},
+  {id:"d261128_14",src:"جديد",c:"quran",q:"ما اسم الجبل الذي استوت عليه سفينة نوح عليه السلام؟",a:"الجودي",n:"﴿وَاسْتَوَتْ عَلَى الْجُودِيِّ﴾ [هود: ٤٤]"},
+  {id:"d261128_15",src:"جديد",c:"quran",q:"كم لبث أصحاب الكهف في كهفهم كما ذكر القرآن؟",a:"ثلاثمائة وتسع سنين",n:"﴿وَلَبِثُوا فِي كَهْفِهِمْ ثَلَاثَ مِائَةٍ سِنِينَ وَازْدَادُوا تِسْعًا﴾ [الكهف: ٢٥]"},
+  {id:"d261128_16",src:"جديد",c:"quran",q:"كم لبث نوح عليه السلام في قومه يدعوهم؟",a:"ألف سنة إلا خمسين عاماً",n:"﴿فَلَبِثَ فِيهِمْ أَلْفَ سَنَةٍ إِلَّا خَمْسِينَ عَامًا﴾ [العنكبوت: ١٤]"},
+  {id:"d261128_17",src:"جديد",c:"nabi",q:"مَن الصحابي الوحيد الذي ذُكر اسمه صريحاً في القرآن؟",a:"زيد بن حارثة رضي الله عنه",n:"﴿فَلَمَّا قَضَىٰ زَيْدٌ مِّنْهَا وَطَرًا﴾ [الأحزاب: ٣٧]"},
+  {id:"d261128_18",src:"جديد",c:"nabi",q:"ما الغزوة التي واجه فيها المسلمون الروم سنة ٨ هـ واستشهد فيها زيد وجعفر وابن رواحة؟",a:"غزوة مؤتة",n:"ثم تولى الراية خالد بن الوليد رضي الله عنه."},
+  {id:"d261128_19",src:"جديد",c:"nabi",q:"ما اسم الدار التي كان المسلمون يجتمعون فيها سراً بمكة في أول الدعوة؟",a:"دار الأرقم بن أبي الأرقم",n:"قرب جبل الصفا."},
+  {id:"d261128_20",src:"جديد",c:"nabi",q:"ما اسم العام الذي توفيت فيه خديجة رضي الله عنها وأبو طالب؟",a:"عام الحزن",n:"قبل الهجرة بنحو ثلاث سنين."},
+  {id:"d261128_21",src:"جديد",c:"anbiya",q:"ما اسم الملكة التي جاء عرشها إلى سليمان عليه السلام؟",a:"ملكة سبأ",n:"وقالت في النهاية ﴿وَأَسْلَمْتُ مَعَ سُلَيْمَانَ لِلَّهِ رَبِّ الْعَالَمِينَ﴾."},
+  {id:"d261128_22",src:"جديد",c:"anbiya",q:"ما الطائر الذي جاء سليمان عليه السلام بخبر قوم سبأ؟",a:"الهدهد",n:"﴿وَجِئْتُكَ مِن سَبَإٍ بِنَبَإٍ يَقِينٍ﴾ [النمل: ٢٢]"},
+  {id:"d261128_23",src:"جديد",c:"anbiya",q:"في ماذا ألقى قوم إبراهيم عليه السلام نبيهم فنجّاه الله؟",a:"في النار",n:"﴿قُلْنَا يَا نَارُ كُونِي بَرْدًا وَسَلَامًا عَلَىٰ إِبْرَاهِيمَ﴾ [الأنبياء: ٦٩]"},
+  {id:"d261128_24",src:"جديد",c:"sahaba",q:"مَن الصحابي المبشّر بالجنة وزوج فاطمة أخت عمر بن الخطاب؟",a:"سعيد بن زيد رضي الله عنه",n:"وكان إسلامه مع زوجته سبباً في إسلام عمر."},
+  {id:"d261128_25",src:"جديد",c:"sahaba",q:"مَن الحبر اليهودي الذي أسلم لما قدم النبي ﷺ المدينة؟",a:"عبدالله بن سلام رضي الله عنه",n:"وبشّره النبي ﷺ بالجنة."},
+  {id:"d261128_26",src:"جديد",c:"sahaba",q:"مَن الصحابي الذي قال يوم بدر: «لا نقول كما قال قوم موسى: اذهب أنت وربك فقاتلا»؟",a:"المقداد بن عمرو رضي الله عنه",n:"فسُرّ النبي ﷺ بقوله."},
+  {id:"d261128_27",src:"جديد",c:"ghayb",q:"ما اسم العين في الجنة التي يشرب بها المقرّبون؟",a:"تسنيم",n:"﴿وَمِزَاجُهُ مِن تَسْنِيمٍ * عَيْنًا يَشْرَبُ بِهَا الْمُقَرَّبُونَ﴾ [المطففين: ٢٧-٢٨]"},
+  {id:"d261128_28",src:"جديد",c:"ghayb",q:"ما اسم الملَكين اللذين ذُكرا في القرآن ببابل؟",a:"هاروت وماروت",n:"[البقرة: ١٠٢]"},
+  {id:"d261128_29",src:"جديد",c:"fiqh",q:"ما اسم الصلاة التي يصليها المسلمون جماعة في ليالي رمضان بعد العشاء؟",a:"صلاة التراويح",n:"سُميت بذلك لأنهم كانوا يستريحون بين كل أربع ركعات."},
+  {id:"d261128_30",src:"جديد",c:"fiqh",q:"كم مدة المسح على الخفين للمقيم؟",a:"يوم وليلة",n:"وللمسافر ثلاثة أيام بلياليها."},
+  {id:"d261128_31",src:"جديد",c:"fiqh",q:"ما اسم الأيام الثلاثة التي بعد يوم النحر؟",a:"أيام التشريق",n:"وهي أيام أكل وشرب وذكر لله."},
+  {id:"d261128_32",src:"جديد",c:"fiqh",q:"في أي مكان يقف الحجاج يوم التاسع من ذي الحجة؟",a:"عرفة",n:"والنبي ﷺ قال: «الحج عرفة»."},
+  {id:"d261128_33",src:"جديد",c:"fiqh",q:"ما اسم الطهارة بغسل جميع البدن بالماء؟",a:"الغُسل",n:"ويجب من الجنابة."},
+  {id:"d261129_01",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿قَدْ أَفْلَحَ الْمُؤْمِنُونَ﴾؟",a:"سورة المؤمنون",n:"وفيها صفات المؤمنين الذين يرثون الفردوس."},
+  {id:"d261129_02",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمْ ۚ إِنَّ زَلْزَلَةَ السَّاعَةِ شَيْءٌ عَظِيمٌ﴾؟",a:"سورة الحج",n:"وفيها الأمر بالأذان بالحج."},
+  {id:"d261129_03",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿سُورَةٌ أَنزَلْنَاهَا وَفَرَضْنَاهَا﴾؟",a:"سورة النور",n:"وفيها آية ﴿اللَّهُ نُورُ السَّمَاوَاتِ وَالْأَرْضِ﴾."},
+  {id:"d261129_04",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿تَبَارَكَ الَّذِي نَزَّلَ الْفُرْقَانَ عَلَىٰ عَبْدِهِ﴾؟",a:"سورة الفرقان",n:"وفي آخرها صفات «عباد الرحمن»."},
+  {id:"d261129_05",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿اقْتَرَبَ لِلنَّاسِ حِسَابُهُمْ﴾؟",a:"سورة الأنبياء",n:"ذُكر فيها عدد كبير من الأنبياء."},
+  {id:"d261129_06",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الم * غُلِبَتِ الرُّومُ﴾؟",a:"سورة الروم",n:"وبشّرت بانتصار الروم بعد هزيمتهم."},
+  {id:"d261129_07",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿قَدْ سَمِعَ اللَّهُ قَوْلَ الَّتِي تُجَادِلُكَ فِي زَوْجِهَا﴾؟",a:"سورة المجادلة",n:"وهي في أول الجزء الثامن والعشرين."},
+  {id:"d261129_08",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿إِذَا جَاءَكَ الْمُنَافِقُونَ﴾؟",a:"سورة المنافقون",n:"كان النبي ﷺ يقرؤها في صلاة الجمعة."},
+  {id:"d261129_09",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالذَّارِيَاتِ ذَرْوًا﴾؟",a:"سورة الذاريات",n:"وفيها ﴿وَمَا خَلَقْتُ الْجِنَّ وَالْإِنسَ إِلَّا لِيَعْبُدُونِ﴾."},
+  {id:"d261129_10",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالطُّورِ * وَكِتَابٍ مَّسْطُورٍ﴾؟",a:"سورة الطور",n:"والطور هو الجبل."},
+  {id:"d261129_11",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿وَالصَّافَّاتِ صَفًّا﴾؟",a:"سورة الصافات",n:"وفيها قصة فداء إسماعيل عليه السلام."},
+  {id:"d261129_12",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الْحَمْدُ لِلَّهِ فَاطِرِ السَّمَاوَاتِ وَالْأَرْضِ﴾؟",a:"سورة فاطر",n:"وتُسمّى أيضاً سورة الملائكة."},
+  {id:"d261129_13",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿يَا أَيُّهَا النَّبِيُّ لِمَ تُحَرِّمُ مَا أَحَلَّ اللَّهُ لَكَ﴾؟",a:"سورة التحريم",n:"وفي آخرها مثل امرأة فرعون ومريم."},
+  {id:"d261129_14",src:"جديد",c:"quran",q:"كم عدد الكواكب التي رآها يوسف عليه السلام في منامه؟",a:"أحد عشر كوكباً",n:"﴿إِنِّي رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَالشَّمْسَ وَالْقَمَرَ﴾ [يوسف: ٤]"},
+  {id:"d261129_15",src:"جديد",c:"nabi",q:"مَن أم المؤمنين التي هي بنت أبي سفيان رضي الله عنهما؟",a:"أم حبيبة رضي الله عنها",n:"واسمها رملة بنت أبي سفيان."},
+  {id:"d261129_16",src:"جديد",c:"nabi",q:"مَن أم المؤمنين التي كانت ابنة سيد بني المصطلق؟",a:"جويرية بنت الحارث رضي الله عنها",n:"وكان زواجها سبباً في عتق كثير من قومها."},
+  {id:"d261129_17",src:"جديد",c:"nabi",q:"مَن أم المؤمنين التي كانت ابنة حيي بن أخطب؟",a:"صفية بنت حيي رضي الله عنها",n:"تزوجها النبي ﷺ بعد خيبر."},
+  {id:"d261129_18",src:"جديد",c:"nabi",q:"مَن أم المؤمنين ابنة عمة النبي ﷺ التي زوّجه الله إياها؟",a:"زينب بنت جحش رضي الله عنها",n:"وكانت تفخر بأن الله زوّجها من فوق سبع سماوات."},
+  {id:"d261129_19",src:"جديد",c:"nabi",q:"مَن ابنة النبي ﷺ التي تزوجها عثمان رضي الله عنه بعد وفاة أختها رقية؟",a:"أم كلثوم رضي الله عنها",n:"ولذلك لُقّب عثمان «ذو النورين»."},
+  {id:"d261129_20",src:"جديد",c:"nabi",q:"مَن سبطا النبي ﷺ اللذان قال عنهما إنهما سيدا شباب أهل الجنة؟",a:"الحسن والحسين رضي الله عنهما",n:"ابنا علي وفاطمة رضي الله عنهم."},
+  {id:"d261129_21",src:"جديد",c:"nabi",q:"إلى أي مدينة خرج النبي ﷺ يدعو أهلها قبل الهجرة فردّوه وآذوه؟",a:"الطائف",n:"ودعا ﷺ لهم بالهداية."},
+  {id:"d261129_22",src:"جديد",c:"anbiya",q:"ما اسم والد مريم عليها السلام كما ذكر القرآن؟",a:"عمران",n:"﴿وَمَرْيَمَ ابْنَتَ عِمْرَانَ﴾ [التحريم: ١٢]"},
+  {id:"d261129_23",src:"جديد",c:"anbiya",q:"ما الآيتان اللتان أعطاهما الله لموسى عليه السلام أمام فرعون؟",a:"العصا واليد البيضاء",n:"العصا تصير حية، واليد تخرج بيضاء من غير سوء."},
+  {id:"d261129_24",src:"جديد",c:"anbiya",q:"ما اسم العبد الصالح الذي رافقه موسى عليه السلام كما ورد في الحديث؟",a:"الخضر",n:"وقصتهما في سورة الكهف."},
+  {id:"d261129_25",src:"جديد",c:"sahaba",q:"مَن الصحابي الذي حمل رسالة النبي ﷺ إلى هرقل ملك الروم؟",a:"دحية الكلبي رضي الله عنه",n:"وكان جبريل يأتي أحياناً في صورته."},
+  {id:"d261129_26",src:"جديد",c:"sahaba",q:"مَن الصحابي الذي حمل رسالة النبي ﷺ إلى كسرى ملك فارس؟",a:"عبدالله بن حذافة السهمي رضي الله عنه",n:"فمزّق كسرى الكتاب."},
+  {id:"d261129_27",src:"جديد",c:"sahaba",q:"مَن الشاعرة الصحابية التي استشهد أبناؤها الأربعة في القادسية؟",a:"الخنساء رضي الله عنها",n:"وكانت قبل إسلامها مشهورة برثاء أخيها صخر."},
+  {id:"d261129_28",src:"جديد",c:"ghayb",q:"ما الذي تُوزن به أعمال العباد يوم القيامة؟",a:"الميزان",n:"﴿وَنَضَعُ الْمَوَازِينَ الْقِسْطَ لِيَوْمِ الْقِيَامَةِ﴾ [الأنبياء: ٤٧]"},
+  {id:"d261129_29",src:"جديد",c:"ghayb",q:"ما اسم المكان الذي فيه كتاب الأبرار كما في سورة المطففين؟",a:"عليّين",n:"﴿كَلَّا إِنَّ كِتَابَ الْأَبْرَارِ لَفِي عِلِّيِّينَ﴾ [المطففين: ١٨]"},
+  {id:"d261129_30",src:"جديد",c:"fiqh",q:"ما الزكاة التي تُخرج في آخر رمضان عن كل مسلم؟",a:"زكاة الفطر",n:"وتُخرج قبل صلاة العيد."},
+  {id:"d261129_31",src:"جديد",c:"fiqh",q:"ما اسم نسك الحج الذي يعتمر فيه الحاج ثم يتحلل ثم يحرم بالحج؟",a:"التمتع",n:"وعليه هدي."},
+  {id:"d261129_32",src:"جديد",c:"fiqh",q:"ما اسم نسك الحج الذي يحرم فيه بالحج وحده؟",a:"الإفراد",n:"ولا هدي عليه."},
+  {id:"d261129_33",src:"جديد",c:"fiqh",q:"ما العبارة التي تُزاد في أذان الفجر؟",a:"الصلاة خير من النوم",n:"وتُقال مرتين."},
+  {id:"d261129_34",src:"جديد",c:"fiqh",q:"ماذا يقول المسلم إذا سمع المؤذن يقول «حي على الصلاة»؟",a:"لا حول ولا قوة إلا بالله",n:"كما ورد في الحديث."},
+  {id:"d261129_35",src:"جديد",c:"fiqh",q:"ما الصلاة التي فسّر النبي ﷺ بها «الصلاة الوسطى»؟",a:"صلاة العصر",n:"«شغلونا عن الصلاة الوسطى صلاة العصر»."},
+  {id:"d261129_36",src:"جديد",c:"fiqh",q:"ما اسم الصلاة التي تُصلّى عند الخوف من العدو في الحرب؟",a:"صلاة الخوف",n:"وذُكرت صفتها في سورة النساء."},
+  {id:"d261130_01",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الم * اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ﴾؟",a:"سورة آل عمران",n:"وهي ثالث سور المصحف."},
+  {id:"d261130_02",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿يَا أَيُّهَا النَّاسُ اتَّقُوا رَبَّكُمُ الَّذِي خَلَقَكُم مِّن نَّفْسٍ وَاحِدَةٍ﴾؟",a:"سورة النساء",n:"وفيها كثير من أحكام المواريث."},
+  {id:"d261130_03",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿المص﴾؟",a:"سورة الأعراف",n:"وهي السورة الوحيدة التي تبدأ بهذه الحروف."},
+  {id:"d261130_04",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿يَسْأَلُونَكَ عَنِ الْأَنفَالِ﴾؟",a:"سورة الأنفال",n:"ونزلت بعد غزوة بدر."},
+  {id:"d261130_05",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الر ۚ تِلْكَ آيَاتُ الْكِتَابِ الْحَكِيمِ﴾؟",a:"سورة يونس",n:"وسُمّيت باسم نبي الله يونس عليه السلام."},
+  {id:"d261130_06",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الر ۚ كِتَابٌ أُحْكِمَتْ آيَاتُهُ﴾؟",a:"سورة هود",n:"وفيها قصص عدد من الأنبياء مع أقوامهم."},
+  {id:"d261130_07",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿المر ۚ تِلْكَ آيَاتُ الْكِتَابِ﴾؟",a:"سورة الرعد",n:"وهي السورة الوحيدة التي تبدأ بـ«المر»."},
+  {id:"d261130_08",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الر ۚ تِلْكَ آيَاتُ الْكِتَابِ وَقُرْآنٍ مُّبِينٍ﴾؟",a:"سورة الحجر",n:"وفيها ﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾."},
+  {id:"d261130_09",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الم * تَنزِيلُ الْكِتَابِ لَا رَيْبَ فِيهِ مِن رَّبِّ الْعَالَمِينَ﴾؟",a:"سورة السجدة",n:"كان النبي ﷺ يقرؤها في فجر يوم الجمعة."},
+  {id:"d261130_10",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿ص ۚ وَالْقُرْآنِ ذِي الذِّكْرِ﴾؟",a:"سورة ص",n:"وفيها قصة داود وسليمان عليهما السلام."},
+  {id:"d261130_11",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿حم * عسق﴾؟",a:"سورة الشورى",n:"وسُمّيت بذلك لذكر الشورى في صفات المؤمنين."},
+  {id:"d261130_12",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿حم * وَالْكِتَابِ الْمُبِينِ * إِنَّا أَنزَلْنَاهُ فِي لَيْلَةٍ مُّبَارَكَةٍ﴾؟",a:"سورة الدخان",n:"والليلة المباركة هي ليلة القدر."},
+  {id:"d261130_13",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الَّذِينَ كَفَرُوا وَصَدُّوا عَن سَبِيلِ اللَّهِ أَضَلَّ أَعْمَالَهُمْ﴾؟",a:"سورة محمد",n:"وتُسمّى أيضاً سورة القتال."},
+  {id:"d261130_14",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لَا تَتَّخِذُوا عَدُوِّي وَعَدُوَّكُمْ أَوْلِيَاءَ﴾؟",a:"سورة الممتحنة",n:"وهي في الجزء الثامن والعشرين."},
+  {id:"d261130_15",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿يَا أَيُّهَا النَّبِيُّ إِذَا طَلَّقْتُمُ النِّسَاءَ﴾؟",a:"سورة الطلاق",n:"وفيها ﴿وَمَن يَتَّقِ اللَّهَ يَجْعَل لَّهُ مَخْرَجًا﴾."},
+  {id:"d261130_16",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿هَلْ أَتَىٰ عَلَى الْإِنسَانِ حِينٌ مِّنَ الدَّهْرِ﴾؟",a:"سورة الإنسان",n:"وتُسمّى أيضاً سورة الدهر."},
+  {id:"d261130_17",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿يُسَبِّحُ لِلَّهِ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۖ لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ﴾؟",a:"سورة التغابن",n:"ويوم التغابن من أسماء يوم القيامة."},
+  {id:"d261130_18",src:"جديد",c:"quran",q:"ما السورة التي ذُكر فيها إجلاء بني النضير من المدينة؟",a:"سورة الحشر",n:"وفي آخرها عدد من أسماء الله الحسنى."},
+  {id:"d261130_19",src:"جديد",c:"nabi",q:"إلى أي بلد كانت أول هجرة للمسلمين؟",a:"الحبشة",n:"هاجروا إليها فراراً بدينهم من أذى قريش."},
+  {id:"d261130_20",src:"جديد",c:"nabi",q:"ما لقب ملك الحبشة الذي آوى المسلمين المهاجرين؟",a:"النجاشي",n:"وصلّى عليه النبي ﷺ صلاة الغائب لما مات."},
+  {id:"d261130_21",src:"جديد",c:"nabi",q:"على أي جبل صعد النبي ﷺ ونادى قريشاً لما أُمر بالجهر بالدعوة؟",a:"جبل الصفا",n:"وقال لهم: أرأيتكم لو أخبرتكم أن خيلاً بالوادي..."},
+  {id:"d261130_22",src:"جديد",c:"nabi",q:"كم كان عدد المسلمين في غزوة بدر تقريباً؟",a:"نحو ٣١٣ رجلاً",n:"وكان المشركون قرابة ألف."},
+  {id:"d261130_23",src:"جديد",c:"nabi",q:"ما اسم الجبل الصغير الذي وقف عليه الرماة في غزوة أحد؟",a:"جبل عينين",n:"ويُعرف اليوم بجبل الرماة."},
+  {id:"d261130_24",src:"جديد",c:"nabi",q:"ما اسم سيف النبي ﷺ الذي غنمه يوم بدر؟",a:"ذو الفقار",n:"وصار بعد ذلك لعلي بن أبي طالب رضي الله عنه."},
+  {id:"d261130_25",src:"جديد",c:"fiqh",q:"ما نصاب زكاة الفضة؟",a:"مئتا درهم (نحو ٥٩٥ غراماً)",n:"وفيها ربع العشر إذا حال عليها الحول."},
+  {id:"d261130_26",src:"جديد",c:"fiqh",q:"بماذا يُرد على العاطس إذا قال: الحمد لله؟",a:"يرحمك الله",n:"ثم يقول العاطس: يهديكم الله ويصلح بالكم."},
+  {id:"d261130_27",src:"جديد",c:"fiqh",q:"بأي رِجل يُستحب دخول المسجد؟",a:"الرجل اليمنى",n:"ويخرج منه بالرجل اليسرى."},
+  {id:"d261130_28",src:"جديد",c:"fiqh",q:"ما ميقات أهل المدينة المنورة للحج والعمرة؟",a:"ذو الحليفة",n:"ويُعرف اليوم بأبيار علي."},
+  {id:"d261130_29",src:"جديد",c:"fiqh",q:"ما ميقات أهل نجد؟",a:"قرن المنازل",n:"ويُعرف اليوم بالسيل الكبير."},
+  {id:"d261130_30",src:"جديد",c:"fiqh",q:"ما ميقات أهل الشام ومصر؟",a:"الجحفة",n:"ويُحرم الناس اليوم من رابغ المحاذية لها."},
+  {id:"d261130_31",src:"جديد",c:"fiqh",q:"ما ميقات أهل اليمن؟",a:"يلملم",n:"ويُعرف اليوم بالسعدية."},
+  {id:"d261130_32",src:"جديد",c:"fiqh",q:"كم تكبيرة في الركعة الثانية من صلاة العيد بعد تكبيرة القيام؟",a:"خمس تكبيرات",n:"وفي الركعة الأولى سبع تكبيرات."},
+  {id:"d261130_33",src:"جديد",c:"fiqh",q:"ما اسم الطواف الذي يؤديه الحاج أول ما يصل مكة؟",a:"طواف القدوم",n:"وهو سنة للمفرد والقارن."},
+  {id:"d261130_34",src:"جديد",c:"anbiya",q:"ما اسم زوجة إبراهيم عليه السلام أم إسحاق؟",a:"سارة",n:"وبشّرتها الملائكة بإسحاق ومن ورائه يعقوب."},
+  {id:"d261130_35",src:"جديد",c:"anbiya",q:"كم لبث يوسف عليه السلام في السجن كما ذكر القرآن؟",a:"بضع سنين",n:"﴿فَلَبِثَ فِي السِّجْنِ بِضْعَ سِنِينَ﴾."},
+  {id:"d261130_36",src:"جديد",c:"anbiya",q:"إلى أي قوم أُرسل شعيب عليه السلام؟",a:"مدين",n:"وكانوا يُنقصون المكيال والميزان."},
+  {id:"d261130_37",src:"جديد",c:"anbiya",q:"إلى أي مدينة أُرسل يونس عليه السلام؟",a:"نينوى",n:"وهي قرب الموصل في العراق اليوم."},
+  {id:"d261130_38",src:"جديد",c:"sahaba",q:"من أول خليفة في الدولة الأموية؟",a:"معاوية بن أبي سفيان رضي الله عنه",n:"وكان من كتّاب الوحي."},
+  {id:"d261130_39",src:"جديد",c:"ghayb",q:"كم عدد الذين يحملون عرش الرحمن يوم القيامة كما في سورة الحاقة؟",a:"ثمانية",n:"﴿وَيَحْمِلُ عَرْشَ رَبِّكَ فَوْقَهُمْ يَوْمَئِذٍ ثَمَانِيَةٌ﴾."},
+  {id:"d261130_40",src:"جديد",c:"ghayb",q:"ما الذي يكون مزاج كأس الأبرار في الجنة كما في سورة الإنسان؟",a:"الكافور",n:"﴿إِنَّ الْأَبْرَارَ يَشْرَبُونَ مِن كَأْسٍ كَانَ مِزَاجُهَا كَافُورًا﴾."},
+  {id:"d261201_01",src:"جديد",c:"nabi",q:"ما اسم المرأة التي أرضعت النبي ﷺ أياماً قبل حليمة السعدية، وكانت مولاة لأبي لهب؟",a:"ثويبة",n:"وأرضعت معه عمه حمزة رضي الله عنه."},
+  {id:"d261201_02",src:"جديد",c:"sahaba",q:"من الصحابي الذي قتل مسيلمة الكذاب يوم اليمامة بحربته؟",a:"وحشي بن حرب رضي الله عنه",n:"وكان قد أسلم بعد فتح مكة."},
+  {id:"d261201_03",src:"جديد",c:"sahaba",q:"من الصحابي الذي قال عنه النبي ﷺ: «خير فرساننا اليوم»، يوم غزوة ذي قَرَد؟",a:"أبو قتادة الأنصاري رضي الله عنه",n:"والحديث في صحيح مسلم."},
+  {id:"d261201_04",src:"جديد",c:"sahaba",q:"من أم المؤمنين ابنة أبي سفيان، وهاجرت إلى الحبشة؟",a:"أم حبيبة رملة بنت أبي سفيان رضي الله عنها",n:"وعقد النبي ﷺ عليها وهي في الحبشة."},
+  {id:"d261201_05",src:"جديد",c:"sahaba",q:"من أم المؤمنين ابنة عمر بن الخطاب؟",a:"حفصة بنت عمر رضي الله عنهما",n:"وكانت عندها صحف القرآن التي جمعها أبو بكر."},
+  {id:"d261201_06",src:"جديد",c:"sahaba",q:"من أم المؤمنين التي هاجرت إلى الحبشة مع زوجها أبي سلمة، ثم تزوجها النبي ﷺ بعد وفاته؟",a:"أم سلمة هند بنت أبي أمية رضي الله عنها",n:"وأشارت على النبي ﷺ يوم الحديبية بالحلق."},
+  {id:"d261201_07",src:"جديد",c:"anbiya",q:"من الرجل من قوم موسى الذي بغى عليهم بكنوزه فخسف الله به وبداره الأرض؟",a:"قارون",n:"وقصته في سورة القصص."},
+  {id:"d261201_08",src:"جديد",c:"anbiya",q:"من الذي أمره فرعون أن يبني له صرحاً ليطّلع إلى إله موسى؟",a:"هامان",n:"﴿يَا هَامَانُ ابْنِ لِي صَرْحًا﴾."},
+  {id:"d261201_09",src:"جديد",c:"anbiya",q:"من العبد الصالح الذي رحل إليه موسى عليه السلام في سورة الكهف؟",a:"الخضر عليه السلام",n:"وجاء اسمه في صحيح البخاري."},
+  {id:"d261201_10",src:"جديد",c:"fiqh",q:"ما أقل عدد من الإبل تجب فيه الزكاة؟",a:"خمس من الإبل",n:"وفيها شاة واحدة."},
+  {id:"d261201_11",src:"جديد",c:"fiqh",q:"ما اسم المكوث في المسجد بنية العبادة، ويكثر في العشر الأواخر من رمضان؟",a:"الاعتكاف",n:"وكان النبي ﷺ يعتكف العشر الأواخر."},
+  {id:"d261201_12",src:"جديد",c:"fiqh",q:"ما اسم قول المحرم «لبيك اللهم لبيك»؟",a:"التلبية",n:"ويبدأ بها من الميقات."},
+  {id:"d261201_13",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿الر ۚ كِتَابٌ أَنزَلْنَاهُ إِلَيْكَ لِتُخْرِجَ النَّاسَ مِنَ الظُّلُمَاتِ إِلَى النُّورِ﴾؟",a:"سورة إبراهيم",n:"وسُمّيت باسم خليل الرحمن عليه السلام."},
+  {id:"d261201_14",src:"جديد",c:"quran",q:"ما السورة التي جاء فيها ﴿وَالشُّعَرَاءُ يَتَّبِعُهُمُ الْغَاوُونَ﴾ وسُمّيت بهذا الاسم؟",a:"سورة الشعراء",n:"وهي من أطول السور عدداً في الآيات بعد البقرة."},
+  {id:"d261201_15",src:"جديد",c:"quran",q:"ما السورة التي فيها ﴿قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنفُسِهِمْ لَا تَقْنَطُوا مِن رَّحْمَةِ اللَّهِ﴾؟",a:"سورة الزمر",n:"وهي من أرجى آيات القرآن."},
+  {id:"d261201_16",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿حم * تَنزِيلٌ مِّنَ الرَّحْمَٰنِ الرَّحِيمِ * كِتَابٌ فُصِّلَتْ آيَاتُهُ﴾؟",a:"سورة فصلت",n:"وتسمى أيضاً سورة حم السجدة."},
+  {id:"d261201_17",src:"جديد",c:"quran",q:"ما السورة التي تبدأ بـ﴿حم * وَالْكِتَابِ الْمُبِينِ * إِنَّا جَعَلْنَاهُ قُرْآنًا عَرَبِيًّا﴾؟",a:"سورة الزخرف",n:"والزخرف هو الذهب والزينة."},
+  {id:"d261201_18",src:"جديد",c:"quran",q:"ما السورة التي فيها ﴿وَتَرَىٰ كُلَّ أُمَّةٍ جَاثِيَةً﴾ وسُمّيت بذلك؟",a:"سورة الجاثية",n:"أي باركة على الركب من هول يوم القيامة."},
+  {id:"d261201_19",src:"جديد",c:"quran",q:"ما السورة التي سُمّيت بمساكن قوم عاد: ﴿وَاذْكُرْ أَخَا عَادٍ إِذْ أَنذَرَ قَوْمَهُ بِالْأَحْقَافِ﴾؟",a:"سورة الأحقاف",n:"والأحقاف هي الرمال المستطيلة."},
+  {id:"d261201_20",src:"جديد",c:"quran",q:"ما السورة التي فيها ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ﴾؟",a:"سورة الصف",n:"وفيها ﴿إِنَّ اللَّهَ يُحِبُّ الَّذِينَ يُقَاتِلُونَ فِي سَبِيلِهِ صَفًّا﴾."},
+  {id:"d261201_21",src:"جديد",c:"sahaba",q:"من الصحابي الذي حمل كتاب النبي ﷺ إلى المقوقس عظيم مصر؟",a:"حاطب بن أبي بلتعة رضي الله عنه",n:"وكان من أهل بدر."},
+  {id:"d261201_22",src:"جديد",c:"sahaba",q:"من الصحابي الذي بعثه النبي ﷺ بكتابه إلى النجاشي ملك الحبشة؟",a:"عمرو بن أمية الضمري رضي الله عنه",n:"وكان من رسل النبي ﷺ إلى الملوك."},
+  {id:"d261201_23",src:"جديد",c:"fiqh",q:"ما ميقات أهل العراق ومن جاء من جهة المشرق؟",a:"ذات عِرق",n:"ووقّته النبي ﷺ لأهل العراق كما في صحيح مسلم."},
+  {id:"d261201_24",src:"جديد",c:"nabi",q:"ما الغزوة التي كانت بعد الخندق مباشرة، وحاصر فيها المسلمون يهوداً نقضوا العهد؟",a:"غزوة بني قريظة",n:"وكانت في السنة الخامسة للهجرة."},
+  {id:"d261201_25",src:"جديد",c:"nabi",q:"في أي مكان صلّى النبي ﷺ أول جمعة بعد هجرته إلى المدينة؟",a:"في بني سالم بن عوف",n:"وبُني في مكانه مسجد يسمى مسجد الجمعة."},
+  {id:"d261202_01",src:"جديد",c:"sahaba",q:"من الصحابية اللي لُقّبت بـ«ذات النطاقين»؟",a:"أسماء بنت أبي بكر",n:"لأنها شقّت نطاقها نصفين تحمل فيه الزاد للنبي ﷺ وأبيها في الهجرة."},
+  {id:"d261202_02",src:"جديد",c:"sahaba",q:"من الصحابي اللي أشار بحفر الخندق في غزوة الأحزاب؟",a:"سلمان الفارسي",n:"وكانت فكرة جديدة على العرب وقتها."},
+  {id:"d261202_03",src:"جديد",c:"sahaba",q:"من الصحابي اللي جمع القرآن في عهد أبي بكر وكان من كتّاب الوحي؟",a:"زيد بن ثابت",n:"وكلّفه أبو بكر بجمعه بعد استشهاد كثير من القرّاء في اليمامة."},
+  {id:"d261202_04",src:"جديد",c:"sahaba",q:"من الصحابي اللي قال عنه النبي ﷺ: «لكل أمة أمين، وأمين هذه الأمة…»؟",a:"أبو عبيدة بن الجراح",n:"وهو أحد العشرة المبشّرين بالجنة."},
+  {id:"d261202_05",src:"جديد",c:"sahaba",q:"من الصحابي سيّد الأوس اللي اهتزّ لموته عرش الرحمن؟",a:"سعد بن معاذ",n:"أصيب بسهم في غزوة الخندق."},
+  {id:"d261202_07",src:"جديد",c:"sahaba",q:"من الصحابي اللي قال عنه النبي ﷺ: «إن لكل نبي حوارياً، وحواريّ…»؟",a:"الزبير بن العوام",n:"ابن عمة النبي ﷺ صفية."},
+  {id:"d261202_08",src:"جديد",c:"sahaba",q:"من الصحابي الملقّب «حبر الأمة» و«ترجمان القرآن»؟",a:"عبد الله بن عباس",n:"ودعا له النبي ﷺ: «اللهم فقّهه في الدين وعلّمه التأويل»."},
+  {id:"d261202_09",src:"جديد",c:"sahaba",q:"من الصحابي قائد المسلمين في معركة القادسية؟",a:"سعد بن أبي وقاص",n:"وكان أول من رمى بسهم في سبيل الله."},
+  {id:"d261202_10",src:"جديد",c:"sahaba",q:"من الصحابي اللي فتح مصر في عهد عمر بن الخطاب؟",a:"عمرو بن العاص",n:"وبنى فيها جامعه المعروف في الفسطاط."},
+  {id:"d261202_11",src:"جديد",c:"sahaba",q:"من الصحابي اللي بعثه النبي ﷺ إلى اليمن معلّماً وقاضياً؟",a:"معاذ بن جبل",n:"وقال عنه ﷺ: «أعلمهم بالحلال والحرام معاذ»."},
+  {id:"d261202_12",src:"جديد",c:"sahaba",q:"من أول سفير في الإسلام أرسله النبي ﷺ يعلّم أهل المدينة قبل الهجرة؟",a:"مصعب بن عمير",n:"واستشهد يوم أحد وهو يحمل اللواء."},
+  {id:"d261202_13",src:"جديد",c:"sahaba",q:"من الصحابي اللي قال له النبي ﷺ: «لقد أوتيت مزماراً من مزامير آل داود»؟",a:"أبو موسى الأشعري",n:"لحُسن صوته بالقرآن."},
+  {id:"d261202_14",src:"جديد",c:"sahaba",q:"من الصحابي الملقّب «ذو الشهادتين»؟",a:"خزيمة بن ثابت",n:"لأن النبي ﷺ جعل شهادته بشهادة رجلين."},
+  {id:"d261202_15",src:"جديد",c:"sahaba",q:"من الصحابي اللي كان شاعر النبي ﷺ ويدافع عنه بشعره؟",a:"حسان بن ثابت",n:"وقال له النبي ﷺ: «اهجهم وروح القدس معك»."},
+  {id:"d261202_17",src:"جديد",c:"fiqh",q:"كم عدد التكبيرات في صلاة الجنازة؟",a:"4 تكبيرات",n:"وما فيها ركوع ولا سجود."},
+  {id:"d261202_19",src:"جديد",c:"sahaba",q:"من الصحابي اللي رأى الأذان في المنام فأقرّه النبي ﷺ؟",a:"عبد الله بن زيد",n:"فعلّمه بلالاً لأنه أندى صوتاً."},
+  {id:"d261202_20",src:"جديد",c:"sahaba",q:"من الصحابية اللي كانت تداوي الجرحى ولها خيمة في المسجد النبوي؟",a:"رفيدة الأسلمية",n:"وتُعدّ من أوائل الممرضات في الإسلام."},
+  {id:"d261202_21",src:"جديد",c:"sahaba",q:"من الصحابية اللي دافعت عن النبي ﷺ بسيفها يوم أحد؟",a:"نسيبة بنت كعب",n:"وتُكنّى أم عمارة."},
+  {id:"d261202_22",src:"جديد",c:"sahaba",q:"من أول من جهر بالقرآن في مكة عند الكعبة؟",a:"عبد الله بن مسعود",n:"فقرأ سورة الرحمن وضربه المشركون."},
+  {id:"d261202_23",src:"جديد",c:"sahaba",q:"من الصحابي اللي غسّلته الملائكة بعد استشهاده يوم أحد؟",a:"حنظلة بن أبي عامر",n:"ويُلقّب «غسيل الملائكة»."},
+  {id:"d261202_24",src:"جديد",c:"sahaba",q:"من الصحابي اللي كان أول أمراء جيش مؤتة؟",a:"زيد بن حارثة",n:"ثم جعفر ثم عبد الله بن رواحة رضي الله عنهم."},
+  {id:"d261202_25",src:"جديد",c:"sahaba",q:"من الصحابي الملقّب «ذو الجناحين» بعد استشهاده في مؤتة؟",a:"جعفر بن أبي طالب",n:"ويُقال له جعفر الطيّار."},
+  {id:"d261202_26",src:"جديد",c:"sahaba",q:"ما اسم الصحابي أبي ذر الغفاري؟",a:"جندب بن جنادة",n:"وكان من السابقين إلى الإسلام."},
+  {id:"d261202_27",src:"جديد",c:"sahaba",q:"من الصحابي اللي أُسر في مكة وقال قبل قتله: «ولستُ أبالي حين أُقتل مسلماً»؟",a:"خبيب بن عدي",n:"وهو أول من سنّ صلاة ركعتين عند القتل."},
+  {id:"d261202_28",src:"جديد",c:"nabi",q:"كم سنة دعا النبي ﷺ في مكة قبل الهجرة؟",a:"13 سنة",n:"ثم عشر سنوات في المدينة."},
+  {id:"d261202_29",src:"جديد",c:"nabi",q:"ما اسم الحجة الوحيدة اللي حجّها النبي ﷺ؟",a:"حجة الوداع",n:"سنة 10 هـ، وخطب فيها خطبته المشهورة."},
+  {id:"d261202_30",src:"جديد",c:"ghayb",q:"ما اسم الشجرة اللي تخرج في أصل الجحيم؟",a:"الزقوم",n:"«إِنَّ شَجَرَتَ الزَّقُّومِ * طَعَامُ الْأَثِيمِ»."},
+  {id:"d261202_32",src:"جديد",c:"aqeeda",q:"ما اسم توحيد الله بأفعاله سبحانه كالخلق والرزق والتدبير؟",a:"توحيد الربوبية",n:"وهو أحد أقسام التوحيد الثلاثة."},
+  {id:"d261202_33",src:"جديد",c:"aqeeda",q:"ما اسم توحيد الله بأفعال العباد كالصلاة والدعاء والذبح؟",a:"توحيد الألوهية",n:"وهو معنى «لا إله إلا الله»."},
+];
+
+/* ---------- storage (best effort) ---------- */
+const store = {
+  get(k,d){ try{ const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let custom = store.get('tq.custom', []);
+if(!Array.isArray(custom)) custom = [];
+const DEFAULTS = {names:['',''], secs:10, per:5, mode:'table', cats:Object.keys(CATS), sound:true, game:'duel', soloSecs:15, soloPer:10};
+let set = Object.assign({}, DEFAULTS, store.get('tq.settings', {}));
+set.cats = (set.cats||[]).filter(c=>CATS[c]);
+/* topics added after a player last saved settings start switched on */
+const known = set.knownCats || ['quran','nabi','anbiya','sahaba','ghayb','aqeeda'];
+Object.keys(CATS).forEach(k => { if(!known.includes(k) && !set.cats.includes(k)) set.cats.push(k); });
+set.knownCats = Object.keys(CATS);
+if(!set.cats.length) set.cats = Object.keys(CATS);
+const saveSet = () => store.set('tq.settings', set);
+
+let screen = 'home', G = null, bankMsg = '', delArm = null;
+
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const name = i => (set.names[i]||'').trim() || (i ? 'اللاعب الثاني' : 'اللاعب الأول');
+const allQ = () => BUILTIN.concat(custom);
+/* ذاكرة الجهاز: الأسئلة اللي انلعبت على هالجهاز ما تطلع إلا بعد ما تخلص الجديدة */
+let seenQ = new Set(store.get('tq.seen', []));
+const markSeen = q => { if(q && !seenQ.has(q.id)){ seenQ.add(q.id); store.set('tq.seen', [...seenQ]); } return q; };
+const freshFirst = a => shuffle(a.filter(q=>!seenQ.has(q.id))).concat(shuffle(a.filter(q=>seenQ.has(q.id))));
+const freshCount = () => pool().filter(q=>!seenQ.has(q.id)).length;
+const pool = () => allQ().filter(q => set.cats.includes(q.c));
+const maxPer = () => Math.floor(pool().length / 2);
+const perEff = () => set.per === 'all' ? maxPer() : Math.min(set.per, maxPer());
+const shuffle = a => { a = a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+const SEAL = `<svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="16" y="16" width="32" height="32"/><rect x="16" y="16" width="32" height="32" transform="rotate(45 32 32)"/><circle cx="32" cy="32" r="7"/></svg>`;
+
+/* ---------- sound ---------- */
+let ac = null;
+function audio(){
+  if(!set.sound) return null;
+  try{ ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if(ac.state==='suspended') ac.resume(); }catch(e){ return null; }
+  return ac;
+}
+function tone(f, d, v=.12, type='sine', when=0){
+  const a = audio(); if(!a) return;
+  const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + when;
+  o.type = type; o.frequency.value = f;
+  g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t+.01); g.gain.exponentialRampToValueAtTime(.0001, t+d);
+  o.connect(g).connect(a.destination); o.start(t); o.stop(t+d+.05);
+}
+const sfx = {
+  tick: () => tone(520,.05,.04,'triangle'),
+  hurry: () => tone(880,.09,.09,'square'),
+  start: () => { tone(392,.12,.1); tone(587,.18,.1,'sine',.1); },
+  ok: () => { tone(660,.15); tone(880,.2,.12,'sine',.12); tone(1320,.3,.09,'sine',.24); },
+  bad: () => { tone(220,.25,.1,'sawtooth'); tone(155,.35,.09,'sawtooth',.18); },
+  win: () => [523,659,784,1046].forEach((f,i)=>tone(f,.4,.11,'triangle',i*.15))
+};
+
+let wake = null;
+async function keepAwake(){ try{ if('wakeLock' in navigator) wake = await navigator.wakeLock.request('screen'); }catch(e){} }
+function releaseAwake(){ try{ wake && wake.release(); }catch(e){} wake = null; }
+
+/* ---------- game logic ---------- */
+function newGame(){
+  const N = perEff(); if(N < 1) return;
+  G = { N, secs:set.secs, deck:freshFirst(pool()), ptr:0, asker:0, phase:'ask', scores:[0,0], answered:[0,0], times:[0,0], log:[], cur:null, deadline:0, t0:0, result:null, quitArm:false };
+  G.cur = draw();
+  screen = 'play'; keepAwake(); render();
+}
+function draw(){
+  if(G.ptr >= G.deck.length){ G.deck = freshFirst(pool()); G.ptr = 0; }
+  return markSeen(G.deck[G.ptr++]);
+}
+function startTimer(){
+  if(G.phase !== 'ask') return;
+  G.phase = 'answer'; G.t0 = performance.now(); G.deadline = G.t0 + G.secs*1000; lastSec = null;
+  sfx.start(); render(); raf = requestAnimationFrame(tick);
+}
+let raf = 0, lastSec = null;
+function tick(){
+  if(!G || G.phase !== 'answer') return;
+  const left = Math.max(0, (G.deadline - performance.now())/1000), s = Math.ceil(left);
+  document.querySelectorAll('.tm-num').forEach(e => e.textContent = s);
+  document.querySelectorAll('.ring').forEach(e => { e.style.setProperty('--p', (left/G.secs).toFixed(4)); e.classList.toggle('hurry', left <= 3); });
+  if(s !== lastSec){ lastSec = s; if(s>0 && s<=3) sfx.hurry(); else if(s>0 && s<G.secs) sfx.tick(); }
+  if(left <= 0){ finish(false, 'timeout'); return; }
+  raf = requestAnimationFrame(tick);
+}
+function finish(correct, reason){
+  if(!G || G.phase !== 'answer') return;
+  cancelAnimationFrame(raf);
+  const r = 1 - G.asker, t = Math.min(G.secs, (performance.now() - G.t0)/1000);
+  G.phase = 'result'; G.result = {correct, reason, t};
+  G.answered[r]++; G.times[r] += t;
+  if(correct) G.scores[r]++;
+  G.log.push({q:G.cur, who:r, correct, reason});
+  correct ? sfx.ok() : sfx.bad();
+  render();
+}
+function next(){
+  if(G.answered[0] >= G.N && G.answered[1] >= G.N){ screen = 'end'; releaseAwake(); sfx.win(); render(); return; }
+  G.asker = 1 - G.asker; G.cur = draw(); G.phase = 'ask'; G.result = null; render();
+}
+function skip(){ if(G.phase==='ask'){ G.cur = draw(); render(); } }
+
+/* ---------- views ---------- */
+function segBtn(k, v, label, extra='', disabled=false){
+  return `<button data-act="set" data-k="${k}" data-v="${v}" aria-pressed="${String(set[k])===String(v)}" ${disabled?'disabled':''}>${label}${extra}</button>`;
+}
+function homeHTML(){
+  const P = pool().length, M = maxPer(), counts = {};
+  allQ().forEach(q => counts[q.c] = (counts[q.c]||0) + 1);
+  return `<main class="home">
+    <header class="hero">
+      <div class="seal">${SEAL}</div>
+      <h1>تحدي الأسئلة</h1>
+      <p class="lede">مواجهة بين اثنين في القرآن والسيرة والأنبياء والصحابة. كل واحد يسأل الثاني، والوقت قصير.</p>
+    </header>
+    <div class="seg gamesw" role="group" aria-label="نوع التحدي">${segBtn('game','duel','واحد ضد واحد','<small>اثنين يسألون بعض</small>')}${segBtn('game','solo','تحدي نفسي','<small>تكتب الجواب بنفسك</small>')}</div>
+    ${set.game==='solo' ? soloHomeHTML(counts) : `<section class="panel">
+      <div class="players">
+        <label class="pl p1c"><span class="dot"></span><input id="p1name" maxlength="18" placeholder="اسم اللاعب الأول" value="${esc(set.names[0])}" aria-label="اسم اللاعب الأول"></label>
+        <span class="vs">ضد</span>
+        <label class="pl p2c"><span class="dot"></span><input id="p2name" maxlength="18" placeholder="اسم اللاعب الثاني" value="${esc(set.names[1])}" aria-label="اسم اللاعب الثاني"></label>
+      </div>
+      <div class="field"><div class="flabel">وقت الإجابة</div>
+        <div class="seg">${[5,7,10,15].map(v=>segBtn('secs',v,v+' ثوانٍ'.replace('ثوانٍ', v>10?'ثانية':'ثوانٍ'))).join('')}</div></div>
+      <div class="field"><div class="flabel">عدد الأسئلة لكل لاعب</div>
+        <div class="seg">${[5,10,20].map(v=>segBtn('per',v,v,'',v>M)).join('')}${segBtn('per','all','الكل',`<small>${M} لكل لاعب</small>`)}</div></div>
+      <div class="field"><div class="flabel">طريقة اللعب</div>
+        <div class="seg">${segBtn('mode','table','وجهاً لوجه','<small>الجوال على الطاولة بينكم</small>')}${segBtn('mode','single','شاشة واحدة','<small>تلفزيون أو لابتوب</small>')}</div></div>
+      <div class="field"><div class="flabel">المواضيع</div>
+        <div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${set.cats.includes(k)}">${v}<b>${counts[k]||0}</b></button>`).join('')}</div></div>
+      <button class="cta" data-act="start" ${M<1?'disabled':''}>ابدأ التحدي</button>
+      <p class="hint">${P} سؤال في المواضيع المختارة · ${freshCount()} منها ما انلعبت على هالجهاز${M<1?' · اختر مواضيع أكثر':''}</p>
+    </section>
+    <section class="how">
+      <h2>طريقة اللعب</h2>
+      <ol>
+        <li>حطّوا الجوال على الطاولة بينكم، وكل واحد يقابل نصّه من الشاشة.</li>
+        <li>صاحب الدور يقرأ السؤال بصوت عالٍ ثم يضغط «ابدأ العدّ». يقدر يتأكد من الجواب بالضغط المطوّل.</li>
+        <li>الثاني يجاوب قبل ما يخلص الوقت، والسائل يحكم: صح أو خطأ.</li>
+        <li>بعدها ينقلب الدور. اللي يجاوب صح أكثر يفوز.</li>
+      </ol>
+    </section>`}
+    <section class="how" hidden>
+    </section>
+    <div class="foot">
+      <button class="link" data-act="bank">بنك الأسئلة · ${allQ().length} سؤال</button>
+      <button class="muted-btn" data-act="sound">الصوت: ${set.sound?'يعمل':'مكتوم'}</button>
+    </div>
+  </main>`;
+}
+
+function headHTML(p){
+  const o = 1-p, role = p===G.asker ? 'يسأل' : 'يجاوب';
+  return `<div class="hh"><div class="who"><span class="dot"></span><b>${esc(name(p))}</b><span class="role">${role}</span></div>
+    <div class="sc"><span class="mine">${G.scores[p]}</span><small>${esc(name(o))}: ${G.scores[o]}</small></div></div>`;
+}
+function resultHTML(p){
+  const r = 1-G.asker, q = G.cur, ok = G.result.correct, last = G.answered[0]>=G.N && G.answered[1]>=G.N;
+  let v;
+  if(ok) v = (p===r) ? 'أحسنت! +١' : `${esc(name(r))} جاوب صح`;
+  else v = G.result.reason==='timeout' ? 'انتهى الوقت' : (p===r ? 'إجابة خاطئة' : `${esc(name(r))} ما عرف`);
+  return `<div class="bd center res ${ok?'good':'badr'}">
+    <p class="verdict">${v}</p>
+    <div class="ans"><span class="lbl">الجواب</span>${esc(q.a)}</div>
+    ${q.n?`<p class="note">${esc(q.n)}</p>`:''}
+    <button class="btn pri" data-act="next">${last?'النتيجة':'التالي'}</button>
+  </div>`;
+}
+function halfHTML(p){
+  const o = 1-p, q = G.cur, asker = p===G.asker;
+  let body = '';
+  if(G.phase==='result') body = resultHTML(p);
+  else if(G.phase==='ask'){
+    body = asker
+      ? `<div class="bd">
+          <p class="eyebrow">اقرأ السؤال على ${esc(name(o))}</p>
+          <span class="cat">${CATS[q.c]||''}</span>
+          <h2 class="q">${esc(q.q)}</h2>
+          <div class="peek" data-peek><span class="peek-l">اضغط مطوّلاً لترى الجواب</span><span class="peek-a">${esc(q.a)}</span></div>
+          <div class="acts"><button class="btn pri" data-act="go">ابدأ العدّ · ${G.secs} ث</button><button class="btn ghost" data-act="skip">سؤال آخر</button></div>
+        </div>`
+      : `<div class="bd center"><div class="waitseal">${SEAL}</div><p class="big">${esc(name(o))} بيسألك</p><p class="sub">ركّز.. عندك ${G.secs} ثوانٍ بس</p></div>`;
+  } else {
+    body = asker
+      ? `<div class="bd">
+          <span class="timer-sm"><span class="tm-num">${G.secs}</span> ث</span>
+          <h2 class="q sm">${esc(q.q)}</h2>
+          <div class="ans"><span class="lbl">الجواب الصحيح</span>${esc(q.a)}</div>
+          <div class="judge"><button class="btn ok" data-act="right">صح</button><button class="btn bad" data-act="wrong">خطأ</button></div>
+        </div>`
+      : `<div class="bd center"><div class="ring"><span class="tm-num">${G.secs}</span></div><h2 class="q">${esc(q.q)}</h2></div>`;
+  }
+  return headHTML(p) + body;
+}
+function pipsHTML(){
+  const total = G.N*2, done = G.log.length;
+  let h = '';
+  for(let i=0;i<total;i++){
+    const l = G.log[i];
+    h += `<span class="pip ${l ? (l.correct?'ok':'bad') : (i===done && G.phase!=='result' ? 'now':'')}"></span>`;
+  }
+  return h;
+}
+function singleHTML(){
+  const a = G.asker, r = 1-a, q = G.cur;
+  let body;
+  if(G.phase==='result') body = resultHTML(r);
+  else if(G.phase==='ask') body = `<div class="bd center ${a?'p2c':'p1c'}">
+      <p class="eyebrow">${esc(name(a))} يسأل ${esc(name(r))}</p>
+      <span class="cat">${CATS[q.c]||''}</span>
+      <h2 class="q">${esc(q.q)}</h2>
+      <div class="acts" style="width:100%;max-width:440px"><button class="btn pri" data-act="go">ابدأ العدّ · ${G.secs} ث</button><button class="btn ghost" data-act="skip">سؤال آخر</button></div>
+    </div>`;
+  else body = `<div class="bd center ${r?'p2c':'p1c'}">
+      <div class="ring"><span class="tm-num">${G.secs}</span></div>
+      <h2 class="q">${esc(q.q)}</h2>
+      <p class="eyebrow">${esc(name(a))} يحكم على الإجابة</p>
+      <div class="judge" style="width:100%;max-width:440px"><button class="btn ok" data-act="right">صح</button><button class="btn bad" data-act="wrong">خطأ</button></div>
+    </div>`;
+  return `<div class="board">
+      <div class="bp p1c"><b><span class="dot"></span> ${esc(name(0))}</b><span class="n">${G.scores[0]}</span></div>
+      <button class="quit ${G.quitArm?'armed':''}" data-act="quit">${G.quitArm?'تأكيد الخروج':'خروج'}</button>
+      <div class="bp p2c"><b>${esc(name(1))} <span class="dot"></span></b><span class="n">${G.scores[1]}</span></div>
+    </div>
+    <div class="pips" style="flex:none;padding-top:10px">${pipsHTML()}</div>
+    <div class="${r?'p2c':'p1c'}" style="flex:1;min-height:0;display:flex;flex-direction:column">${body}</div>`;
+}
+function playHTML(){
+  if(set.mode==='single') return `<div class="single">${singleHTML()}</div>`;
+  return `<div class="table">
+    <section class="half flip p2c">${halfHTML(1)}</section>
+    <div class="mid"><div class="pips">${pipsHTML()}</div><button class="quit ${G.quitArm?'armed':''}" data-act="quit">${G.quitArm?'تأكيد الخروج':'خروج'}</button></div>
+    <section class="half p1c">${halfHTML(0)}</section>
+  </div>`;
+}
+function endHTML(){
+  const [a,b] = G.scores, w = a===b ? (G.times[0]===G.times[1] ? -1 : (G.times[0]<G.times[1]?0:1)) : (a>b?0:1);
+  const tieOnScore = a===b;
+  const crown = w<0 ? 'تعادل!' : `الفائز: ${esc(name(w))}`;
+  const sub = tieOnScore && w>=0 ? `<p class="sub">تعادل في النقاط، والفوز للأسرع في الإجابة</p>` : '';
+  const missed = G.log.filter(l=>!l.correct);
+  const card = i => `<div class="fp ${i?'p2c':'p1c'} ${w===i?'win':''}"><b>${esc(name(i))}</b><span class="n">${G.scores[i]}</span><small>من ${G.N} · متوسط ${(G.times[i]/Math.max(1,G.answered[i])).toFixed(1)} ث</small></div>`;
+  return `<main class="end">
+    <div class="seal" style="width:56px;height:56px;margin:0 auto;color:var(--brass)">${SEAL}</div>
+    <h1 class="crown">${crown}</h1>${sub}
+    <div class="final">${card(0)}${card(1)}</div>
+    ${missed.length?`<section class="review"><h2>أسئلة تستاهل المراجعة</h2>${missed.map(l=>`<div class="rv"><p class="rq">${esc(l.q.q)}</p><p class="ra">${esc(l.q.a)}</p><p class="rw">${esc(name(l.who))} · ${l.reason==='timeout'?'انتهى الوقت':'إجابة خاطئة'}</p></div>`).join('')}</section>`:`<p class="sub">ما فيه ولا خطأ. ما شاء الله!</p>`}
+    <div class="endacts"><button class="btn" data-act="start">جولة جديدة</button><button class="btn ghost" data-act="home">الرئيسية</button></div>
+  </main>`;
+}
+function bankHTML(){
+  const groups = Object.keys(CATS).map(k => ({k, items: allQ().filter(q=>q.c===k)})).filter(g=>g.items.length);
+  const opts = Object.entries(CATS).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  return `<main class="bank">
+    <div class="topbar"><button class="link" data-act="home">→ رجوع</button><span class="sub">${allQ().length} سؤال · ${custom.length} من إضافتك</span></div>
+    <h2>بنك الأسئلة</h2>
+    <details class="box" ${custom.length?'':'open'}>
+      <summary>أضف سؤالاً</summary>
+      <form class="form" id="addForm">
+        <label>السؤال<input id="bq" required maxlength="200"></label>
+        <label>الجواب<input id="ba" required maxlength="200"></label>
+        <div class="row2">
+          <label>الموضوع<select id="bc">${opts}</select></label>
+          <label>توضيح أو دليل (اختياري)<input id="bn" maxlength="300"></label>
+        </div>
+        <button class="small-btn" type="submit">إضافة</button>
+      </form>
+    </details>
+    <details class="box">
+      <summary>إضافة عدة أسئلة دفعة واحدة</summary>
+      <form class="form" id="impForm">
+        <p class="fmt">كل سؤال في سطر: <code>السؤال | الجواب | توضيح</code> (التوضيح اختياري)</p>
+        <label>الأسئلة<textarea id="bimp" placeholder="من هو أول من أسلم من الرجال؟ | أبو بكر الصديق"></textarea></label>
+        <label>الموضوع<select id="bic">${opts}</select></label>
+        <button class="small-btn" type="submit">إضافة الكل</button>
+      </form>
+    </details>
+    ${custom.length?`<button class="link" data-act="copy" style="align-self:flex-start">نسخ أسئلتي كنص</button>`:''}
+    <p class="msg" id="bmsg">${esc(bankMsg)}</p>
+    ${groups.map(g=>`<section class="grp"><h3>${CATS[g.k]} · ${g.items.length}</h3>${g.items.map(q=>`<div class="qi"><span class="qq">${esc(q.q)}</span><span class="src">${HARD.has(q.id)?'صعب · ':''}${q.src?(typeof q.src==='number'?'مقطع '+q.src:q.src):'إضافتك'}</span><span class="qa">${esc(q.a)}</span>${q.src?'':`<button class="del" data-act="del" data-v="${q.id}">${delArm===q.id?'تأكيد الحذف':'حذف'}</button>`}</div>`).join('')}</section>`).join('')}
+  </main>`;
+}
+
+function render(){
+  const app = $('#app');
+  app.className = 'scr-' + screen;
+  if(screen==='solo'){ app.innerHTML = soloShellHTML(); soloShow(); return; }
+  app.innerHTML = screen==='home' ? homeHTML() : screen==='play' ? playHTML() : screen==='end' ? endHTML() : screen==='soloEnd' ? soloEndHTML() : bankHTML();
+  if(screen==='play' && G.phase==='answer'){ cancelAnimationFrame(raf); raf = requestAnimationFrame(tick); }
+}
+
+/* ---------- answer matching (close spellings count) ---------- */
+const KEYS = {
+  n101:["114", "مئه واربع عشره", "مية واربعطعش"],
+  n102:["البقره"],
+  n103:["الكوثر"],
+  n104:["التوبه", "براءه", "براءة"],
+  n105:["النمل"],
+  n106:["الاخلاص", "قل هو الله احد"],
+  n107:["مريم"],
+  n108:["الكرسي", "اية الكرسي", "الله لا اله الا هو الحي القيوم"],
+  n109:["الدين", "اية الدين", "المداينه"],
+  n110:["الكهف"],
+  n111:["الملك", "تبارك"],
+  n112:["العلق", "اقرا"],
+  n113:["4", "اربع", "اربعه", "اربع مرات"],
+  n201:["الفيل"],
+  n202:["حليمه"],
+  n203:["ثور"],
+  n204:["عبدالله"],
+  n205:["حمزه"],
+  n206:["13", "ثلاث عشره", "ثلاثطعش"],
+  n207:["قباء", "قبا"],
+  n208:["40", "اربعين"],
+  n209:["الحديبيه"],
+  n210:["تبوك"],
+  n211:["حجره عائشه", "بيت عائشه", "الحجره النبويه", "المسجد النبوي"],
+  n212:["ميمونه"],
+  n301:["نوح"],
+  n302:["موسى", "كليم الله"],
+  n303:["ابراهيم", "الخليل"],
+  n304:["يوسف"],
+  n305:["داود", "داوود"],
+  n306:["ايوب"],
+  n307:["ثمود"],
+  n308:["عاد"],
+  n309:["زكريا"],
+  n310:["25", "خمس وعشرين", "خمسه وعشرين"],
+  n311:["اسماعيل"],
+  n312:["الجمعه"],
+  n401:["خالد", "ابن الوليد"],
+  n402:["ابو عبيده", "ابن الجراح"],
+  n403:["علي"],
+  n404:["خديجه"],
+  n405:["ابن عباس", "عبدالله بن عباس"],
+  n406:["ابو هريره"],
+  n407:["الزبير"],
+  n408:["سعد بن ابي وقاص", "سعد"],
+  n409:["عبدالله بن زيد", "ابن زيد"],
+  n410:["حنظله"],
+  n411:["مصعب"],
+  n412:["جعفر"],
+  n501:["اسرافيل"],
+  n502:["مالك"],
+  n503:["منكر", "نكير", "منكر ونكير"],
+  n504:["8", "ثمان", "ثمانيه"],
+  n505:["7", "سبع", "سبعه"],
+  n506:["الكوثر", "نهر الكوثر"],
+  n507:["الفردوس"],
+  n508:["الاعراف"],
+  n509:["البرزخ", "حياه البرزخ"],
+  n510:["محمد", "النبي", "الرسول"],
+  n601:["5", "خمس", "خمسه"],
+  n602:["6", "ست", "سته"],
+  n603:["الاحسان"],
+  n604:["الشرك", "الشرك بالله"],
+  n605:["الزبور"],
+  n606:["99", "تسعه وتسعين", "تسع وتسعين"],
+  n607:["نوح وابراهيم وموسى وعيسى ومحمد"],
+  n701:["3", "ثلاث", "ثلاثه"],
+  n702:["الجنازه", "صلاه الميت"],
+  n703:["2.5", "ربع العشر", "اثنين ونص", "اثنين ونصف بالميه"],
+  n704:["فجر الجمعه", "الفجر يوم الجمعه", "صلاه الفجر يوم الجمعه"],
+  n705:["بعد العصر", "اخر ساعه", "قبل المغرب", "اخر ساعه بعد العصر"],
+  n706:["الوداع"],
+  n707:["9 ذي الحجه", "التاسع", "تسعه ذي الحجه", "يوم عرفه"],
+  n708:["الاستسقاء"],
+  n709:["الاستخاره"],
+  n710:["1", "ركعه", "واحده", "ركعه واحده"],
+  n711:["حرام", "محرم", "لا يجوز"],
+};
+const HONOR = ['صلي الله عليه وسلم','عليه الصلاه والسلام','عليهما السلام','عليه السلام','عليها السلام','رضي الله عنهما','رضي الله عنهن','رضي الله عنها','رضي الله عنه'];
+const STOP = new Set(['هو','هي','سيدنا','سيدتنا','يا','ان','انه','انها','اسمه','اسمها','في','من','هم']);
+function norm(s){
+  s = String(s||'').replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/ﷺ/g,' ');
+  s = s.replace(/[ً-ٰٟـ]/g,'')
+       .replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'');
+  HONOR.forEach(h => { s = s.split(h).join(' '); });
+  s = s.replace(/عبد\s+ال/g,'عبدال').replace(/[^ء-ي0-9a-zA-Z\s.]/g,' ');
+  return s.toLowerCase().replace(/\s+/g,' ').trim();
+}
+function toks(n){
+  return n.split(' ').map(t => {
+    if(t.length>4 && /^(وال|بال|فال|كال)/.test(t)) return t.slice(3);
+    if(t.length>4 && t.startsWith('لل')) return t.slice(2);
+    if(t.length>3 && t.startsWith('ال')) return t.slice(2);
+    return t;
+  }).filter(t => t && !STOP.has(t));
+}
+function lev(a,b){
+  if(a===b) return 0; const m=a.length, n=b.length; if(!m||!n) return m||n;
+  let prev = Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){ const cur=[i]; for(let j=1;j<=n;j++) cur[j]=Math.min(prev[j]+1,cur[j-1]+1,prev[j-1]+(a[i-1]===b[j-1]?0:1)); prev=cur; }
+  return prev[n];
+}
+const allow = len => len>=8 ? 2 : len>=4 ? 1 : 0;
+const tokMatch = (a,b) => a===b || lev(a,b) <= allow(Math.max(a.length,b.length));
+function keysFor(q){
+  const a = String(q.a||''), ks = [a, a.replace(/\(.*?\)/g,' ')];
+  (a.match(/\((.*?)\)/g)||[]).forEach(p => ks.push(p.slice(1,-1)));
+  a.replace(/\(.*?\)/g,' ').split(/،|,|\/| أو /).forEach(p => ks.push(p));
+  return ks.concat(KEYS[q.id]||[]).map(norm).filter(Boolean);
+}
+/* returns {ok, exact} */
+function matchAnswer(input, q){
+  const ni = norm(input);
+  if(!ni || /^(لا|ما|مدري|ماادري)\s*(اعرف|ادري|اعلم)?$/.test(ni) && !/^لا$/.test(ni)) return {ok:false};
+  if(/^(لا|ما)\s*(اعرف|ادري|اعلم)/.test(ni)) return {ok:false};
+  const IT = toks(ni), ij = IT.join('');
+  let best = null;
+  for(const nk of keysFor(q)){
+    if(ni===nk) return {ok:true, exact:true};
+    const KT = toks(nk), kj = KT.join('');
+    if(!KT.length) continue;
+    if(ij===kj) return {ok:true, exact:true};
+    if(lev(ij,kj) <= Math.max(allow(kj.length), Math.floor(kj.length*0.2))) best = best || {ok:true, exact:false};
+    else if(IT.length <= KT.length+5 && KT.every(k => IT.some(t => tokMatch(t,k)))){
+      const exact = KT.every(k => IT.includes(k));
+      if(exact) return {ok:true, exact:true};
+      best = best || {ok:true, exact:false};
+    }
+  }
+  return best || {ok:false};
+}
+
+/* ---------- lifelines: hint (h) and three wrong choices (o) ---------- */
+const EXTRA = {
+  n101:{h:"أكثر من مئة",o:["١٠٠ سورة", "١٢٠ سورة", "١١٠ سور"]},
+  n102:{h:"اسمها حيوان",o:["سورة آل عمران", "سورة النساء", "سورة الأعراف"]},
+  n103:{h:"اسمها نهر في الجنة",o:["سورة الإخلاص", "سورة الفلق", "سورة الناس"]},
+  n104:{h:"لها اسم ثانٍ هو «براءة»",o:["سورة الأنفال", "سورة الكهف", "سورة الملك"]},
+  n105:{h:"فيها قصة سليمان وملكة سبأ",o:["سورة الفاتحة", "سورة سبأ", "سورة التوبة"]},
+  n106:{h:"تتحدث عن توحيد الله",o:["سورة الفاتحة", "سورة الكافرون", "سورة يس"]},
+  n107:{h:"أم نبي من أولي العزم",o:["سورة النساء", "سورة المجادلة", "سورة الممتحنة"]},
+  n108:{h:"في سورة البقرة",o:["آخر آية في البقرة", "أول آية في الفاتحة", "آية الدَّين"]},
+  n109:{h:"تتكلم عن كتابة الديون",o:["آية الكرسي", "آية النور", "آية المواريث"]},
+  n110:{h:"فيها قصة الفتية في الغار",o:["سورة يس", "سورة الملك", "سورة الواقعة"]},
+  n111:{h:"أولها «تبارك»",o:["سورة يس", "سورة الواقعة", "سورة السجدة"]},
+  n112:{h:"أولها كلمة «اقرأ»",o:["سورة الفاتحة", "سورة المدثر", "سورة القلم"]},
+  n113:{h:"أقل من خمس",o:["مرتين", "٧ مرات", "١٠ مرات"]},
+  n201:{h:"السنة التي جاء فيها أبرهة لهدم الكعبة",o:["عام الحزن", "عام الفتح", "عام الوفود"]},
+  n202:{h:"من قبيلة بني سعد",o:["آمنة بنت وهب", "أم أيمن", "فاطمة بنت أسد"]},
+  n203:{h:"ليس غار حراء",o:["غار حراء", "غار أُحد", "غار الكهف"]},
+  n204:{h:"توفي قبل ولادة النبي ﷺ",o:["عبد المطلب", "أبو طالب", "عبد مناف"]},
+  n205:{h:"استُشهد في غزوة أُحد",o:["العباس بن عبد المطلب", "أبو طالب", "أبو لهب"]},
+  n206:{h:"أكثر من عشر",o:["١٠ سنوات", "٢٣ سنة", "٨ سنوات"]},
+  n207:{h:"قريب من المدينة، بُني أثناء الهجرة",o:["المسجد النبوي", "المسجد الحرام", "المسجد الأقصى"]},
+  n208:{h:"سن النضج والكمال",o:["٢٥ سنة", "٣٥ سنة", "٥٠ سنة"]},
+  n209:{h:"سُمّيت سورة «الفتح» بسببه",o:["صلح المدينة", "بيعة العقبة", "حلف الفضول"]},
+  n210:{h:"تُسمّى غزوة العُسرة",o:["غزوة حُنين", "غزوة الطائف", "غزوة خيبر"]},
+  n211:{h:"في بيت إحدى زوجاته",o:["في البقيع", "في مكة", "عند جبل أُحد"]},
+  n212:{h:"تزوجها في عمرة القضاء",o:["عائشة بنت أبي بكر", "صفية بنت حيي", "أم سلمة"]},
+  n301:{h:"صاحب السفينة",o:["آدم عليه السلام", "إدريس عليه السلام", "إبراهيم عليه السلام"]},
+  n302:{h:"أُرسل إلى فرعون",o:["إبراهيم عليه السلام", "عيسى عليه السلام", "يحيى عليه السلام"]},
+  n303:{h:"حطّم أصنام قومه",o:["موسى عليه السلام", "نوح عليه السلام", "لوط عليه السلام"]},
+  n304:{h:"إخوته أحد عشر",o:["يعقوب عليه السلام", "إسماعيل عليه السلام", "يونس عليه السلام"]},
+  n305:{h:"أُنزل عليه الزبور",o:["سليمان عليه السلام", "نوح عليه السلام", "إدريس عليه السلام"]},
+  n306:{h:"يُقال: صبر …",o:["يعقوب عليه السلام", "زكريا عليه السلام", "يونس عليه السلام"]},
+  n307:{h:"كانوا ينحتون الجبال بيوتاً",o:["عاد", "أهل مدين", "قوم لوط"]},
+  n308:{h:"أُهلكوا بريح شديدة",o:["ثمود", "أهل مدين", "أصحاب الأيكة"]},
+  n309:{h:"كفل مريم عليها السلام",o:["إبراهيم عليه السلام", "عمران", "يعقوب عليه السلام"]},
+  n310:{h:"بين العشرين والثلاثين",o:["١٥", "٣٠", "٤٠"]},
+  n311:{h:"أمه هاجر",o:["إسحاق عليه السلام", "يعقوب عليه السلام", "لوط عليه السلام"]},
+  n312:{h:"خير يوم طلعت عليه الشمس",o:["يوم الاثنين", "يوم الخميس", "يوم السبت"]},
+  n401:{h:"قائد معركة اليرموك",o:["عمر بن الخطاب رضي الله عنه", "حمزة بن عبد المطلب رضي الله عنه", "سعد بن أبي وقاص رضي الله عنه"]},
+  n402:{h:"من العشرة المبشرين بالجنة، وفتح الشام",o:["أبو بكر الصديق رضي الله عنه", "عثمان بن عفان رضي الله عنه", "عبد الرحمن بن عوف رضي الله عنه"]},
+  n403:{h:"ابن عم النبي ﷺ",o:["زيد بن حارثة رضي الله عنه", "أنس بن مالك رضي الله عنه", "عبد الله بن عباس رضي الله عنهما"]},
+  n404:{h:"أول زوجات النبي ﷺ",o:["عائشة رضي الله عنها", "فاطمة الزهراء رضي الله عنها", "سمية بنت خياط رضي الله عنها"]},
+  n405:{h:"ابن عم النبي ﷺ",o:["عبد الله بن مسعود رضي الله عنه", "أبو هريرة رضي الله عنه", "عبد الله بن عمر رضي الله عنهما"]},
+  n406:{h:"كُنيته بسبب هرّة صغيرة",o:["عائشة رضي الله عنها", "أنس بن مالك رضي الله عنه", "عبد الله بن عمر رضي الله عنهما"]},
+  n407:{h:"ابن عمة النبي ﷺ صفية",o:["طلحة بن عبيد الله رضي الله عنه", "سعد بن أبي وقاص رضي الله عنه", "عمار بن ياسر رضي الله عنه"]},
+  n408:{h:"خال النبي ﷺ وقائد القادسية",o:["خالد بن الوليد رضي الله عنه", "الزبير بن العوام رضي الله عنه", "حمزة بن عبد المطلب رضي الله عنه"]},
+  n409:{h:"صحابي من الأنصار",o:["بلال بن رباح رضي الله عنه", "أبو هريرة رضي الله عنه", "أنس بن مالك رضي الله عنه"]},
+  n410:{h:"خرج إلى أُحد ليلة عرسه",o:["حمزة بن عبد المطلب رضي الله عنه", "مصعب بن عمير رضي الله عنه", "سعد بن معاذ رضي الله عنه"]},
+  n411:{h:"حمل اللواء يوم أُحد",o:["حمزة بن عبد المطلب رضي الله عنه", "علي بن أبي طالب رضي الله عنه", "جعفر بن أبي طالب رضي الله عنه"]},
+  n412:{h:"استُشهد في معركة مؤتة",o:["زيد بن حارثة رضي الله عنه", "عبد الله بن رواحة رضي الله عنه", "خالد بن الوليد رضي الله عنه"]},
+  n501:{h:"ليس جبريل ولا ميكائيل",o:["جبريل عليه السلام", "ميكائيل عليه السلام", "مالك"]},
+  n502:{h:"ورد اسمه في سورة الزخرف",o:["رضوان", "منكر", "رقيب"]},
+  n503:{h:"اسماهما متشابهان",o:["هاروت وماروت", "رقيب وعتيد", "جبريل وميكائيل"]},
+  n504:{h:"عدد زوجي أقل من عشرة",o:["سبعة أبواب", "عشرة أبواب", "اثنا عشر باباً"]},
+  n505:{h:"عددها مذكور في سورة الحجر",o:["ثمانية أبواب", "ثلاثة أبواب", "تسعة أبواب"]},
+  n506:{h:"اسمه من الكثرة",o:["السلسبيل", "التسنيم", "الفرات"]},
+  n507:{h:"فوقه عرش الرحمن",o:["جنة عدن", "جنة المأوى", "دار السلام"]},
+  n508:{h:"سُمّيت به سورة في القرآن",o:["البرزخ", "الصراط", "الحوض"]},
+  n509:{h:"ورد في سورة المؤمنون",o:["الأعراف", "الحشر", "الصراط"]},
+  n510:{h:"سيد ولد آدم",o:["آدم عليه السلام", "عيسى عليه السلام", "إبراهيم عليه السلام"]},
+  n601:{h:"أولها الشهادتان",o:["ستة أركان", "أربعة أركان", "سبعة أركان"]},
+  n602:{h:"آخرها الإيمان بالقدر",o:["خمسة أركان", "سبعة أركان", "ثلاثة أركان"]},
+  n603:{h:"المرتبة الثالثة في حديث جبريل",o:["الإسلام", "الإيمان", "التقوى"]},
+  n604:{h:"وصفه لقمان بالظلم العظيم",o:["الكذب", "عقوق الوالدين", "ترك الصيام"]},
+  n605:{h:"ليس التوراة ولا الإنجيل",o:["التوراة", "الإنجيل", "الصحف"]},
+  n606:{h:"قريب من المئة",o:["١٠٠ اسم", "٧٠ اسماً", "٨٨ اسماً"]},
+  n607:{h:"خمسة رسل",o:["آدم ونوح وإبراهيم وموسى وعيسى", "إبراهيم وإسماعيل وإسحاق ويعقوب ويوسف", "موسى وهارون وداود وسليمان ومحمد ﷺ"]},
+  n701:{h:"الفريضة الوحيدة التي ركعاتها فردية",o:["ركعتان", "أربع ركعات", "ركعة واحدة"]},
+  n702:{h:"تُصلّى على الميت",o:["صلاة الكسوف", "صلاة الاستسقاء", "صلاة العيد"]},
+  n703:{h:"أقل من خمسة في المئة",o:["٥٪", "١٠٪", "٢٠٪"]},
+  n704:{h:"صلاة في يوم الجمعة",o:["صلاة الجمعة", "عشاء الخميس", "مغرب الجمعة"]},
+  n705:{h:"قبيل غروب الشمس",o:["بعد الفجر مباشرة", "وقت الضحى", "منتصف الليل"]},
+  n706:{h:"يودّع فيه البيت",o:["طواف القدوم", "طواف الإفاضة", "طواف العمرة"]},
+  n707:{h:"اليوم الذي قبل عيد الأضحى",o:["الثامن من ذي الحجة", "العاشر من ذي الحجة", "الأول من ذي الحجة"]},
+  n708:{h:"من السُّقيا",o:["صلاة الكسوف", "صلاة الاستخارة", "صلاة الضحى"]},
+  n709:{h:"من طلب الخِيَرة",o:["صلاة الحاجة", "صلاة التوبة", "صلاة الاستسقاء"]},
+  n710:{h:"الوتر يعني الفرد",o:["ركعتان", "ثلاث ركعات", "خمس ركعات"]},
+  n711:{h:"يوم أكل وشرب وفرح",o:["مستحب", "مكروه فقط", "واجب"]},
+};
+const HONOR_RAW = /\s*(ﷺ|صلى الله عليه وسلم|عليه الصلاة والسلام|عليهما السلام|عليه السلام|عليها السلام|رضي الله عنهما|رضي الله عنهن|رضي الله عنها|رضي الله عنه)\s*/g;
+function coreAnswer(a){
+  return String(a||'').replace(/\(.*?\)/g,' ').split(/،|,/)[0].replace(/[ً-ٰٟـ]/g,'').replace(HONOR_RAW,' ').replace(/\s+/g,' ').trim();
+}
+function letterHint(a, level){
+  const core = coreAnswer(a), chars = [...core], idx = chars.map((c,i)=>c===' '?-1:i).filter(i=>i>=0);
+  const show = new Set([idx[0]]);
+  if(idx.length>3) show.add(idx[idx.length-1]);
+  if(level>=2 && idx.length>1) show.add(idx[1]);
+  return chars.map((c,i)=> c===' ' ? '   ' : show.has(i) ? c : '_').join(' ').replace(/ {5,}/g,'     ');
+}
+function hintFor(q){
+  const ex = EXTRA[q.id];
+  if(ex && ex.h) return ex.h;
+  const w = coreAnswer(q.a).split(' ').filter(Boolean).length;
+  return `الجواب ${w===1?'كلمة واحدة':w===2?'كلمتان':w+' كلمات'} · ${CATS[q.c]||''}`;
+}
+function choicesFor(q){
+  const ex = EXTRA[q.id];
+  let wrong = ex && ex.o ? ex.o.slice() : [];
+  if(wrong.length<3){
+    const others = shuffle(allQ().filter(x=>x.id!==q.id && x.a!==q.a));
+    const same = others.filter(x=>x.c===q.c), rest = others.filter(x=>x.c!==q.c);
+    for(const x of same.concat(rest)){ if(wrong.length>=3) break; if(!wrong.includes(x.a)) wrong.push(x.a); }
+  }
+  return shuffle([q.a].concat(wrong.slice(0,3)));
+}
+
+/* the 20 hardest questions: shown as multiple choice in solo mode */
+const HARD = new Set(["n105", "n109", "n111", "n113", "n206", "n212", "n310", "n402", "n405", "n407", "n408", "n409", "n410", "n411", "n503", "n508", "n606", "n607", "n703", "n704"]);
+
+/* ---------- solo mode ---------- */
+let SG = null, sraf = 0, sLast = null;
+const soloN = () => set.soloPer==='all' ? pool().length : Math.min(set.soloPer, pool().length);
+function soloHomeHTML(counts){
+  const P = pool().length, best = store.get('tq.best', {})[soloN()];
+  return `<section class="panel">
+      <div class="field"><div class="flabel">وقت الإجابة</div>
+        <div class="seg">${[10,15,20,30].map(v=>segBtn('soloSecs',v,v+' ثانية')).join('')}</div></div>
+      <div class="field"><div class="flabel">عدد الأسئلة</div>
+        <div class="seg">${[10,20,30].map(v=>segBtn('soloPer',v,v,'',v>P)).join('')}${segBtn('soloPer','all','الكل',`<small>${P} سؤال</small>`)}</div></div>
+      <div class="field"><div class="flabel">المواضيع</div>
+        <div class="chips">${Object.entries(CATS).map(([k,v])=>`<button class="chip" data-act="cat" data-v="${k}" aria-pressed="${set.cats.includes(k)}">${v}<b>${counts[k]||0}</b></button>`).join('')}</div></div>
+      <button class="cta" data-act="soloStart" ${P<1?'disabled':''}>ابدأ تحدي نفسك</button>
+      <p class="hint">${best ? `رقمك القياسي في ${soloN()} سؤال: ${best} صح` : `${P} سؤال في المواضيع المختارة`}</p>
+    </section>
+    <section class="how">
+      <h2>طريقة اللعب</h2>
+      <ol>
+        <li>يطلع لك السؤال ويبدأ العدّ مباشرة.</li>
+        <li>اكتب الجواب واضغط «تحقّق» أو زر الإدخال في الكيبورد. ما يحتاج تشكيل ولا همزات.</li>
+        <li>الكلمة القريبة أو الناقصة حرف تنحسب صح. ولو متأكد إن جوابك صح وما انحسب، اضغط «إجابتي صحيحة».</li>
+        <li>عندك ٤ مساعدات، كل وحدة مرة واحدة في التحدي كله: أول وآخر حرف، تلميح، ١٠ ثوانٍ إضافية، و٤ خيارات.</li>
+        <li>إذا أخطأت ما يظهر الجواب إلا إذا ضغطت «اعرف الجواب».</li>
+        <li>اجمع أكبر عدد من الإجابات الصحيحة واكسر رقمك القياسي.</li>
+      </ol>
+    </section>`;
+}
+function soloStart(){
+  const N = soloN(); if(N<1) return;
+  const uses = 1; /* each lifeline once per game */
+  SG = {N, secs:set.soloSecs, deck:freshFirst(pool()).slice(0,N), i:0, score:0, streak:0, bestStreak:0, times:0, log:[], phase:'answer', cur:null, result:null, quitArm:false,
+        uses, life:{letters:uses, hint:uses, time:uses, mc:uses}, used:0, qh:null};
+  SG.cur = markSeen(SG.deck[0]);
+  screen = 'solo'; keepAwake(); render();
+}
+function soloShellHTML(){
+  return `<div class="solo p1c">
+    <div class="sbar">
+      <button class="quit" data-act="sQuit">خروج</button>
+      <span class="snum" id="sNum"></span>
+      <div class="sscore"><span class="mine" id="sScore">0</span><small id="sStreak"></small></div>
+    </div>
+    <div class="pips" id="sPips"></div>
+    <div class="sbody">
+      <div class="ring" id="sRing"><span class="tm-num" id="sTm"></span></div>
+      <span class="cat" id="sCat"></span>
+      <h2 class="q" id="sQ"></h2>
+      <div class="helps" id="sHelps"></div>
+      <div class="choices" id="sCh" hidden></div>
+      <div class="sres" id="sRes" hidden>
+        <p class="verdict" id="sVer"></p>
+        <p class="sub" id="sYou"></p>
+        <button class="btn reveal" data-act="sReveal" id="sRevBtn">اعرف الجواب</button>
+        <div class="ans" id="sAnsBox"><span class="lbl">الجواب</span><span id="sAns"></span></div>
+        <p class="note" id="sNote"></p>
+      </div>
+    </div>
+    <form class="sform" id="sForm" autocomplete="off">
+      <input id="sIn" type="text" inputmode="text" enterkeyhint="go" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="اكتب جوابك هنا" aria-label="جوابك">
+      <button type="submit" class="btn pri" id="sBtn">تحقّق</button>
+    </form>
+    <div class="lifes" id="sLife" role="group" aria-label="المساعدات">
+      <button class="life" data-act="life" data-v="letters"><span class="li">أ‌ـ‌ـ‌ة</span><span class="ln">حروف</span><b></b></button>
+      <button class="life" data-act="life" data-v="hint"><span class="li">؟</span><span class="ln">تلميح</span><b></b></button>
+      <button class="life" data-act="life" data-v="time"><span class="li">+١٠</span><span class="ln">وقت</span><b></b></button>
+      <button class="life" data-act="life" data-v="mc"><span class="li">٤</span><span class="ln">خيارات</span><b></b></button>
+    </div>
+    <div class="srow"><button class="btn ghost" data-act="sSkip" id="sSkip">ما أعرف</button><button class="btn ghost" data-act="sOverride" id="sOv" hidden>إجابتي صحيحة</button></div>
+  </div>`;
+}
+function soloPips(){
+  let h=''; for(let i=0;i<SG.N && SG.N<=40;i++){ const l=SG.log[i]; h+=`<span class="pip ${l?(l.correct?'ok':'bad'):(i===SG.i?'now':'')}"></span>`; } return h;
+}
+function soloShow(){
+  const q = SG.cur, res = SG.phase==='result';
+  $('#sNum').textContent = `سؤال ${SG.i+1} من ${SG.N}`;
+  $('#sScore').textContent = SG.score;
+  $('#sStreak').textContent = SG.streak>=2 ? `${SG.streak} على التوالي` : 'صح';
+  $('#sPips').innerHTML = soloPips();
+  $('#sCat').textContent = (CATS[q.c]||'') + (HARD.has(q.id) ? ' · سؤال صعب، اختر الجواب' : '');
+  $('#sQ').textContent = q.q;
+  $('#sQ').classList.toggle('sm', res);
+  $('#sRing').hidden = res;
+  $('#sRes').hidden = !res;
+  $('#sSkip').hidden = res;
+  $('#sLife').hidden = res;
+  const inp = $('#sIn');
+  if(res){
+    const r = SG.result, sres = $('#sRes');
+    sres.className = 'sres ' + (r.correct?'good':'badr');
+    $('#sVer').textContent = r.correct ? (r.overridden ? 'احتسبناها صح' : r.exact===false ? 'صح! كتابتك قريبة' : 'صح!') : (r.reason==='timeout' ? 'انتهى الوقت' : r.reason==='skip' ? 'ما عرفته' : 'إجابة خاطئة');
+    $('#sYou').textContent = r.input ? `جوابك: ${r.input}` + (r.correct && SG.qh.count ? ' · بمساعدة' : '') : '';
+    $('#sAns').textContent = q.a;
+    $('#sNote').textContent = q.n || '';
+    /* the answer stays hidden after a miss until the player asks for it */
+    const shown = r.correct || SG.qh.revealed;
+    $('#sAnsBox').hidden = !shown; $('#sNote').hidden = !shown || !q.n; $('#sRevBtn').hidden = shown;
+    $('#sOv').hidden = r.correct || !r.input || r.mc;
+    $('#sBtn').textContent = SG.i+1>=SG.N ? 'النتيجة' : 'التالي';
+    $('#sCh').hidden = true;
+    $('#sHelps').hidden = true;
+    $('#sForm').hidden = false;
+    inp.hidden = !!SG.qh.mc;
+    inp.readOnly = true;
+  } else {
+    if(!SG.qh) SG.qh = {letters:0, hint:false, time:false, mc:false, count:0, revealed:false};
+    $('#sOv').hidden = true;
+    $('#sBtn').textContent = 'تحقّق';
+    inp.readOnly = false; inp.hidden = false; inp.value = '';
+    $('#sForm').hidden = false;
+    $('#sCh').hidden = true; $('#sCh').innerHTML = '';
+    $('#sHelps').hidden = true; $('#sHelps').innerHTML = '';
+    /* hard questions come with four choices from the start, without using the lifeline */
+    const hard = HARD.has(q.id);
+    if(hard){
+      SG.qh.mc = true; SG.qh.auto = true;
+      $('#sCh').innerHTML = choicesFor(q).map(c => `<button class="choice" data-act="pick" data-v="${esc(c)}">${esc(c)}</button>`).join('');
+      $('#sCh').hidden = false; $('#sForm').hidden = true;
+    }
+    /* longer answers get more typing time: +4s for each word beyond two, up to +15s */
+    const words = coreAnswer(q.a).split(' ').filter(w => w.length>1).length;
+    const bonus = hard ? 0 : Math.min(15, Math.max(0, words-2)*4), secs = SG.secs + bonus;
+    if(bonus) $('#sNum').textContent += ` · +${bonus} ث لأن الجواب طويل`;
+    $('#sTm').textContent = secs;
+    $('#sRing').style.setProperty('--p', 1); $('#sRing').classList.remove('hurry');
+    SG.total = secs; SG.t0 = performance.now(); SG.deadline = SG.t0 + secs*1000; sLast = null;
+    lifeButtons();
+    cancelAnimationFrame(sraf); sraf = requestAnimationFrame(soloTick);
+  }
+  if(!inp.hidden){ try{ inp.focus({preventScroll:true}); }catch(e){} }
+}
+function lifeButtons(){
+  document.querySelectorAll('#sLife .life').forEach(b => {
+    const k = b.dataset.v, left = SG.life[k], usedNow = k==='letters' ? SG.qh.letters>=1 : SG.qh[k];
+    b.querySelector('b').textContent = left;
+    b.disabled = left<=0 || !!usedNow || SG.phase!=='answer';
+    b.classList.toggle('on', !!(k==='letters' ? SG.qh.letters : SG.qh[k]));
+  });
+}
+function renderHelps(){
+  const q = SG.cur, box = $('#sHelps'); let h = '';
+  if(SG.qh.letters) h += `<div class="help"><span class="hl">الحروف</span><span class="pattern" dir="rtl">${esc(letterHint(q.a, SG.qh.letters))}</span></div>`;
+  if(SG.qh.hint) h += `<div class="help"><span class="hl">تلميح</span>${esc(hintFor(q))}</div>`;
+  box.innerHTML = h; box.hidden = !h;
+}
+function useLife(k){
+  if(!SG || SG.phase!=='answer' || SG.life[k]<=0) return;
+  const qh = SG.qh;
+  if(k==='letters'){ if(qh.letters>=1) return; qh.letters++; }
+  else { if(qh[k]) return; qh[k] = true; }
+  SG.life[k]--; qh.count++; SG.used++;
+  if(k==='time'){ SG.deadline += 10000; SG.total += 10; tone(660,.12,.08); tone(990,.15,.07,'sine',.1); }
+  else tone(740,.1,.06,'triangle');
+  if(k==='mc'){
+    const box = $('#sCh');
+    box.innerHTML = choicesFor(SG.cur).map(c => `<button class="choice" data-act="pick" data-v="${esc(c)}">${esc(c)}</button>`).join('');
+    box.hidden = false; $('#sForm').hidden = true;
+  }
+  renderHelps(); lifeButtons();
+}
+function soloTick(){
+  if(!SG || SG.phase!=='answer' || screen!=='solo') return;
+  const left = Math.max(0,(SG.deadline-performance.now())/1000), s = Math.ceil(left);
+  $('#sTm').textContent = s;
+  const ring = $('#sRing'); ring.style.setProperty('--p',Math.min(1,left/SG.total).toFixed(4)); ring.classList.toggle('hurry', left<=3);
+  if(s!==sLast){ sLast=s; if(s>0 && s<=3) sfx.hurry(); else if(s>0 && s<=5) sfx.tick(); }
+  if(left<=0){ soloJudge(null); return; }
+  sraf = requestAnimationFrame(soloTick);
+}
+function soloJudge(input){
+  if(!SG || SG.phase!=='answer') return;
+  cancelAnimationFrame(sraf);
+  const t = Math.min(SG.total,(performance.now()-SG.t0)/1000);
+  let r;
+  if(input && typeof input==='object' && input.pick!==undefined){ const ok = input.pick===SG.cur.a; r = {correct:ok, exact:true, input:input.pick, reason:'judge', mc:true}; }
+  else if(input===null){ const typed = SG.qh.mc ? '' : $('#sIn').value; const m = typed.trim() ? matchAnswer(typed, SG.cur) : {ok:false}; r = {correct:m.ok, exact:m.exact, input:typed.trim(), reason: m.ok?'judge':'timeout'}; }
+  else if(input===''){ r = {correct:false, input:'', reason:'skip'}; }
+  else { const m = matchAnswer(input, SG.cur); r = {correct:m.ok, exact:m.exact, input:input.trim(), reason:'judge'}; }
+  r.t = t; SG.result = r; SG.phase = 'result'; SG.times += t;
+  if(r.correct){ SG.score++; SG.streak++; SG.bestStreak = Math.max(SG.bestStreak, SG.streak); sfx.ok(); } else { SG.streak = 0; sfx.bad(); }
+  SG.log.push({q:SG.cur, correct:r.correct, reason:r.reason, input:r.input, helped:SG.qh.count});
+  soloShow();
+}
+function soloOverride(){
+  if(!SG || SG.phase!=='result' || SG.result.correct) return;
+  SG.result.correct = true; SG.result.overridden = true; SG.score++; SG.streak = 1; SG.bestStreak = Math.max(SG.bestStreak,1);
+  SG.log[SG.log.length-1].correct = true; sfx.ok(); soloShow();
+}
+function soloNext(){
+  if(!SG || SG.phase!=='result') return;
+  SG.i++;
+  if(SG.i>=SG.N){
+    const best = store.get('tq.best', {}); SG.prevBest = best[SG.N]||0;
+    if(SG.score > SG.prevBest){ best[SG.N] = SG.score; store.set('tq.best', best); }
+    screen = 'soloEnd'; releaseAwake(); sfx.win(); render(); window.scrollTo(0,0); return;
+  }
+  SG.cur = markSeen(SG.deck[SG.i]); SG.phase = 'answer'; SG.result = null; SG.qh = null; soloShow();
+}
+function soloEndHTML(){
+  const pct = Math.round(SG.score/SG.N*100), missed = SG.log.filter(l=>!l.correct);
+  const title = pct>=90 ? 'ما شاء الله!' : pct>=70 ? 'أداء ممتاز' : pct>=50 ? 'زين، تقدر أحسن' : 'جرّب مرة ثانية';
+  const record = SG.score > SG.prevBest ? `<p class="sub" style="color:var(--ok)">رقم قياسي جديد!</p>` : (SG.prevBest ? `<p class="sub">رقمك القياسي: ${SG.prevBest} صح</p>` : '');
+  return `<main class="end">
+    <div class="seal" style="width:56px;height:56px;margin:0 auto;color:var(--brass)">${SEAL}</div>
+    <h1 class="crown">${title}</h1>${record}
+    <div class="final p1c">
+      <div class="fp win"><b>إجاباتك الصحيحة</b><span class="n">${SG.score}<small style="font-size:20px"> / ${SG.N}</small></span><small>${pct}%</small></div>
+      <div class="fp"><b>أطول سلسلة</b><span class="n">${SG.bestStreak}</span><small>استخدمت ${SG.used} مساعدة · متوسط ${(SG.times/SG.N).toFixed(1)} ث</small></div>
+    </div>
+    ${missed.length?`<section class="review"><h2>أسئلة تستاهل المراجعة</h2>${missed.map(l=>`<div class="rv"><p class="rq">${esc(l.q.q)}</p><p class="rw">${l.input?'جوابك: '+esc(l.input):(l.reason==='timeout'?'انتهى الوقت':'ما عرفته')}</p><details class="rvd"><summary>اعرف الجواب</summary><p class="ra">${esc(l.q.a)}</p></details></div>`).join('')}</section>`:`<p class="sub">ولا خطأ. ما شاء الله!</p>`}
+    <div class="endacts"><button class="btn" data-act="soloStart">تحدي جديد</button><button class="btn ghost" data-act="home">الرئيسية</button></div>
+  </main>`;
+}
+
+/* ---------- events ---------- */
+let quitTimer = 0;
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const act = b.dataset.act, v = b.dataset.v;
+  switch(act){
+    case 'set': { const k = b.dataset.k; set[k] = (k==='mode' || k==='game' || v==='all') ? v : Number(v); saveSet(); render(); break; }
+    case 'soloStart': audio(); soloStart(); break;
+    case 'sSkip': if(SG && SG.phase==='answer') soloJudge(''); break;
+    case 'sOverride': soloOverride(); break;
+    case 'life': useLife(v); break;
+    case 'pick': if(SG && SG.phase==='answer') soloJudge({pick:v}); break;
+    case 'sReveal': if(SG && SG.phase==='result'){ SG.qh.revealed = true; soloShow(); } break;
+    case 'sNext': soloNext(); break;
+    case 'sQuit':
+      if(SG && SG.quitArm){ cancelAnimationFrame(sraf); releaseAwake(); SG = null; screen = 'home'; render(); }
+      else if(SG){ SG.quitArm = true; b.classList.add('armed'); b.textContent = 'تأكيد الخروج'; setTimeout(()=>{ if(SG){ SG.quitArm=false; b.classList.remove('armed'); b.textContent='خروج'; } }, 3000); }
+      break;
+    case 'cat': { set.cats = set.cats.includes(v) ? set.cats.filter(c=>c!==v) : set.cats.concat(v); saveSet(); render(); break; }
+    case 'sound': set.sound = !set.sound; saveSet(); if(set.sound) sfx.ok(); render(); break;
+    case 'start': audio(); newGame(); break;
+    case 'go': startTimer(); break;
+    case 'skip': skip(); break;
+    case 'right': finish(true, 'judge'); break;
+    case 'wrong': finish(false, 'judge'); break;
+    case 'next': if(G.phase==='result') next(); break;
+    case 'quit':
+      if(G.quitArm){ cancelAnimationFrame(raf); releaseAwake(); G = null; screen = 'home'; render(); }
+      else { G.quitArm = true; render(); clearTimeout(quitTimer); quitTimer = setTimeout(()=>{ if(G){ G.quitArm=false; if(G.phase!=='answer') render(); else { document.querySelectorAll('.quit').forEach(q=>{q.classList.remove('armed');q.textContent='خروج';}); } } }, 3000); }
+      break;
+    case 'home': releaseAwake(); screen = 'home'; bankMsg=''; render(); break;
+    case 'bank': screen = 'bank'; bankMsg=''; delArm=null; render(); window.scrollTo(0,0); break;
+    case 'del':
+      if(delArm===v){ custom = custom.filter(q=>q.id!==v); store.set('tq.custom', custom); delArm=null; bankMsg='حُذف السؤال'; }
+      else delArm = v;
+      render(); break;
+    case 'copy': {
+      const text = custom.map(q=>[q.q,q.a,q.n].filter(Boolean).join(' | ')).join('\n');
+      const done = () => { const m=$('#bmsg'); if(m) m.textContent='نُسخت أسئلتك'; };
+      try{ navigator.clipboard.writeText(text).then(done, ()=>fallbackCopy(text)); }catch(err){ fallbackCopy(text); }
+      break;
+    }
+  }
+});
+function fallbackCopy(text){
+  const t = document.createElement('textarea'); t.value = text; t.style.cssText='position:fixed;opacity:0'; document.body.appendChild(t); t.select();
+  try{ document.execCommand('copy'); const m=$('#bmsg'); if(m) m.textContent='نُسخت أسئلتك'; }catch(e){}
+  t.remove();
+}
+document.addEventListener('input', e => {
+  if(e.target.id==='p1name'){ set.names[0] = e.target.value; saveSet(); }
+  if(e.target.id==='p2name'){ set.names[1] = e.target.value; saveSet(); }
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if(e.target.id==='sForm'){
+    if(!SG) return;
+    if(SG.phase==='answer'){ const v = $('#sIn').value; if(v.trim()) soloJudge(v); }
+    else soloNext();
+    return;
+  }
+  if(e.target.id==='addForm'){
+    const q=$('#bq').value.trim(), a=$('#ba').value.trim(); if(!q||!a) return;
+    custom.push({id:'c'+Date.now(), src:0, c:$('#bc').value, q, a, n:$('#bn').value.trim()});
+    store.set('tq.custom', custom); bankMsg = 'أُضيف السؤال'; render();
+  }
+  if(e.target.id==='impForm'){
+    const c = $('#bic').value; let n = 0;
+    $('#bimp').value.split('\n').forEach((line,i) => {
+      const parts = line.split('|').map(s=>s.trim());
+      if(parts[0] && parts[1]){ custom.push({id:'c'+Date.now()+'_'+i, src:0, c, q:parts[0], a:parts[1], n:parts[2]||''}); n++; }
+    });
+    store.set('tq.custom', custom);
+    bankMsg = n ? `أُضيف ${n} سؤال` : 'ما لقينا أسئلة. تأكد أن كل سطر فيه: السؤال | الجواب';
+    render();
+  }
+});
+/* press-and-hold to peek at the answer */
+document.addEventListener('pointerdown', e => { const p = e.target.closest('[data-peek]'); if(p){ p.classList.add('show'); } });
+['pointerup','pointercancel'].forEach(t => document.addEventListener(t, () => document.querySelectorAll('.peek.show').forEach(p=>p.classList.remove('show'))));
+document.addEventListener('contextmenu', e => { if(e.target.closest('[data-peek]')) e.preventDefault(); });
+document.addEventListener('visibilitychange', () => { if(document.visibilityState==='visible' && screen==='play') keepAwake(); });
+
+render();
+</script>
+
+
+<!--FCNET--><script>window.FCNET_CFG = { game: 'isl', label: 'تحدي الأسئلة', priv: ['.peek-a'], pos: 'bl',
+  onHost() { try { if (set.mode !== 'single') { set.mode = 'single'; saveSet(); render(); } } catch (e) { } } };</script><script src="../fcnet.js"></script><!--/FCNET--></body></html>
