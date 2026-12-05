@@ -1381,7 +1381,7 @@ SCREENS.admin = () => {
   return `${topbar('home')}<h1 class="ptitle">${L('لوحة المشرف', 'Admin dashboard')}</h1><div class="panel">${tabs}</div>${AD.msg ? `<p class="note" style="margin-top:12px">${esc(AD.msg)}</p>` : ''}<div style="margin-top:12px">${body}</div>`;
 };
 /* ---------- PUZZLE MANAGEMENT (server database + GitHub Actions scheduler) ---------- */
-const GH = { repo: 'buthanii2-coder/friday-challenge-', wf: 'code25-daily.yml', site: 'https://buthanii2-coder.github.io/friday-challenge-/code25/' };
+const GH = { repo: 'buthanii2-coder/friday-challenge-', wf: 'code25-daily.yml', site: 'https://buthanii2-coder.github.io/Friday-challenge-/code25/' };
 const dubaiTime = iso => { try { return new Date(iso).toLocaleString(S.ui === "en" ? "en-GB" : 'ar-AE', { timeZone: 'Asia/Dubai', dateStyle: 'medium', timeStyle: 'short' }); } catch (e) { return iso || '—'; } };
 function nextRun() { const n = new Date(); const t = new Date(Date.UTC(n.getUTCFullYear(), n.getUTCMonth(), n.getUTCDate(), 4, 0, 0)); if (t <= n) t.setUTCDate(t.getUTCDate() + 1); return t.toISOString(); }
 async function gh(path, opt = {}) {
