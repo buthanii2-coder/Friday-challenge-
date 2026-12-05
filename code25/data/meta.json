@@ -1,18 +1,44 @@
 {
- "history": [],
- "rejected": [],
- "total": 670,
+ "history": [
+  {
+   "at": "2026-12-05T00:40:26.662Z",
+   "date": "2026-12-05",
+   "trigger": "manual",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 1,
+   "dupes": 0
+  }
+ ],
+ "rejected": [
+  {
+   "id": "C25-20261205-001",
+   "diff": "beginner",
+   "reason": "clue \"مطر\" points at a rival card as strongly as its own",
+   "date": "2026-12-05"
+  }
+ ],
+ "total": 720,
  "core": 670,
  "byDiff": {
-  "beginner": 185,
-  "intermediate": 255,
-  "advanced": 150,
-  "expert": 80
+  "beginner": 200,
+  "intermediate": 275,
+  "advanced": 160,
+  "expert": 85
  },
- "arabic": 607,
- "days": [],
- "rejectedTotal": 0,
+ "arabic": 657,
+ "days": [
+  {
+   "date": "2026-12-05",
+   "count": 50,
+   "auto": 50
+  }
+ ],
+ "rejectedTotal": 1,
  "dupesBlocked": 0,
  "auto": true,
- "schedule": "04:00 UTC = 08:00 Asia/Dubai"
+ "schedule": "04:00 UTC = 08:00 Asia/Dubai",
+ "lastSuccess": "2026-12-05T00:40:26.662Z",
+ "lastRun": "2026-12-05T00:40:26.662Z"
 }
