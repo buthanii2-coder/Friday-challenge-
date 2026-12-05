@@ -1,0 +1,45 @@
+name: CODE 25 puzzles
+
+on:
+  schedule:
+    - cron: '0 4 * * *'        # 04:00 UTC = 08:00 UAE, every day
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'daily | generate | import'
+        default: 'generate'
+      count:
+        description: 'how many puzzles (generate mode)'
+        default: '50'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: code25-db
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Generate and validate
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            node code25/tools/run.js --mode daily --trigger schedule
+          else
+            node code25/tools/run.js --mode "${{ inputs.mode }}" --count "${{ inputs.count }}" --trigger manual
+          fi
+      - name: Publish
+        run: |
+          git config user.name "code25-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add code25/data
+          git diff --cached --quiet && { echo "nothing to publish"; exit 0; }
+          git commit -qm "CODE 25: puzzles $(TZ=Asia/Dubai date +%F) (${{ github.event_name }})"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done

@@ -1,0 +1,18 @@
+{
+ "history": [],
+ "rejected": [],
+ "total": 670,
+ "core": 670,
+ "byDiff": {
+  "beginner": 185,
+  "intermediate": 255,
+  "advanced": 150,
+  "expert": 80
+ },
+ "arabic": 607,
+ "days": [],
+ "rejectedTotal": 0,
+ "dupesBlocked": 0,
+ "auto": true,
+ "schedule": "04:00 UTC = 08:00 Asia/Dubai"
+}
