@@ -1,0 +1,98 @@
+/* تحدي الجمعة · app layer (by Abdelaziz Alkindi)
+   Loaded on the home page and every game page of the GitHub Pages site.
+   - registers the service worker (installable app, works offline for pages already opened)
+   - home page: launch splash with the credit, and an "install the app" button
+   - game pages opened inside the installed app: a small home button (the app has no browser back bar) */
+(function () {
+  if (window.__fcApp) return; window.__fcApp = 1;
+  var me = document.currentScript, BASE = me ? me.src.replace(/app\.js(\?.*)?$/, '') : './';
+  var HOME = !!(me && me.hasAttribute('data-home'));
+  var CREDIT = 'by Abdelaziz Alkindi';
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var ua = navigator.userAgent, iOS = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    navigator.serviceWorker.register(BASE + 'sw.js', { scope: BASE }).catch(function () {});
+  }
+
+  function css(t) { var s = document.createElement('style'); s.textContent = t; document.head.appendChild(s); }
+  function ready(f) { document.body ? f() : document.addEventListener('DOMContentLoaded', f); }
+
+  css(
+    '.fcapp-splash{position:fixed;inset:0;z-index:2147483600;background:#111;color:#f7f6f2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;' +
+    'font-family:Alexandria,"IBM Plex Sans Arabic",Tahoma,sans-serif;transition:opacity .45s ease,visibility .45s;padding:env(safe-area-inset-top,0) 20px env(safe-area-inset-bottom,0)}' +
+    '.fcapp-splash.out{opacity:0;visibility:hidden}' +
+    '.fcapp-dots{display:flex;gap:10px;direction:ltr}.fcapp-dots i{width:12px;height:12px;border-radius:50%;background:#5a5a56;animation:fcdot 1.2s ease-in-out infinite}' +
+    '.fcapp-dots i:nth-child(n+4):nth-child(-n+6){background:#ea5530}' +
+    '.fcapp-dots i:nth-child(2){animation-delay:.08s}.fcapp-dots i:nth-child(3){animation-delay:.16s}.fcapp-dots i:nth-child(4){animation-delay:.24s}.fcapp-dots i:nth-child(5){animation-delay:.32s}' +
+    '.fcapp-dots i:nth-child(6){animation-delay:.4s}.fcapp-dots i:nth-child(7){animation-delay:.48s}.fcapp-dots i:nth-child(8){animation-delay:.56s}.fcapp-dots i:nth-child(9){animation-delay:.64s}' +
+    '@keyframes fcdot{0%,100%{transform:translateY(0)}40%{transform:translateY(-8px)}}' +
+    '.fcapp-t1{direction:rtl;white-space:nowrap;text-align:center;font-weight:900;font-size:clamp(44px,13vw,92px);line-height:1.3;margin-bottom:6px}.fcapp-t1 em{font-style:normal;color:#ea5530}' +
+    '.fcapp-mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.16em;direction:ltr;font-size:12px;color:#9a9a95}' +
+    '.fcapp-by{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 34px);left:0;right:0;text-align:center;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;direction:ltr;font-size:15px;letter-spacing:.08em;color:#f7f6f2}' +
+    '.fcapp-by b{color:#ea5530;font-weight:700}' +
+    '@media (prefers-reduced-motion:reduce){.fcapp-dots i{animation:none}}' +
+    '.fcapp-install{position:fixed;z-index:2147483000;left:max(12px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;align-items:center;gap:8px;' +
+    'background:#111;color:#f7f6f2;border:0;border-radius:999px;padding:9px 16px;font:700 14px "IBM Plex Sans Arabic",Tahoma,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}' +
+    '.fcapp-install b{color:#ea5530}.fcapp-install.inline{position:static;box-shadow:none;margin-top:4px}' +
+    '.fcapp-sheet{position:fixed;inset:0;z-index:2147483500;background:rgba(17,17,17,.55);display:flex;align-items:flex-end;justify-content:center}' +
+    '.fcapp-sheet>div{background:#f7f6f2;color:#111;width:min(460px,100%);border-radius:22px 22px 0 0;padding:22px 22px calc(env(safe-area-inset-bottom,0px) + 22px);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;direction:rtl}' +
+    '.fcapp-sheet h3{margin:0 0 8px;font:900 22px Alexandria,"IBM Plex Sans Arabic",sans-serif}.fcapp-sheet ol{margin:0 0 14px;padding-inline-start:22px}' +
+    '.fcapp-sheet button{width:100%;background:#111;color:#f7f6f2;border:0;border-radius:12px;padding:12px;font:700 16px "IBM Plex Sans Arabic",Tahoma,sans-serif}' +
+    '.fcapp-sheet small{display:block;text-align:center;margin-top:10px;font-family:"IBM Plex Mono",monospace;direction:ltr;color:#7d7d78;letter-spacing:.06em}' +
+    '.fcapp-home{position:fixed;z-index:2147483000;left:0;top:50%;transform:translateY(-50%);width:30px;height:48px;border-radius:0 14px 14px 0;' +
+    'background:rgba(17,17,17,.62);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.2);-webkit-tap-highlight-color:transparent}' +
+    '.fcapp-home svg{width:18px;height:18px}'
+  );
+
+  function splash() {
+    var d = document.createElement('div'); d.className = 'fcapp-splash'; d.setAttribute('role', 'presentation');
+    d.innerHTML = '<div class="fcapp-dots">' + '<i></i>'.repeat(9) + '</div>' +
+      '<div class="fcapp-t1">تحدي <em>الجمعة</em></div><div class="fcapp-mono">FRIDAY CHALLENGE</div>' +
+      '<div class="fcapp-by">by <b>Abdelaziz Alkindi</b></div>';
+    document.body.appendChild(d);
+    var gone = false, hide = function () { if (gone) return; gone = true; d.classList.add('out'); setTimeout(function () { d.remove(); }, 600); };
+    d.addEventListener('click', hide); setTimeout(hide, 2000);
+  }
+
+  function installUI() {
+    if (standalone) return;
+    var deferred = null, btn = null;
+    function show(onclick) {
+      if (btn) return;
+      btn = document.createElement('button'); btn.className = 'fcapp-install';
+      btn.innerHTML = '<b>⬇</b> نزّل التطبيق'; btn.onclick = onclick;
+      var meta = document.querySelector('header .meta');
+      if (meta) { btn.classList.add('inline'); meta.appendChild(btn); } else document.body.appendChild(btn);
+    }
+    window.addEventListener('beforeinstallprompt', function (e) {
+      e.preventDefault(); deferred = e;
+      show(function () { deferred.prompt(); deferred.userChoice.then(function (c) { if (c.outcome === 'accepted' && btn) { btn.remove(); btn = null; } }); });
+    });
+    window.addEventListener('appinstalled', function () { if (btn) { btn.remove(); btn = null; } });
+    if (iOS) show(function () {
+      var s = document.createElement('div'); s.className = 'fcapp-sheet';
+      s.innerHTML = '<div><h3>نزّل تحدي الجمعة على جوالك</h3><ol>' +
+        '<li>افتح الصفحة في <b>Safari</b>.</li>' +
+        '<li>اضغط زر المشاركة <b>⬆︎</b> تحت.</li>' +
+        '<li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>إضافة</b>.</li></ol>' +
+        '<button type="button">تمام</button><small>' + CREDIT + '</small></div>';
+      s.addEventListener('click', function (e) { if (e.target === s || e.target.tagName === 'BUTTON') s.remove(); });
+      document.body.appendChild(s);
+    });
+  }
+
+  function homeButton() {
+    var a = document.createElement('a'); a.className = 'fcapp-home'; a.href = BASE; a.setAttribute('aria-label', 'الرئيسية');
+    a.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>';
+    document.body.appendChild(a);
+  }
+
+  ready(function () {
+    if (HOME) {
+      var first = true; try { first = !sessionStorage.getItem('fcapp-splash'); sessionStorage.setItem('fcapp-splash', '1'); } catch (e) {}
+      if (first) splash();
+      installUI();
+    } else if (standalone) homeButton();
+  });
+})();

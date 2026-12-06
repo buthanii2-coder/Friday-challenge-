@@ -1,0 +1,22 @@
+{
+  "id": "./",
+  "name": "تحدي الجمعة · by Abdelaziz Alkindi",
+  "short_name": "تحدي الجمعة",
+  "description": "ألعاب تحدي الجمعة للعائلة والربع: أسئلة، حروف، منو أنا، الشفرة ٢٥ وغيرها. by Abdelaziz Alkindi",
+  "author": "Abdelaziz Alkindi",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./?app=1",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#111111",
+  "theme_color": "#111111",
+  "categories": ["games", "entertainment", "education"],
+  "icons": [
+    {"src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable"},
+    {"src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
