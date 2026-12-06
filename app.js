@@ -90,6 +90,13 @@
 
   ready(function () {
     if (HOME) {
+      // app layout: put the arrows on the sides of the cards, so the bottom bar only holds the lucky button
+      var st = document.getElementById('stage');
+      ['prev', 'next'].forEach(function (id) {
+        var b = document.getElementById(id); if (!st || !b) return;
+        b.addEventListener('pointerdown', function (e) { e.stopPropagation(); });
+        st.appendChild(b);
+      });
       var first = true; try { first = !sessionStorage.getItem('fcapp-splash'); sessionStorage.setItem('fcapp-splash', '1'); } catch (e) {}
       if (first) splash();
       installUI();

@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset=utf8><!--FCAPP--><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#111111"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="تحدي الجمعة"><meta name="application-name" content="تحدي الجمعة"><meta name="author" content="Abdelaziz Alkindi"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="./icons/favicon-32.png"><script src="./app.js" data-home defer></script><!--/FCAPP--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}@media (max-width:700px){.top h1{padding-bottom:.22em}.top .meta{margin-top:6px}}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><!--FCAPP--><link rel="manifest" href="./manifest.webmanifest"><meta name="theme-color" content="#111111"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="تحدي الجمعة"><meta name="application-name" content="تحدي الجمعة"><meta name="author" content="Abdelaziz Alkindi"><link rel="apple-touch-icon" href="./icons/apple-touch-icon.png"><link rel="icon" type="image/png" href="./icons/favicon-32.png"><script src="./app.js" data-home defer></script><!--/FCAPP--><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>تحدي الجمعة</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -98,7 +98,35 @@ h1 em{font-style:normal;color:var(--orange)}
 @media (prefers-reduced-motion:reduce){.flip{transition:none}}
 </style>
 
-<main>
+<!--FCAPPHOME--><style>
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+main{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));padding-block:12px 12px;gap:10px;overflow:hidden}
+:root{--cw:min(300px,74vw,calc((100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 345px) / 1.38))}
+.names,.now{display:none!important}
+.stage{flex:1;min-height:0;height:auto;margin-top:0}
+.ring{top:4px}.floor{bottom:4px}.stage{perspective-origin:50% 12%}
+.art{grid-template-rows:minmax(0,1fr);overflow:hidden}.art svg{height:100%;width:auto;max-width:72%;max-height:190px}
+.face{padding:calc(var(--cw) * .06) calc(var(--cw) * .06) calc(var(--cw) * .053)}
+.back p{font-size:calc(var(--cw) * .048);line-height:1.6}
+.specs{margin-top:calc(var(--cw) * .035)}.specs li{font-size:calc(var(--cw) * .046);padding:calc(var(--cw) * .022) 0}
+.go{font-size:calc(var(--cw) * .06);padding:calc(var(--cw) * .04) calc(var(--cw) * .053)}
+.golist{gap:calc(var(--cw) * .025)}.golist .go{font-size:calc(var(--cw) * .053);padding:calc(var(--cw) * .033) calc(var(--cw) * .047)}
+.stage>.arrow{position:absolute;z-index:5;top:calc(4px + var(--ch) / 2);transform:translateY(-50%);width:44px;height:44px;background:rgba(247,246,242,.9);box-shadow:0 4px 14px rgba(0,0,0,.18)}
+.stage>#prev{right:2px}.stage>#next{left:2px}
+.ctrl{flex-wrap:nowrap;min-height:48px}
+@media (max-width:700px){
+ .top{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lbl ins" "ttl ttl" "fri by";align-items:center;gap:8px 10px;padding-bottom:12px}
+ .top>div:first-child,.top .meta{display:contents}
+ .top>div:first-child>.mono{grid-area:lbl;font-size:10px;letter-spacing:.08em;white-space:nowrap;justify-self:start}
+ .top h1{grid-area:ttl;margin:0;font-size:clamp(40px,13vw,62px);line-height:1.2}
+ .top #fri{grid-area:fri;justify-self:start;font-size:13.5px;padding:5px 13px}
+ .top .meta>span:nth-child(2){display:none}
+ .top .meta>span:nth-child(3){grid-area:by;justify-self:end;font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
+ .top .fcapp-install{grid-area:ins;justify-self:end;margin:0;padding:6px 12px;font-size:12.5px}
+ .dots{display:none}
+ .ctrl{justify-content:flex-start}
+}
+</style><!--/FCAPPHOME--><main>
   <header class="top">
     <div>
       <span class="mono">FRIDAY CHALLENGE — 11 GAMES</span>
