@@ -95,6 +95,30 @@ h1 em{font-style:normal;color:var(--orange)}
 .now{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-top:1.5px solid var(--ink);padding-top:10px;margin-top:6px;flex-wrap:wrap}
 .now strong{font-family:var(--f-disp);font-weight:700;font-size:clamp(20px,3.4vw,28px)}
 .hint{color:var(--grey);font-size:13.5px}
+/* all games sheet */
+.allbtn{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--ink);background:var(--paper);color:var(--ink);font-family:var(--f-disp);font-weight:700;font-size:15px}
+.allbtn b{font-family:var(--f-mono);color:var(--orange);font-size:13px}
+.allsheet{position:fixed;inset:0;z-index:2147483100;background:rgba(17,17,17,.5);display:flex;align-items:flex-end;justify-content:center}
+.allsheet[hidden]{display:none!important}
+.allpanel{background:var(--paper);color:var(--ink);width:min(560px,100%);max-height:88dvh;border-radius:22px 22px 0 0;display:flex;flex-direction:column;padding:16px 16px calc(env(safe-area-inset-bottom,0px) + 14px);box-shadow:0 -10px 40px rgba(0,0,0,.3);animation:allup .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes allup{from{transform:translateY(40px);opacity:0}}
+.allhead{display:flex;justify-content:space-between;align-items:center;padding-bottom:10px;border-bottom:1.5px solid var(--ink)}
+.allhead strong{font-family:var(--f-disp);font-weight:900;font-size:24px}
+.allhead button{width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);font-size:16px;display:grid;place-items:center}
+.allfil{display:flex;gap:8px;padding:12px 0 8px;flex-wrap:wrap}
+.allfil button{padding:6px 14px;border-radius:999px;border:1.5px solid var(--ink);font-family:var(--f-disp);font-weight:700;font-size:14px}
+.allfil button.on{background:var(--ink);color:var(--paper)}
+.alllist{list-style:none;margin:0;padding:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.alllist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--hair)}
+.alllist .an{display:flex;flex-direction:column;gap:5px;min-width:0}
+.alllist .an b{font-family:var(--f-disp);font-weight:700;font-size:17px;line-height:1.3}
+.alllist .tg{display:flex;gap:5px;flex-wrap:wrap}
+.alllist .tg span{font-size:12px;font-weight:700;padding:2px 9px;border-radius:999px;background:#ebe9e2;color:#333}
+.alllist .tg span.solo{background:#e6eefc;color:#1f4fb3}.alllist .tg span.teams{background:#fde7e1;color:#b13a17}.alllist .tg span.group{background:#e4f5e9;color:#1d7a3d}
+.alllist .ago{display:flex;flex-direction:column;gap:6px;flex-shrink:0}
+.alllist .ago a{display:inline-flex;justify-content:center;padding:8px 14px;border-radius:10px;background:var(--orange);color:#fff;text-decoration:none;font-family:var(--f-disp);font-weight:700;font-size:14px;white-space:nowrap}
+.alllist .ago a+a{background:var(--ink)}
+.alllist .paused{opacity:.5}
 @media (prefers-reduced-motion:reduce){.flip{transition:none}}
 </style>
 
@@ -117,7 +141,8 @@ main{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bot
 @media (max-width:700px){
  .top{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lbl ins" "ttl ttl" "fri by";align-items:center;gap:8px 10px;padding-bottom:12px}
  .top>div:first-child,.top .meta{display:contents}
- .top>div:first-child>.mono{grid-area:lbl;font-size:10px;letter-spacing:.08em;white-space:nowrap;justify-self:start}
+ .top>div:first-child>.mono{display:none}
+ .top .allbtn{grid-area:lbl;justify-self:start;padding:6px 13px;font-size:13.5px}
  .top h1{grid-area:ttl;margin:0;font-size:clamp(40px,13vw,62px);line-height:1.2}
  .top #fri{grid-area:fri;justify-self:start;font-size:13.5px;padding:5px 13px}
  .top .meta>span:nth-child(2){display:none}
@@ -136,6 +161,7 @@ main{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bot
       <span class="fri" id="fri"></span>
       <span class="mono" style="color:var(--grey)">DRAG · TAP · PLAY</span>
       <span class="mono" style="color:var(--accent);font-weight:700">BY ABDELAZIZ ALKINDI</span>
+      <button class="allbtn" id="allBtn" type="button">☰ كل الألعاب <b id="allN"></b></button>
     </div>
   </header>
 
@@ -155,6 +181,7 @@ main{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bot
 
   <div class="now"><strong id="nowName"></strong><span class="hint">اسحب البطاقات يمين ويسار، واضغط البطاقة الأمامية لتقلبها.</span></div>
 </main>
+<div class="allsheet" id="allSheet" hidden><div class="allpanel" role="dialog" aria-modal="true" aria-label="كل الألعاب"><div class="allhead"><strong>كل الألعاب</strong><button type="button" id="allClose" aria-label="إغلاق">✕</button></div><div class="allfil" id="allFil"></div><ul class="alllist" id="allList"></ul></div></div>
 
 <script>
 document.documentElement.lang='ar';
@@ -163,48 +190,49 @@ document.documentElement.dir='rtl';
 const GAMES = [
   {theme:'t-black', code:'QUIZ', name:'تحدي الأسئلة الإسلامية', short:'الأسئلة الإسلامية',
    desc:'مواجهة في القرآن والسيرة والأنبياء والصحابة. كل لاعب يقرأ السؤال على خصمه والوقت يركض.',
-   stats:[['PLAYERS','1–2'],['Q','60+']], specs:[['اللاعبون','اثنان أو فردي'],['الوقت','٥ إلى ١٥ ثانية للسؤال'],['المواضيع','٧ أقسام']],
+   tags:['solo','teams'], stats:[['PLAYERS','1–2'],['Q','580+']], specs:[['اللاعبون','اثنان أو فردي'],['الوقت','٥ إلى ١٥ ثانية للسؤال'],['المواضيع','٧ أقسام']],
    url:'./islamic/', art:'crescent'},
   {theme:'t-orange', code:'GENIUS', name:'تحدي العباقرة', short:'العباقرة',
    desc:'برنامج مسابقات على شاشة وحدة بين فريقين: أوجد الفروق، الشيء المفقود، الشكل المختلف، فك الرموز، وتحدي الألوان.',
-   stats:[['TEAMS','2'],['ROUNDS','5']], specs:[['اللاعبون','فريقان مع مقدّم'],['الشاشة','تلفزيون أو لابتوب'],['الجولات','خمس جولات']],
+   tags:['teams','group'], stats:[['TEAMS','2'],['ROUNDS','5']], specs:[['اللاعبون','فريقان مع مقدّم'],['الشاشة','تلفزيون أو لابتوب'],['الجولات','خمس جولات']],
    url:'./genius/', art:'bulb'},
   {theme:'t-white', code:'MEMORY', name:'تحدي الذاكرة', short:'الذاكرة',
    desc:'لوحة أشكال وألوان وأرقام أو صورة تظهر عشر ثوانٍ بس، وبعدها أسئلة عن كل تفصيلة. المستوى يصعب كل ما نجحت.',
-   stats:[['SHOW','10s'],['LEVELS','4']], specs:[['اللاعبون','فردي'],['وقت الحفظ','١٠ ثوانٍ'],['الأنواع','الصور والأشكال']],
+   tags:['solo'], stats:[['SHOW','10s'],['LEVELS','4']], specs:[['اللاعبون','فردي'],['وقت الحفظ','١٠ ثوانٍ'],['الأنواع','الصور والأشكال']],
    url:'./memory/', art:'grid'},
   {theme:'t-black', code:'NO-PHILO', name:'لا تتفلسف', short:'لا تتفلسف',
    desc:'لوحة أسئلة من ١٠٠ إلى ٥٠٠ نقطة. اختار نسخة السفر أو نسخة ميزون للمعلومات العامة.',
-   stats:[['TEAMS','1–3'],['EDITIONS','2']], specs:[['اللاعبون','بروحك أو فريقين أو ثلاثة'],['المساعدات','اتصال، دبل، خيارات']],
+   tags:['solo','teams'], stats:[['TEAMS','1–3'],['EDITIONS','2']], specs:[['اللاعبون','بروحك أو فريقين أو ثلاثة'],['المساعدات','اتصال، دبل، خيارات']],
    url:'./travel/', art:'plane',
    links:[['✈ نسخة السفر','./travel/'],['نسخة ميزون','./maison/']]},
-  {theme:'t-orange', code:'TAYEB', name:'منو أطيب الطيبين؟', short:'أطيب الطيبين',
-   desc:'تعرف علوم الأوّلين؟ أسئلة عن كلمات البحر والنخل، أمثال الأوّلين، الخراريف، وسنع المجلس والقهوة.',
-   stats:[['TEAMS','1–2'],['Q','40']], specs:[['الأقسام','كلمات، أمثال، خراريف، سنع'],['اللعب','بروحك أو فريقين'],['الجوال','جهاز واحد']],
-   url:'./tayeb/', art:'dallah'},
+  {theme:'t-orange', code:'TAYEB', name:'تحدي جيلين', short:'تحدي جيلين', tags:['solo','teams','group'],
+   desc:'جيل الطيبين ضد Gen Z: كل جيل يُسأل عن زمن الثاني. وفيه «تراث الطيبين»: كلمات البحر والنخل، أمثال الأوّلين، الخراريف، وسنع المجلس.',
+   stats:[['TEAMS','1–2'],['Q','580+']], specs:[['الأوضاع','جيل ضد جيل، تراث الطيبين'],['اللعب','بروحك أو فريقين'],['الجوال','جهاز واحد']],
+   url:'./tayeb/', art:'dallah',
+   links:[['جيل ضد جيل','./tayeb/'],['📼 تراث الطيبين','./tayeb/#heritage']]},
   {theme:'t-white', code:'WHO-AM-I', name:'منو أنا؟', short:'منو أنا',
    desc:'الكل يشوف الشخصية إلا اللي عليه الدور. اسأل، خمّن، أو وصّف لربعك بدون الكلمات الممنوعة. ممثلين، لاعبين، وشخصيات كرتون.',
-   stats:[['PLAYERS','1–12'],['MODES','6']], specs:[['الأوضاع','اللمة، الفرق، السرعة، جيل ضد جيل، ممنوع تقول، تحدي فردي'],['اللاعبون','بروحك، أو لين ١٢ لاعب، أو ٢–٤ فرق'],['الجوال','جهاز واحد']],
+   tags:['solo','teams','group'], stats:[['PLAYERS','1–12'],['MODES','6']], specs:[['الأوضاع','اللمة، الفرق، السرعة، جيل ضد جيل، ممنوع تقول، تحدي فردي'],['اللاعبون','بروحك، أو لين ١٢ لاعب، أو ٢–٤ فرق'],['الجوال','جهاز واحد']],
    url:'./mnuana/', art:'who'},
   {theme:'t-black', code:'HUROOF', name:'حروف', short:'حروف',
    desc:'لوحة خلايا سداسية فيها حروف. اختار حرف، وأول فريق يضغط الجرس ويجاوب صح يلوّن الخلية. الأخضر يوصل فوق بتحت، والأحمر يمين بيسار.',
-   stats:[['TEAMS','2'],['Q','149']], specs:[['الفرق','أخضر ضد أحمر'],['المقدم','يعتمد الإجابات'],['العرض','جوال أو شاشة عريضة']],
+   tags:['teams','group'], stats:[['TEAMS','2'],['Q','700+']], specs:[['الفرق','أخضر ضد أحمر'],['المقدم','يعتمد الإجابات'],['العرض','جوال أو شاشة عريضة']],
    url:'./huroof/', art:'hex'},
   {theme:'t-orange', code:'NAME-ANIMAL', name:'إنسان حيوان جماد', short:'إنسان حيوان جماد',
    desc:'النظام يطلع لك حرف، وأنت تسابق العدّاد: إنسان، حيوان، نبات، جماد، بلاد وأكثر. الكلمات باللهجة الإماراتية مقبولة.',
-   stats:[['MODES','4'],['LETTERS','28']], specs:[['الأوضاع','كلاسيكي، البقاء، تحدي ٢٨ حرف، أنا أختار الحرف'],['المستوى','من سهل ٩٠ ثانية لين مستحيل ٣٠'],['اللعب','بروحك أو مع ربعك']],
+   tags:['solo','group'], stats:[['MODES','4'],['LETTERS','28']], specs:[['الأوضاع','كلاسيكي، البقاء، تحدي ٢٨ حرف، أنا أختار الحرف'],['المستوى','من سهل ٩٠ ثانية لين مستحيل ٣٠'],['اللعب','بروحك أو مع ربعك']],
    url:'./insan/', art:'box'},
   {theme:'t-white', code:'MIND-READ', name:'تتحداني أخمن؟', short:'تتحداني أخمن',
    desc:'فكّر في أي شخصية: خليجية، عربية، عالمية أو كرتونية. الحكيم يسألك وإنت تجاوب بصراحة، وهو يخمّن منو في بالك.',
-   stats:[['PLAYERS','1'],['CHARS','500']], specs:[['الفكرة','الحكيم يقرا أفكارك'],['الشخصيات','ممثلين، مغنين، لاعبين، كرتون'],['الجوال','جهاز واحد']],
+   tags:['solo','group'], stats:[['PLAYERS','1'],['CHARS','3200+']], specs:[['الفكرة','الحكيم يقرا أفكارك'],['الشخصيات','ممثلين، مغنين، لاعبين، كرتون'],['الجوال','جهاز واحد']],
    url:'./akinator/', art:'orb'},
   {theme:'t-black', code:'REBUS', name:'فكّ الرمز', short:'فكّ الرمز',
    desc:'صورتين أو ثلاث، انطقها واجمعها واكتشف الكلمة أو المثل أو الشخصية المخفية. فيه مكس عربي × إنجليزي، أمثال إماراتية، ومناطق الإمارات.',
-   stats:[['PUZZLES','400+'],['MODES','6']], specs:[['الأوضاع','فردي، فرق، BUZZ، سرعة، يومي، مقدّم'],['الأقسام','١٥ قسم'],['الجديد','٥٠ لغز يومياً']],
+   tags:['solo','teams','group'], stats:[['PUZZLES','700+'],['MODES','6']], specs:[['الأوضاع','فردي، فرق، BUZZ، سرعة، يومي، مقدّم'],['الأقسام','١٥ قسم'],['الجديد','٥٠ لغز يومياً']],
    url:'./fakrmz/', art:'rebus'},
   {theme:'t-orange', code:'CODE-25', name:'CODE 25 · الشفرة ٢٥', short:'الشفرة ٢٥',
    desc:'لوحة ٢٥ كلمة وفريقين: العنابي والسماوي. القائد يعطي تلميحة بكلمة ورقم، والمخمّنين يكشفون كلماتهم ويتجنبون القاتل.',
-   stats:[['TEAMS','2'],['PUZZLES','670+']], specs:[['الأوضاع','محلي، ضد الذكاء، تعاوني، يومي، أونلاين'],['اللغة','عربي وإنجليزي ونسخة خليجية'],['الجديد','٥٠ لغز يومياً']],
+   tags:['teams','group'], stats:[['TEAMS','2'],['PUZZLES','670+']], specs:[['الأوضاع','محلي، ضد الذكاء، تعاوني، يومي، أونلاين'],['اللغة','عربي وإنجليزي ونسخة خليجية'],['الجديد','٥٠ لغز يومياً']],
    url:'./code25/', art:'code25'}
 ];
 
@@ -373,6 +401,30 @@ shuffleBtn.onclick = ()=>{
     }
   }, 30);
 };
+
+/* all games: list by name, tagged solo / teams / group, with filters */
+(function(){
+  const TAGN = {solo:'فردي', teams:'فريقين', group:'للّمة'};
+  const sheet = document.getElementById('allSheet'), list = document.getElementById('allList'), fil = document.getElementById('allFil');
+  document.getElementById('allN').textContent = AR(GAMES.filter(g=>!g.paused).length);
+  let f = 'all';
+  function render(){
+    fil.innerHTML = [['all','الكل'],['solo','فردي'],['teams','فريقين'],['group','للّمة']].map(([k,l])=>`<button type="button" data-f="${k}" class="${k===f?'on':''}">${l}</button>`).join('');
+    list.innerHTML = GAMES.filter(g=>f==='all'||(g.tags||[]).includes(f)).map(g=>{
+      const tags = (g.tags||[]).map(t=>`<span class="${t}">${TAGN[t]}</span>`).join('');
+      const go = g.paused ? '<span class="hint">موقفة حالياً</span>' :
+        (g.links||[[ 'العب', g.url ]]).map(([l,u])=>`<a href="${u}" target="_top">${esc(l)}</a>`).join('');
+      return `<li class="${g.paused?'paused':''}"><div class="an"><b>${esc(g.name)}</b><div class="tg">${tags}</div></div><div class="ago">${go}</div></li>`;
+    }).join('');
+  }
+  fil.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b){ f=b.dataset.f; render(); } });
+  const open = ()=>{ f='all'; render(); sheet.hidden=false; document.getElementById('allClose').focus(); };
+  const close = ()=>{ sheet.hidden=true; };
+  document.getElementById('allBtn').addEventListener('click', open);
+  document.getElementById('allClose').addEventListener('click', close);
+  sheet.addEventListener('click', e=>{ if(e.target===sheet) close(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape' && !sheet.hidden) close(); });
+})();
 
 /* days until Friday */
 (function(){
