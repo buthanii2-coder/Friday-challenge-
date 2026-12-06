@@ -3351,7 +3351,7 @@ function Library({ back }) {
 }
 // ===================== التطبيق =====================
 function App() {
-    const [screen, setScreen] = useState(/heritage/.test(location.hash)?"heritage":"welcome");
+    const [screen, setScreen] = useState(/heritage/.test(location.hash)?"heritage":/teams/.test(location.hash)?"teams":"welcome");
     const [theme, setTheme] = useState(store.get("tj.theme", "neutral"));
     const [settings, setSettingsState] = useState(loadSettings());
     const [config, setConfig] = useState(null);

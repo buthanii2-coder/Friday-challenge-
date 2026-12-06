@@ -119,6 +119,9 @@ h1 em{font-style:normal;color:var(--orange)}
 .alllist .ago a{display:inline-flex;justify-content:center;padding:8px 14px;border-radius:10px;background:var(--orange);color:#fff;text-decoration:none;font-family:var(--f-disp);font-weight:700;font-size:14px;white-space:nowrap}
 .alllist .ago a+a{background:var(--ink)}
 .alllist .paused{opacity:.5}
+.alllist .al{font-size:13.5px;color:#55554f;line-height:1.45}
+.alllist .tg span.who{background:transparent;color:#55554f;padding:2px 2px;font-weight:500}
+.allbtn.on{background:var(--ink);color:var(--paper)}.ctrl .allbtn{padding:12px 18px}
 @media (prefers-reduced-motion:reduce){.flip{transition:none}}
 </style>
 
@@ -141,15 +144,14 @@ main{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bot
 @media (max-width:700px){
  .top{display:grid;grid-template-columns:1fr auto;grid-template-areas:"lbl ins" "ttl ttl" "fri by";align-items:center;gap:8px 10px;padding-bottom:12px}
  .top>div:first-child,.top .meta{display:contents}
- .top>div:first-child>.mono{display:none}
- .top .allbtn{grid-area:lbl;justify-self:start;padding:6px 13px;font-size:13.5px}
+ .top>div:first-child>.mono{grid-area:lbl;font-size:10px;letter-spacing:.08em;white-space:nowrap;justify-self:start;min-height:34px;display:flex;align-items:center}
  .top h1{grid-area:ttl;margin:0;font-size:clamp(40px,13vw,62px);line-height:1.2}
  .top #fri{grid-area:fri;justify-self:start;font-size:13.5px;padding:5px 13px}
  .top .meta>span:nth-child(2){display:none}
  .top .meta>span:nth-child(3){grid-area:by;justify-self:end;font-size:10.5px;letter-spacing:.06em;white-space:nowrap}
- .top .fcapp-install{grid-area:ins;justify-self:end;margin:0;padding:6px 12px;font-size:12.5px}
+ .top .fcapp-install{grid-area:ins;justify-self:end;margin:0 0 0 118px;padding:0;width:34px;height:34px;justify-content:center;font-size:0}.top .fcapp-install b{font-size:15px}
  .dots{display:none}
- .ctrl{justify-content:flex-start}
+ .ctrl{justify-content:center;gap:10px}.ctrl .allbtn{padding:12px 14px;font-size:15px}.shuffle{padding:12px 16px}
 }
 </style><!--/FCAPPHOME--><main>
   <header class="top">
@@ -161,7 +163,6 @@ main{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bot
       <span class="fri" id="fri"></span>
       <span class="mono" style="color:var(--grey)">DRAG · TAP · PLAY</span>
       <span class="mono" style="color:var(--accent);font-weight:700">BY ABDELAZIZ ALKINDI</span>
-      <button class="allbtn" id="allBtn" type="button">☰ كل الألعاب <b id="allN"></b></button>
     </div>
   </header>
 
@@ -175,6 +176,7 @@ main{height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bot
     <div class="dots" id="dots" role="tablist"></div>
     <button class="arrow" id="next" aria-label="البطاقة التالية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
     <button class="shuffle" id="shuffle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>خلّ الحظ يختار</button>
+    <button class="allbtn" id="allBtn" type="button">☰ كل الألعاب <b id="allN"></b></button>
   </div>
 
   <div class="names" id="names"></div>
@@ -190,49 +192,49 @@ document.documentElement.dir='rtl';
 const GAMES = [
   {theme:'t-black', code:'QUIZ', name:'تحدي الأسئلة الإسلامية', short:'الأسئلة الإسلامية',
    desc:'مواجهة في القرآن والسيرة والأنبياء والصحابة. كل لاعب يقرأ السؤال على خصمه والوقت يركض.',
-   tags:['solo','teams'], stats:[['PLAYERS','1–2'],['Q','580+']], specs:[['اللاعبون','اثنان أو فردي'],['الوقت','٥ إلى ١٥ ثانية للسؤال'],['المواضيع','٧ أقسام']],
+   line:'أسئلة القرآن والسيرة، مواجهة على جهاز واحد', who:'لاعب أو لاعبين', tags:['solo','teams'], stats:[['PLAYERS','1–2'],['Q','582'/*cnt:islamic*/]], specs:[['اللاعبون','اثنان أو فردي'],['الوقت','٥ إلى ١٥ ثانية للسؤال'],['المواضيع','٧ أقسام']],
    url:'./islamic/', art:'crescent'},
   {theme:'t-orange', code:'GENIUS', name:'تحدي العباقرة', short:'العباقرة',
    desc:'برنامج مسابقات على شاشة وحدة بين فريقين: أوجد الفروق، الشيء المفقود، الشكل المختلف، فك الرموز، وتحدي الألوان.',
-   tags:['teams','group'], stats:[['TEAMS','2'],['ROUNDS','5']], specs:[['اللاعبون','فريقان مع مقدّم'],['الشاشة','تلفزيون أو لابتوب'],['الجولات','خمس جولات']],
+   line:'برنامج مسابقات بخمس جولات مع مقدّم', who:'فريقين ومقدّم', tags:['teams','group'], stats:[['TEAMS','2'],['ROUNDS','5']], specs:[['اللاعبون','فريقان مع مقدّم'],['الشاشة','تلفزيون أو لابتوب'],['الجولات','خمس جولات']],
    url:'./genius/', art:'bulb'},
   {theme:'t-white', code:'MEMORY', name:'تحدي الذاكرة', short:'الذاكرة',
    desc:'لوحة أشكال وألوان وأرقام أو صورة تظهر عشر ثوانٍ بس، وبعدها أسئلة عن كل تفصيلة. المستوى يصعب كل ما نجحت.',
-   tags:['solo'], stats:[['SHOW','10s'],['LEVELS','4']], specs:[['اللاعبون','فردي'],['وقت الحفظ','١٠ ثوانٍ'],['الأنواع','الصور والأشكال']],
+   line:'احفظ اللوحة بعشر ثوانٍ وجاوب عن تفاصيلها', who:'لاعب واحد', tags:['solo'], stats:[['SHOW','10s'],['LEVELS','4']], specs:[['اللاعبون','فردي'],['وقت الحفظ','١٠ ثوانٍ'],['الأنواع','الصور والأشكال']],
    url:'./memory/', art:'grid'},
   {theme:'t-black', code:'NO-PHILO', name:'لا تتفلسف', short:'لا تتفلسف',
    desc:'لوحة أسئلة من ١٠٠ إلى ٥٠٠ نقطة. اختار نسخة السفر أو نسخة ميزون للمعلومات العامة.',
-   tags:['solo','teams'], stats:[['TEAMS','1–3'],['EDITIONS','2']], specs:[['اللاعبون','بروحك أو فريقين أو ثلاثة'],['المساعدات','اتصال، دبل، خيارات']],
+   line:'لوحة أسئلة من ١٠٠ لين ٥٠٠ نقطة: سفر أو معلومات عامة', who:'بروحك أو ٢–٣ فرق', tags:['solo','teams'], stats:[['TEAMS','1–3'],['EDITIONS','2']], specs:[['اللاعبون','بروحك أو فريقين أو ثلاثة'],['المساعدات','اتصال، دبل، خيارات']],
    url:'./travel/', art:'plane',
    links:[['✈ نسخة السفر','./travel/'],['نسخة ميزون','./maison/']]},
-  {theme:'t-orange', code:'TAYEB', name:'تحدي جيلين', short:'تحدي جيلين', tags:['solo','teams','group'],
+  {theme:'t-orange', code:'TAYEB', name:'تحدي جيلين', short:'تحدي جيلين', line:'الطيبين ضد Gen Z، وأسئلة تراث البحر والنخل والسنع', who:'بروحك أو فريقين', go:{teams:'#teams'}, tags:['solo','teams','group'],
    desc:'جيل الطيبين ضد Gen Z: كل جيل يُسأل عن زمن الثاني. وفيه «تراث الطيبين»: كلمات البحر والنخل، أمثال الأوّلين، الخراريف، وسنع المجلس.',
-   stats:[['TEAMS','1–2'],['Q','580+']], specs:[['الأوضاع','جيل ضد جيل، تراث الطيبين'],['اللعب','بروحك أو فريقين'],['الجوال','جهاز واحد']],
+   stats:[['TEAMS','1–2'],['Q','588'/*cnt:tayeb*/]], specs:[['الأوضاع','جيل ضد جيل، تراث الطيبين'],['اللعب','بروحك أو فريقين'],['الجوال','جهاز واحد']],
    url:'./tayeb/', art:'dallah',
    links:[['جيل ضد جيل','./tayeb/'],['📼 تراث الطيبين','./tayeb/#heritage']]},
   {theme:'t-white', code:'WHO-AM-I', name:'منو أنا؟', short:'منو أنا',
    desc:'الكل يشوف الشخصية إلا اللي عليه الدور. اسأل، خمّن، أو وصّف لربعك بدون الكلمات الممنوعة. ممثلين، لاعبين، وشخصيات كرتون.',
-   tags:['solo','teams','group'], stats:[['PLAYERS','1–12'],['MODES','6']], specs:[['الأوضاع','اللمة، الفرق، السرعة، جيل ضد جيل، ممنوع تقول، تحدي فردي'],['اللاعبون','بروحك، أو لين ١٢ لاعب، أو ٢–٤ فرق'],['الجوال','جهاز واحد']],
+   line:'الكل يشوف الشخصية إلا اللي عليه الدور', who:'بروحك، لين ١٢ لاعب، أو ٢–٤ فرق', tags:['solo','teams','group'], stats:[['PLAYERS','1–12'],['MODES','6']], specs:[['الأوضاع','اللمة، الفرق، السرعة، جيل ضد جيل، ممنوع تقول، تحدي فردي'],['اللاعبون','بروحك، أو لين ١٢ لاعب، أو ٢–٤ فرق'],['الجوال','جهاز واحد']],
    url:'./mnuana/', art:'who'},
   {theme:'t-black', code:'HUROOF', name:'حروف', short:'حروف',
    desc:'لوحة خلايا سداسية فيها حروف. اختار حرف، وأول فريق يضغط الجرس ويجاوب صح يلوّن الخلية. الأخضر يوصل فوق بتحت، والأحمر يمين بيسار.',
-   tags:['teams','group'], stats:[['TEAMS','2'],['Q','700+']], specs:[['الفرق','أخضر ضد أحمر'],['المقدم','يعتمد الإجابات'],['العرض','جوال أو شاشة عريضة']],
+   line:'خلايا حروف، أول فريق يجاوب صح يلوّن الخلية', who:'فريقين ومقدّم', tags:['teams','group'], stats:[['TEAMS','2'],['Q','700'/*cnt:huroof*/]], specs:[['الفرق','أخضر ضد أحمر'],['المقدم','يعتمد الإجابات'],['العرض','جوال أو شاشة عريضة']],
    url:'./huroof/', art:'hex'},
   {theme:'t-orange', code:'NAME-ANIMAL', name:'إنسان حيوان جماد', short:'إنسان حيوان جماد',
    desc:'النظام يطلع لك حرف، وأنت تسابق العدّاد: إنسان، حيوان، نبات، جماد، بلاد وأكثر. الكلمات باللهجة الإماراتية مقبولة.',
-   tags:['solo','group'], stats:[['MODES','4'],['LETTERS','28']], specs:[['الأوضاع','كلاسيكي، البقاء، تحدي ٢٨ حرف، أنا أختار الحرف'],['المستوى','من سهل ٩٠ ثانية لين مستحيل ٣٠'],['اللعب','بروحك أو مع ربعك']],
+   line:'طلع كلمات بالحرف قبل لا يخلص العدّاد', who:'بروحك أو مع الربع', tags:['solo','group'], stats:[['MODES','4'],['LETTERS','28']], specs:[['الأوضاع','كلاسيكي، البقاء، تحدي ٢٨ حرف، أنا أختار الحرف'],['المستوى','من سهل ٩٠ ثانية لين مستحيل ٣٠'],['اللعب','بروحك أو مع ربعك']],
    url:'./insan/', art:'box'},
   {theme:'t-white', code:'MIND-READ', name:'تتحداني أخمن؟', short:'تتحداني أخمن',
    desc:'فكّر في أي شخصية: خليجية، عربية، عالمية أو كرتونية. الحكيم يسألك وإنت تجاوب بصراحة، وهو يخمّن منو في بالك.',
-   tags:['solo','group'], stats:[['PLAYERS','1'],['CHARS','3200+']], specs:[['الفكرة','الحكيم يقرا أفكارك'],['الشخصيات','ممثلين، مغنين، لاعبين، كرتون'],['الجوال','جهاز واحد']],
+   line:'فكّر في شخصية والحكيم يخمّنها', who:'لاعب واحد والربع يتابعون', tags:['solo','group'], stats:[['PLAYERS','1'],['CHARS','3214'/*cnt:akinator*/]], specs:[['الفكرة','الحكيم يقرا أفكارك'],['الشخصيات','ممثلين، مغنين، لاعبين، كرتون'],['الجوال','جهاز واحد']],
    url:'./akinator/', art:'orb'},
   {theme:'t-black', code:'REBUS', name:'فكّ الرمز', short:'فكّ الرمز',
    desc:'صورتين أو ثلاث، انطقها واجمعها واكتشف الكلمة أو المثل أو الشخصية المخفية. فيه مكس عربي × إنجليزي، أمثال إماراتية، ومناطق الإمارات.',
-   tags:['solo','teams','group'], stats:[['PUZZLES','700+'],['MODES','6']], specs:[['الأوضاع','فردي، فرق، BUZZ، سرعة، يومي، مقدّم'],['الأقسام','١٥ قسم'],['الجديد','٥٠ لغز يومياً']],
+   line:'اجمع الصور واكتشف الكلمة أو المثل المخفي', who:'بروحك أو فرق', tags:['solo','teams','group'], stats:[['PUZZLES','711'/*cnt:fakrmz*/],['MODES','6']], specs:[['الأوضاع','فردي، فرق، BUZZ، سرعة، يومي، مقدّم'],['الأقسام','١٥ قسم'],['الجديد','٥٠ لغز يومياً']],
    url:'./fakrmz/', art:'rebus'},
   {theme:'t-orange', code:'CODE-25', name:'CODE 25 · الشفرة ٢٥', short:'الشفرة ٢٥',
    desc:'لوحة ٢٥ كلمة وفريقين: العنابي والسماوي. القائد يعطي تلميحة بكلمة ورقم، والمخمّنين يكشفون كلماتهم ويتجنبون القاتل.',
-   tags:['teams','group'], stats:[['TEAMS','2'],['PUZZLES','670+']], specs:[['الأوضاع','محلي، ضد الذكاء، تعاوني، يومي، أونلاين'],['اللغة','عربي وإنجليزي ونسخة خليجية'],['الجديد','٥٠ لغز يومياً']],
+   line:'القائد يلمّح بكلمة ورقم وفريقه يكشف كلماته', who:'فريقين على جهاز واحد', go:{teams:'#teams'}, tags:['teams','group'], stats:[['TEAMS','2'],['PUZZLES','770'/*cnt:code25*/]], specs:[['الأوضاع','محلي، ضد الذكاء، تعاوني، يومي، أونلاين'],['اللغة','عربي وإنجليزي ونسخة خليجية'],['الجديد','٥٠ لغز يومياً']],
    url:'./code25/', art:'code25'}
 ];
 
@@ -385,7 +387,7 @@ function tone(f,d,v=.08,type='square',at=0){
 const shuffleBtn = document.getElementById('shuffle');
 shuffleBtn.onclick = ()=>{
   shuffleBtn.disabled = true; cards.forEach(c=>c.classList.remove('flipped'));
-  const live = GAMES.map((g,i)=>g.paused?-1:i).filter(i=>i>=0);
+  const live = GAMES.map((g,i)=>g.paused?-1:i).filter(i=>i>=0 && (!window.FCF || window.FCF==='all' || (GAMES[i].tags||[]).includes(window.FCF)));
   const pick = live[Math.floor(Math.random()*live.length)];
   const base = Math.round(target/STEP)*STEP, want = -pick*STEP;
   const final = base - 360*3 + norm(want - base) - (norm(want-base) > 0 ? 360 : 0);
@@ -404,21 +406,25 @@ shuffleBtn.onclick = ()=>{
 
 /* all games: list by name, tagged solo / teams / group, with filters */
 (function(){
-  const TAGN = {solo:'فردي', teams:'فريقين', group:'للّمة'};
+  const TAGN = {solo:'بروحي', teams:'فريقين', group:'لَمّة'};
   const sheet = document.getElementById('allSheet'), list = document.getElementById('allList'), fil = document.getElementById('allFil');
-  document.getElementById('allN').textContent = AR(GAMES.filter(g=>!g.paused).length);
-  let f = 'all';
+  const btn = document.getElementById('allBtn');
+  let f = 'all'; window.FCF = 'all';
+  const inF = g => f==='all' || (g.tags||[]).includes(f);
+  function label(){ btn.innerHTML = '☰ ' + (f==='all' ? 'كل الألعاب' : TAGN[f]) + ' <b id="allN">' + AR(GAMES.filter(g=>!g.paused && inF(g)).length) + '</b>'; btn.classList.toggle('on', f!=='all'); }
+  label();
   function render(){
-    fil.innerHTML = [['all','الكل'],['solo','فردي'],['teams','فريقين'],['group','للّمة']].map(([k,l])=>`<button type="button" data-f="${k}" class="${k===f?'on':''}">${l}</button>`).join('');
-    list.innerHTML = GAMES.filter(g=>f==='all'||(g.tags||[]).includes(f)).map(g=>{
+    fil.innerHTML = [['all','الكل'],['solo','بروحي'],['teams','فريقين'],['group','لَمّة']].map(([k,l])=>`<button type="button" data-f="${k}" class="${k===f?'on':''}">${l}</button>`).join('');
+    list.innerHTML = GAMES.filter(inF).map(g=>{
       const tags = (g.tags||[]).map(t=>`<span class="${t}">${TAGN[t]}</span>`).join('');
+      const h = (g.go && g.go[f]) || '';
       const go = g.paused ? '<span class="hint">موقفة حالياً</span>' :
-        (g.links||[[ 'العب', g.url ]]).map(([l,u])=>`<a href="${u}" target="_top">${esc(l)}</a>`).join('');
-      return `<li class="${g.paused?'paused':''}"><div class="an"><b>${esc(g.name)}</b><div class="tg">${tags}</div></div><div class="ago">${go}</div></li>`;
+        (g.links||[[ 'العب الآن', g.url ]]).map(([l,u],j)=>`<a href="${j===0 && h && !u.includes('#') ? u+h : u}" target="_top">${esc(l)}</a>`).join('');
+      return `<li class="${g.paused?'paused':''}"><div class="an"><b>${esc(g.name)}</b>${g.line?`<span class="al">${esc(g.line)}</span>`:''}<div class="tg">${tags}${g.who?`<span class="who">👥 ${esc(g.who)}</span>`:''}</div></div><div class="ago">${go}</div></li>`;
     }).join('');
   }
-  fil.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b){ f=b.dataset.f; render(); } });
-  const open = ()=>{ f='all'; render(); sheet.hidden=false; document.getElementById('allClose').focus(); };
+  fil.addEventListener('click', e=>{ const b=e.target.closest('button'); if(b){ f=window.FCF=b.dataset.f; render(); label(); } });
+  const open = ()=>{ render(); sheet.hidden=false; document.getElementById('allClose').focus(); };
   const close = ()=>{ sheet.hidden=true; };
   document.getElementById('allBtn').addEventListener('click', open);
   document.getElementById('allClose').addEventListener('click', close);
@@ -433,4 +439,4 @@ shuffleBtn.onclick = ()=>{
 })();
 </script>
 
-<!--FCNET--><script>window.FCNET_CFG={game:'home',home:true,base:'./',label:'تحدي الجمعة',pos:'bl',nobuzz:true};</script><script src="fcnet.js"></script><!--/FCNET--></body></html>
+<!--FCNET--><script>window.FCNET_CFG={game:'home',home:true,base:'./',label:'تحدي الجمعة',pos:'bl',nobuzz:true,uicss:'@media (max-width:700px){.fab{top:calc(env(safe-area-inset-top,0px) + 10px);bottom:auto;height:34px;padding:0 12px;font-size:13px}}'};</script><script src="fcnet.js"></script><!--/FCNET--></body></html>
