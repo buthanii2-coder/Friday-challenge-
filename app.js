@@ -40,6 +40,22 @@
     '.fcapp-sheet h3{margin:0 0 8px;font:900 22px Alexandria,"IBM Plex Sans Arabic",sans-serif}.fcapp-sheet ol{margin:0 0 14px;padding-inline-start:22px}' +
     '.fcapp-sheet button{width:100%;background:#111;color:#f7f6f2;border:0;border-radius:12px;padding:12px;font:700 16px "IBM Plex Sans Arabic",Tahoma,sans-serif}' +
     '.fcapp-sheet small{display:block;text-align:center;margin-top:10px;font-family:"IBM Plex Mono",monospace;direction:ltr;color:#7d7d78;letter-spacing:.06em}' +
+    '.fcapp-ios>div{max-height:92dvh;overflow-y:auto;padding-top:18px}.fcapp-ios h3{font-size:21px}.fcapp-ios .sub{margin:0 0 10px;color:#55554f;font-size:14px}' +
+    '.fcapp-ios ol{list-style:none;padding:0;margin:0 0 12px;display:flex;flex-direction:column;gap:10px;counter-reset:st}' +
+    '.fcapp-ios li{display:flex;align-items:center;gap:12px;counter-increment:st;position:relative;padding-inline-start:26px}' +
+    '.fcapp-ios li:before{content:counter(st);position:absolute;right:0;top:50%;transform:translateY(-50%);width:20px;height:20px;border-radius:50%;background:#ea5530;color:#fff;font:700 12px/20px "IBM Plex Mono",monospace;text-align:center}' +
+    '.fcapp-ios li p{margin:0;font-size:14.5px;line-height:1.6;flex:1}.fcapp-ios li p small{display:block;color:#7d7d78;font-size:12.5px;margin:0;text-align:right;font-family:inherit;direction:rtl;letter-spacing:0}' +
+    '.fcapp-ios li p svg{width:16px;height:16px;vertical-align:-2px}' +
+    '.fcapp-ios .ill{flex:0 0 118px;height:62px;border-radius:12px;background:#111;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;color:#f7f6f2}' +
+    '.fcapp-ios .hl{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#ea5530;color:#fff;box-shadow:0 0 0 4px rgba(234,85,48,.35);animation:fcpulse 1.4s ease-in-out infinite}.fcapp-ios .hl svg{width:18px;height:18px}' +
+    '@keyframes fcpulse{50%{box-shadow:0 0 0 8px rgba(234,85,48,.12)}}' +
+    '.fcapp-ios .bar{display:flex;align-items:center;justify-content:space-around;width:100%;padding:0 10px}.fcapp-ios .bar i{width:16px;height:4px;border-radius:2px;background:#5a5a56}' +
+    '.fcapp-ios .row{display:flex;align-items:center;gap:6px;background:#2a2a28;border-radius:8px;padding:6px 8px;font:700 9.5px "IBM Plex Sans Arabic",sans-serif;direction:rtl}.fcapp-ios .row .hl{width:24px;height:24px;border-radius:7px}.fcapp-ios .row .hl svg{width:15px;height:15px}' +
+    '.fcapp-ios .ill3{flex-direction:column;gap:2px}.fcapp-ios .ill3 img{width:30px;height:30px;border-radius:8px}.fcapp-ios .ill3 em{font:700 9px "IBM Plex Sans Arabic",sans-serif;font-style:normal}' +
+    '.fcapp-ios .ill3 .add{position:absolute;top:4px;right:8px;color:#ea5530;font:700 10px "IBM Plex Sans Arabic",sans-serif}' +
+    '.fcapp-ios .ill0{flex-direction:column;gap:4px}.fcapp-ios .ill0 .pill{background:#2a2a28;border-radius:6px;padding:3px 6px;font:500 8.5px "IBM Plex Mono",monospace;direction:ltr;max-width:104px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fcapp-ios .ill0 .sf{color:#ea5530;font:700 12px sans-serif}' +
+    '.fcapp-ios .acts{display:flex;gap:8px}.fcapp-ios .acts button{flex:1}.fcapp-sheet button.ghost{background:transparent;color:#111;border:1.5px solid #111}' +
+    '.fcapp-ios li .ghost{display:block;width:auto;margin-top:6px;padding:5px 12px;font-size:13px}' +
     '.fcapp-home{position:fixed;z-index:2147483000;left:0;top:50%;transform:translateY(-50%);width:30px;height:48px;border-radius:0 14px 14px 0;' +
     'background:rgba(17,17,17,.62);color:#fff;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(0,0,0,.2);-webkit-tap-highlight-color:transparent}' +
     '.fcapp-home svg{width:18px;height:18px}'
@@ -70,16 +86,46 @@
       show(function () { deferred.prompt(); deferred.userChoice.then(function (c) { if (c.outcome === 'accepted' && btn) { btn.remove(); btn = null; } }); });
     });
     window.addEventListener('appinstalled', function () { if (btn) { btn.remove(); btn = null; } });
-    if (iOS) show(function () {
-      var s = document.createElement('div'); s.className = 'fcapp-sheet';
-      s.innerHTML = '<div><h3>نزّل تحدي الجمعة على جوالك</h3><ol>' +
-        '<li>افتح الصفحة في <b>Safari</b>.</li>' +
-        '<li>اضغط زر المشاركة <b>⬆︎</b> تحت.</li>' +
-        '<li>اختار <b>«إضافة إلى الشاشة الرئيسية»</b> ثم <b>إضافة</b>.</li></ol>' +
-        '<button type="button">تمام</button><small>' + CREDIT + '</small></div>';
-      s.addEventListener('click', function (e) { if (e.target === s || e.target.tagName === 'BUTTON') s.remove(); });
-      document.body.appendChild(s);
+    if (iOS) {
+      show(function () { iosGuide(true); });
+      // show the guide by itself once the splash is gone, until they say they did it (or tap "later" for this visit)
+      var done = false; try { done = localStorage.getItem('fcapp-ios-done') === '1' || sessionStorage.getItem('fcapp-ios-later') === '1'; } catch (e) {}
+      if (!done) setTimeout(function () { if (!document.querySelector('.fcapp-sheet')) iosGuide(false); }, 2300);
+    }
+  }
+
+  /* iPhone guide: pictures of the three Safari steps. Never shown inside the installed app. */
+  var SHARE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5"/><path d="M8 10H6a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1h-2"/></svg>';
+  var PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M12 8v8M8 12h8"/></svg>';
+  function iosGuide(manual) {
+    if (standalone) return;
+    var inSafari = /Safari\//.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|GSA\/|Instagram|FBAN|FBAV|Line\//.test(ua);
+    var s = document.createElement('div'); s.className = 'fcapp-sheet fcapp-ios';
+    var steps = inSafari ? '' : '<li><div class="ill ill0"><span class="pill">' + location.host + '</span><span class="sf">Safari</span></div>' +
+      '<p>افتح الرابط في <b>Safari</b>.<small>من هالمتصفح ما يمديك تنزّله.</small><button type="button" class="ghost" data-a="copy">انسخ الرابط</button></p></li>';
+    steps += '<li><div class="ill ill1"><span class="bar"><i></i><b class="hl">' + SHARE + '</b><i></i></span></div>' +
+      '<p>اضغط زر <b>المشاركة</b> ' + SHARE + ' تحت في Safari.<small>إذا ما شفته، اضغط <b>⋯</b> أول.</small></p></li>' +
+      '<li><div class="ill ill2"><span class="row"><span>إضافة إلى الشاشة الرئيسية</span><b class="hl">' + PLUS + '</b></span></div>' +
+      '<p>انزل شوي واختار <b>«إضافة إلى الشاشة الرئيسية»</b>.</p></li>' +
+      '<li><div class="ill ill3"><span class="add">إضافة</span><img src="' + BASE + 'icons/apple-touch-icon.png" alt=""><em>تحدي الجمعة</em></div>' +
+      '<p>اضغط <b>«إضافة»</b> فوق. بيطلع التطبيق على شاشتك.</p></li>';
+    s.innerHTML = '<div role="dialog" aria-label="نزّل التطبيق على الآيفون"><h3>حط تحدي الجمعة على شاشتك</h3>' +
+      '<p class="sub">' + (inSafari ? 'ثلاث' : 'أربع') + ' خطوات وبيصير عندك تطبيق بأيقونته، يفتح بشاشة كاملة.</p><ol>' + steps + '</ol>' +
+      '<div class="acts"><button type="button" data-a="done">سويتها ✓</button><button type="button" class="ghost" data-a="later">بعدين</button></div>' +
+      '<small>' + CREDIT + '</small></div>';
+    function close(perm) {
+      try { if (perm) localStorage.setItem('fcapp-ios-done', '1'); else sessionStorage.setItem('fcapp-ios-later', '1'); } catch (e) {}
+      s.remove();
+    }
+    s.addEventListener('click', function (e) {
+      var a = e.target.closest('[data-a]');
+      if (e.target === s) return close(false);
+      if (!a) return;
+      if (a.dataset.a === 'done') close(true);
+      else if (a.dataset.a === 'later') close(false);
+      else if (a.dataset.a === 'copy') { try { navigator.clipboard.writeText(location.href); a.textContent = 'انتسخ ✓'; } catch (err) {} }
     });
+    document.body.appendChild(s);
   }
 
   function homeButton() {
