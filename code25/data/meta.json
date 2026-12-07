@@ -30,6 +30,16 @@
    "made": 50,
    "rejected": 3,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-07T04:58:28.707Z",
+   "date": "2026-12-07",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 2,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -56,17 +66,29 @@
    "diff": "intermediate",
    "reason": "clue \"قهوة\" points at a rival card as strongly as its own",
    "date": "2026-12-06"
+  },
+  {
+   "id": "C25-20261207-025",
+   "diff": "intermediate",
+   "reason": "clue \"بطل\" leads to the assassin",
+   "date": "2026-12-07"
+  },
+  {
+   "id": "C25-20261207-049",
+   "diff": "expert",
+   "reason": "clue \"مجلس\" leads to the assassin",
+   "date": "2026-12-07"
   }
  ],
- "total": 770,
- "core": 670,
+ "total": 870,
+ "core": 720,
  "byDiff": {
-  "beginner": 215,
-  "intermediate": 295,
-  "advanced": 170,
-  "expert": 90
+  "beginner": 245,
+  "intermediate": 335,
+  "advanced": 190,
+  "expert": 100
  },
- "arabic": 707,
+ "arabic": 807,
  "days": [
   {
    "date": "2026-12-05",
@@ -77,12 +99,17 @@
    "date": "2026-12-06",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-07",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 4,
+ "rejectedTotal": 6,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-06T12:51:43.311Z",
- "lastRun": "2026-12-06T12:51:43.311Z"
+ "lastSuccess": "2026-12-07T04:58:28.707Z",
+ "lastRun": "2026-12-07T04:58:28.707Z"
 }

@@ -70,7 +70,7 @@ if (mode === 'daily') {
     fs.mkdirSync(path.join(INBOX, 'done'), { recursive: true });
     fs.renameSync(path.join(INBOX, f), path.join(INBOX, 'done', f));
   }
-} else { console.error('unknown mode', mode); process.exit(2); }
+} else if (mode === 'stats') { rec.skipped = 'stats'; } else { console.error('unknown mode', mode); process.exit(2); }
 
 // final gate: everything published must pass the structural validator
 for (const [d, arr] of Object.entries(days)) {
@@ -79,6 +79,7 @@ for (const [d, arr] of Object.entries(days)) {
   if (arr.length) wr(path.join(DAILY, d + '.json'), arr);
 }
 
+if (rec.skipped && rec.skipped !== 'stats') { console.log(JSON.stringify(rec)); process.exit(0); }   // nothing to do: leave the DB untouched (no commit)
 const all = core.concat(...Object.values(days));
 const byDiff = {}; all.forEach(p => { byDiff[p.diff] = (byDiff[p.diff] || 0) + 1; });
 meta.total = all.length; meta.core = core.length; meta.byDiff = byDiff;
@@ -88,11 +89,11 @@ meta.rejectedTotal = (meta.rejectedTotal || 0) + rec.rejected;
 meta.dupesBlocked = (meta.dupesBlocked || 0) + rec.dupes;
 meta.auto = cfg.auto !== false;
 meta.schedule = '04:00 UTC = 08:00 Asia/Dubai';
-meta.history.push(rec); meta.history = meta.history.slice(-120);
+if (mode !== 'stats') meta.history.push(rec); meta.history = meta.history.slice(-120);
 meta.rejected = meta.rejected.slice(-300);
 const okRun = !rec.skipped && rec.made >= Math.min(rec.requested, mode === 'import' ? 0 : rec.requested);
 if (okRun && rec.made) meta.lastSuccess = rec.at;
-meta.lastRun = rec.at;
+if (mode !== 'stats') meta.lastRun = rec.at;
 wr(path.join(DATA, 'meta.json'), meta, true);
 console.log(JSON.stringify(rec));
 if (!rec.skipped && mode !== 'import' && rec.made < rec.requested) { console.error('could not reach the requested count'); process.exit(1); }

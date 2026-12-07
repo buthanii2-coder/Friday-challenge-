@@ -3,6 +3,8 @@ name: CODE 25 puzzles
 on:
   schedule:
     - cron: '0 4 * * *'        # 04:00 UTC = 08:00 UAE, every day
+    - cron: '20,40 4 * * *'    # backups: GitHub often delays or drops scheduled runs; the job runs only once per UAE day
+    - cron: '0,30 5-7 * * *'
   workflow_dispatch:
     inputs:
       mode:
