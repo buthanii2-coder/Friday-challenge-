@@ -40,6 +40,16 @@
    "made": 50,
    "rejected": 2,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-08T15:09:33.135Z",
+   "date": "2026-12-08",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 4,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -78,17 +88,41 @@
    "diff": "expert",
    "reason": "clue \"مجلس\" leads to the assassin",
    "date": "2026-12-07"
+  },
+  {
+   "id": "C25-20261208-028",
+   "diff": "intermediate",
+   "reason": "clue \"مجلس\" leads to the assassin",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "C25-20261208-033",
+   "diff": "intermediate",
+   "reason": "clue \"مجلس\" leads to the assassin",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "C25-20261208-037",
+   "diff": "intermediate",
+   "reason": "clue \"فندق\" points at a rival card as strongly as its own",
+   "date": "2026-12-08"
+  },
+  {
+   "id": "C25-20261208-050",
+   "diff": "expert",
+   "reason": "clue \"مطر\" leads to the assassin",
+   "date": "2026-12-08"
   }
  ],
- "total": 870,
+ "total": 920,
  "core": 720,
  "byDiff": {
-  "beginner": 245,
-  "intermediate": 335,
-  "advanced": 190,
-  "expert": 100
+  "beginner": 260,
+  "intermediate": 355,
+  "advanced": 200,
+  "expert": 105
  },
- "arabic": 807,
+ "arabic": 857,
  "days": [
   {
    "date": "2026-12-05",
@@ -104,12 +138,17 @@
    "date": "2026-12-07",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-08",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 6,
+ "rejectedTotal": 10,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-07T04:58:28.707Z",
- "lastRun": "2026-12-07T04:58:28.707Z"
+ "lastSuccess": "2026-12-08T15:09:33.135Z",
+ "lastRun": "2026-12-08T15:09:33.135Z"
 }
