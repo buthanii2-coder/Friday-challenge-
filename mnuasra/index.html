@@ -129,7 +129,7 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 .avs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .av{aspect-ratio:1;border:3px solid var(--ink);border-radius:50%;background:var(--c,#fff);padding:0;overflow:hidden;cursor:pointer;display:grid;place-items:center;font-size:clamp(30px,8vw,46px);box-shadow:0 4px 0 var(--ink);transition:transform .12s}
 .av img,.av .ih{width:100%;height:100%;object-fit:cover}
-.ih,.ib{display:block;background:center/cover no-repeat}.ib{background-size:contain;background-position:bottom;aspect-ratio:var(--bar,.42);height:100%}
+.ih,.ib{display:block;background-position:center;background-size:cover;background-repeat:no-repeat}.ib{background-size:contain;background-position:bottom;aspect-ratio:var(--bar,.42);height:100%}
 .av[aria-pressed=true]{outline:5px solid var(--coral);outline-offset:2px;transform:scale(1.06) rotate(-3deg)}
 </style>
 <section class="screen" id="s-profile">
