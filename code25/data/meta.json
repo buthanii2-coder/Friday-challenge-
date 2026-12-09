@@ -50,6 +50,16 @@
    "made": 50,
    "rejected": 4,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-09T17:37:17.136Z",
+   "date": "2026-12-09",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 2,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -112,17 +122,29 @@
    "diff": "expert",
    "reason": "clue \"مطر\" leads to the assassin",
    "date": "2026-12-08"
+  },
+  {
+   "id": "C25-20261209-003",
+   "diff": "beginner",
+   "reason": "clue \"حقيبة\" points at a rival card as strongly as its own",
+   "date": "2026-12-09"
+  },
+  {
+   "id": "C25-20261209-030",
+   "diff": "intermediate",
+   "reason": "clue \"حليب\" points at a rival card as strongly as its own",
+   "date": "2026-12-09"
   }
  ],
- "total": 920,
+ "total": 970,
  "core": 720,
  "byDiff": {
-  "beginner": 260,
-  "intermediate": 355,
-  "advanced": 200,
-  "expert": 105
+  "beginner": 275,
+  "intermediate": 375,
+  "advanced": 210,
+  "expert": 110
  },
- "arabic": 857,
+ "arabic": 907,
  "days": [
   {
    "date": "2026-12-05",
@@ -143,12 +165,17 @@
    "date": "2026-12-08",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-09",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 10,
+ "rejectedTotal": 12,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-08T15:09:33.135Z",
- "lastRun": "2026-12-08T15:09:33.135Z"
+ "lastSuccess": "2026-12-09T17:37:17.136Z",
+ "lastRun": "2026-12-09T17:37:17.136Z"
 }
