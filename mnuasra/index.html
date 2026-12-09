@@ -79,7 +79,7 @@ h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
 .lanes{display:grid;gap:2px}
 .lan{position:relative;height:var(--lh,44px);border-bottom:2px dashed #ffffff88}
 .lan:last-child{border:0}
-.rn{position:absolute;bottom:0;height:100%;inset-inline-start:0;transition:inset-inline-start .25s linear;display:flex;align-items:flex-end}
+.rn{position:absolute;bottom:0;height:100%;inset-inline-start:0;transition:inset-inline-start 1.2s cubic-bezier(.3,1.3,.5,1);display:flex;align-items:flex-end}
 .rn .spr{height:100%}
 .rn .em{font-size:calc(var(--lh,44px)*.72);line-height:1;animation:hop .4s ease-in-out infinite alternate}
 @keyframes hop{to{transform:translateY(-6px)}}
@@ -720,12 +720,12 @@ function renderTrack(){
  const k=G.players.map(p=>p.pid+p.av).join()+ui;
  if(k!==trkKey){trkKey=k;const n=G.players.length;const lh=n<=3?54:n<=5?42:n<=8?32:24;$('track').style.setProperty('--lh',lh+'px');
   $('lanes').innerHTML=G.players.map(p=>`<div class="lan"><div class="rn" data-pid="${esc(p.pid)}">${runnerHTML(p.av)}</div></div>`).join('')}
- $('track').classList.toggle('stop',G.phase!=='play'||!!G.round.paused);
+ $('track').classList.toggle('stop',!!G.round.paused);
 }
-function moveRunners(prog){
- const lanes=$('lanes');const w=lanes.clientWidth;
- lanes.querySelectorAll('.rn').forEach((r,i)=>{const pid=r.dataset.pid;let p=prog;
-  if(G.phase==='result'&&G.winner===pid)p=1;else p=Math.min(.92,prog*(0.93+((i*37)%11)/100));
+/* race by points: each point moves the player's runner forward; the finish flag = all rounds won */
+function moveRunners(){
+ if(!G||!G.settings)return;const lanes=$('lanes');const w=lanes.clientWidth;const tot=Math.max(1,G.settings.rounds);
+ lanes.querySelectorAll('.rn').forEach(r=>{const p=Math.min(1,(G.scores[r.dataset.pid]||0)/tot);
   r.style.insetInlineStart=Math.max(0,(w-r.offsetWidth)*p)+'px'})}
 let revKey='';
 function renderReview(){
@@ -776,7 +776,7 @@ function remaining(){
 function tick(){
  if(!G||!G.round||!$('s-play').classList.contains('on'))return;
  const ms=remaining(),total=G.settings.secs*1000,sec=Math.ceil(ms/1000);
- $('tNum').textContent=sec;moveRunners(1-ms/total);$('tArc').style.strokeDashoffset=264*(1-ms/total);
+ $('tNum').textContent=sec;moveRunners();$('tArc').style.strokeDashoffset=264*(1-ms/total);
  $('tArc').style.stroke=sec<=10?'#FF6B6B':'#13B5A6';$('timer').classList.toggle('hot',sec<=5&&G.phase==='play'&&!G.round.paused);
  if(sec<=5&&sec>0&&sec!==lastTick&&G.phase==='play'&&!G.round.paused)sfx('tick');lastTick=sec;
 }
