@@ -1,0 +1,153 @@
+/* VOICE: مغامرة ألعاب كلاسيكية، مرحة وواضحة
+   IDEA: لعبة مغامرات قديمة — صناديق حوار، طاقة، شارات مدن
+   PICTURE: الصورة الحقيقية داخل إطار مكسّل كأنها شاشة المواجهة
+   COLOUR: عشب أخضر، صناديق كريمية بإطار كحلي، أحمر وأصفر للتمييز
+   TYPE: Lalezar للعناوين، Tajawal للنص، Press Start 2P للأرقام */
+:root{--ink:#1f2640;--line:#283048;--paper:#fbf8ec;--paper2:#efe9d2;--sky:#7fcdf5;--grass:#8fd46e;--grass2:#9edd7e;--red:#e4473a;--red2:#b5302a;--yel:#f6c53b;--yel2:#c99a1e;--hp:#3fbf5a;--blue:#3f7fd8;--blue2:#2b5ea8;--muted:#6b6a5e}
+*{box-sizing:border-box;min-width:0}
+html{min-height:100%;background:linear-gradient(var(--sky),#bfe8fb 220px,transparent 221px),repeating-conic-gradient(var(--grass) 0 25%,var(--grass2) 0 50%) 0 0/40px 40px}
+body{min-height:100%}
+body{margin:0;color:var(--ink);font:17px/1.6 "Tajawal",system-ui,Tahoma,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+h1,h2{font-family:"Lalezar","Tajawal",sans-serif;font-weight:400;line-height:1.1;margin:0;text-wrap:balance}
+.px{font-family:"Press Start 2P",monospace;font-size:.72em;letter-spacing:0}
+button{font:inherit;font-weight:800;cursor:pointer;border:3px solid var(--line);border-radius:10px;min-height:50px;padding:0 20px;color:#fff;background:var(--blue);box-shadow:0 5px 0 var(--line);transition:transform .08s,box-shadow .08s,filter .2s}
+button:hover:not(:disabled){filter:brightness(1.08)}
+button:active:not(:disabled){transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--yel);outline-offset:3px}
+button:disabled{opacity:.5;cursor:not-allowed}
+.btn{background:var(--red)}
+.ghost{background:var(--yel);color:var(--ink)}
+.hidden{display:none!important}
+.wrap{max-width:960px;margin:0 auto;padding:16px max(4vw,14px) 40px}
+.box{background:var(--paper);border:4px solid var(--line);border-radius:14px;box-shadow:inset 0 0 0 3px var(--paper),inset 0 0 0 6px #b9b49c,0 7px 0 rgba(31,38,64,.35)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* البداية */
+.start{min-height:calc(100vh - 30px);display:grid;place-items:center;text-align:center}
+.card{width:min(560px,100%);padding:30px clamp(18px,5vw,40px) 26px;animation:drop .5s cubic-bezier(.3,1.5,.5,1) both}
+.emblem{width:118px;height:118px;margin:-80px auto 8px;filter:drop-shadow(0 6px 0 rgba(31,38,64,.35))}
+.title{font-size:clamp(46px,11vw,68px);color:#fff;-webkit-text-stroke:0;text-shadow:3px 0 var(--line),-3px 0 var(--line),0 3px var(--line),0 -3px var(--line),3px 3px var(--line),-3px -3px var(--line),3px -3px var(--line),-3px 3px var(--line),0 8px 0 var(--red)}
+.sub{margin:12px 0 0;font-size:18px}
+.idcard{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0 6px}
+.idcard div{background:var(--paper2);border:3px solid var(--line);border-radius:10px;padding:8px 6px}
+.idcard small{display:block;font-size:13px;color:var(--muted);font-weight:700}
+.idcard b{display:block;font-size:22px;margin-top:4px}
+.card .btn{width:100%;font-size:22px;min-height:58px;margin-top:16px}
+.regions{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:16px}
+.chip{min-height:46px;padding:0 6px;font-size:15px;background:var(--paper2);color:var(--ink);box-shadow:0 4px 0 var(--line);display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.2}
+.chip small{font-family:"Press Start 2P",monospace;font-size:9px;color:var(--muted);margin-top:3px}
+.chip.on{background:var(--yel)}
+.chip.on small{color:var(--ink)}
+@media(max-width:420px){.regions{grid-template-columns:1fr 1fr}}
+.rules{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 14px;margin-top:16px;font-size:14px;color:var(--muted)}
+.dev{margin-top:16px;text-align:start;background:#fff1c9;border:3px dashed var(--yel2);border-radius:10px;padding:8px 12px;font-size:14px}
+.dev summary{cursor:pointer;font-weight:800}
+.dev code{direction:ltr;unicode-bidi:embed;background:#f7e3a6;padding:1px 6px;border-radius:5px;font-size:13px}
+.dev ul{margin:6px 0 0;padding-inline-start:18px}
+
+/* شريط اللعب */
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.brand{font-family:"Lalezar",sans-serif;font-size:24px;color:#fff;text-shadow:2px 0 var(--line),-2px 0 var(--line),0 2px var(--line),0 -2px var(--line),0 4px 0 var(--red)}
+.pills{display:flex;gap:8px;flex-wrap:wrap}
+.pill{background:var(--paper);border:3px solid var(--line);border-radius:8px;padding:3px 12px;font-size:15px;font-weight:800;white-space:nowrap;box-shadow:0 3px 0 rgba(31,38,64,.35)}
+.pill b{color:var(--red2)}
+.pill b.px{font-size:12px}
+
+/* شريط الطاقة / الوقت */
+.timer{display:flex;align-items:center;gap:10px;padding:8px 12px;margin-bottom:12px}
+.timer .lbl{font-weight:800;font-size:15px;background:var(--line);color:var(--yel);border-radius:6px;padding:0 8px}
+.bar{flex:1;height:14px;background:#5b5d6b;border:3px solid var(--line);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;width:100%;background:var(--hp);transform-origin:right;transition:background .3s;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.timer.mid .bar i{background:var(--yel)}
+.timer.low .bar i{background:var(--red)}
+.secs{width:3.4ch;text-align:center;font-size:15px}
+.timer.low .secs{color:var(--red2);animation:blink .6s steps(2) infinite}
+
+/* الإطار */
+.frame{position:relative;margin:0 auto;width:min(100%,calc(56vh * var(--ratio,1.6)));aspect-ratio:var(--ratio,1.6);border:5px solid var(--line);border-radius:14px;overflow:hidden;background:#cfd8e8;box-shadow:inset 0 0 0 4px var(--paper),0 8px 0 rgba(31,38,64,.35)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(var(--z,1));transform-origin:var(--fx,50%) var(--fy,50%);transition:transform 1.1s cubic-bezier(.22,.8,.2,1),opacity .35s;will-change:transform;user-select:none;-webkit-user-drag:none}
+.frame img.instant{transition:none}
+.frame img.loading{opacity:0}
+.stage{position:absolute;top:10px;right:10px;z-index:2;display:flex;gap:5px;background:var(--paper);border:3px solid var(--line);padding:5px 8px;border-radius:8px}
+.stage span{width:10px;height:10px;border-radius:2px;background:#c9c4ad;transition:background .3s}
+.stage span.on{background:var(--red)}
+
+/* التلميحات */
+.hints{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 2px}
+.hint{background:var(--paper);border:3px solid var(--line);border-radius:8px;padding:4px 12px;font-size:15px;font-weight:700;animation:pop .3s ease both;box-shadow:0 3px 0 rgba(31,38,64,.3)}
+.hint small{color:var(--red2);margin-inline-start:6px}
+
+/* الإجابة */
+.answer{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap}
+.answer input{flex:1 1 220px;min-height:54px;border:4px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:18px;font-weight:700;padding:0 14px}
+.answer input::placeholder{color:#9a978a;font-weight:500}
+.answer input.shake{animation:shake .4s;border-color:var(--red)}
+.cost{font-size:13px;color:#24402a;margin-top:8px;font-weight:700}
+.dialog{position:relative;margin-top:12px;padding:12px 18px 12px 40px;min-height:56px;font-size:17px;font-weight:700}
+.dialog::after{content:"";position:absolute;left:16px;bottom:12px;border:7px solid transparent;border-top:9px solid var(--red);animation:bob .7s steps(2) infinite}
+.dialog.bad{color:var(--red2)}
+@media(max-width:600px){.answer button{flex:1 1 40%}.brand{font-size:20px}.pill{font-size:13px;padding:2px 8px}}
+
+/* النتيجة */
+.result{margin-top:16px;padding:18px 20px;animation:drop .45s cubic-bezier(.3,1.4,.5,1) both}
+.win{display:flex;gap:14px;align-items:center}
+.win svg{flex:none;width:74px;height:74px;animation:spin .9s cubic-bezier(.3,1.6,.5,1) both}
+.result h2{font-size:32px;color:var(--hp);text-shadow:0 2px 0 var(--line)}
+.result.fail h2{color:var(--red)}
+.place{font-size:19px;font-weight:800}
+.place span{color:var(--muted);font-weight:600}
+.fact{margin:10px 0 12px}
+.calc{background:var(--paper2);border:3px solid var(--line);border-radius:10px;padding:8px 12px;font-size:15px}
+.calc div{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
+.calc div span:last-child{font-variant-numeric:tabular-nums;font-weight:800;white-space:nowrap}
+.calc .sum{border-top:3px dotted var(--line);margin-top:4px;padding-top:7px;font-size:18px}
+.credit{margin-top:10px;font-size:13px;color:var(--muted)}.credit a{color:inherit}
+.result .btn{margin-top:14px;width:100%}
+
+/* النهاية */
+.end{text-align:center}
+.end .card{margin:70px auto 20px}
+.score{font-family:"Press Start 2P",monospace;font-size:clamp(34px,9vw,48px);color:var(--red);line-height:1.3;margin-top:10px;text-shadow:0 4px 0 var(--line)}
+.record{display:inline-block;margin-top:8px;background:var(--yel);border:3px solid var(--line);font-weight:800;border-radius:8px;padding:2px 12px;font-size:15px;animation:blink 1s steps(2) 3}
+.shelf{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin:14px 0 4px}
+.shelf svg{width:42px;height:42px}
+.list{text-align:start;margin:12px 0 6px;padding:0;list-style:none}
+.list li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:3px dotted #cfc9b0;font-size:16px}
+.list li b{white-space:nowrap}
+.list .x{color:var(--red2)}
+.end .ghost{width:100%;margin-top:14px}
+
+@keyframes drop{from{opacity:0;transform:translateY(-24px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:none}}
+@keyframes spin{from{transform:scale(0) rotate(-200deg)}to{transform:none}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes blink{50%{opacity:.35}}
+@keyframes bob{50%{transform:translateY(3px)}}
+
+/* أونلاين */
+.wide{width:100%;margin-top:12px}
+.ol .lbl{display:block;text-align:start;font-weight:800;font-size:14px;color:var(--muted);margin:14px 0 6px}
+.field{width:100%;min-height:52px;border:4px solid var(--line);border-radius:10px;background:#fff;color:var(--ink);font:inherit;font-size:18px;font-weight:700;padding:0 14px}
+.field.code{font-family:"Press Start 2P",monospace;font-size:16px;text-align:center;letter-spacing:4px;direction:ltr}
+.or{margin:16px 0 6px;font-size:14px;color:var(--muted);font-weight:700}
+.joinrow{display:flex;gap:8px}.joinrow .field{flex:1}.joinrow button{flex:none}
+.err{color:var(--red2);font-weight:800;min-height:1.4em;margin:8px 0 0}
+.muted{color:var(--muted);font-size:14px;margin:8px 0}
+.bigcode{font-size:34px;letter-spacing:8px;color:var(--red);text-shadow:0 3px 0 var(--line);margin:6px 0 4px;direction:ltr}
+.plist{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.plist li{background:var(--paper2);border:3px solid var(--line);border-radius:8px;padding:2px 10px;font-weight:800}
+.plist small{color:var(--muted)}
+.board{margin-top:12px;background:var(--paper2);border:3px solid var(--line);border-radius:10px;padding:6px 12px;font-size:15px}
+.board .bhead{font-weight:800;color:var(--muted);font-size:13px}
+.brow{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:2px dotted #cfc9b0}
+.brow:last-child{border-bottom:0}.brow.me{color:var(--blue2);font-weight:800}
+.list.final li{font-size:18px}.list.final li.me{color:var(--blue2);font-weight:800}
+.tries{font-size:14px;color:var(--muted);margin:6px 0 0}
+
+/* شارة الغرفة — نفس شكل تطبيق تحدي الجمعة */
+.roompill{position:fixed;top:calc(10px + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:8px;padding:9px 18px;border-radius:999px;background:rgba(40,42,48,.92);color:#fff;font:700 16px/1 "Tajawal",system-ui,sans-serif;box-shadow:0 4px 14px rgba(0,0,0,.25),inset 0 0 0 1px rgba(255,255,255,.12);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);white-space:nowrap;direction:rtl}
+.roompill[hidden]{display:none}
+.roompill i{width:11px;height:11px;border-radius:50%;background:#4cd964;box-shadow:0 0 0 3px rgba(76,217,100,.25)}
+.roompill.off i{background:#ff5a4e;box-shadow:0 0 0 3px rgba(255,90,78,.25)}
+.roompill b{font-weight:800}
+body:has(.roompill:not([hidden])) .wrap{padding-top:64px}
