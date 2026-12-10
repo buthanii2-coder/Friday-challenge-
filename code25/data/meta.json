@@ -70,6 +70,16 @@
    "made": 50,
    "rejected": 3,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-10T20:33:28.320Z",
+   "date": "2026-12-11",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 1,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -162,17 +172,23 @@
    "diff": "expert",
    "reason": "clue \"شجرة\" points at a neutral card as strongly as its own",
    "date": "2026-12-10"
+  },
+  {
+   "id": "C25-20261211-017",
+   "diff": "intermediate",
+   "reason": "clue \"صافرة\" leads to the assassin",
+   "date": "2026-12-11"
   }
  ],
- "total": 1020,
+ "total": 1070,
  "core": 720,
  "byDiff": {
-  "beginner": 290,
-  "intermediate": 395,
-  "advanced": 220,
-  "expert": 115
+  "beginner": 305,
+  "intermediate": 415,
+  "advanced": 230,
+  "expert": 120
  },
- "arabic": 957,
+ "arabic": 1007,
  "days": [
   {
    "date": "2026-12-05",
@@ -203,12 +219,17 @@
    "date": "2026-12-10",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-11",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 15,
+ "rejectedTotal": 16,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-10T19:13:00.910Z",
- "lastRun": "2026-12-10T19:13:00.910Z"
+ "lastSuccess": "2026-12-10T20:33:28.320Z",
+ "lastRun": "2026-12-10T20:33:28.320Z"
 }
