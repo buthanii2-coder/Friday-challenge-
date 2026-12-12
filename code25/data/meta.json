@@ -90,6 +90,16 @@
    "made": 50,
    "rejected": 1,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-12T20:23:54.958Z",
+   "date": "2026-12-13",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 0,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -196,15 +206,15 @@
    "date": "2026-12-12"
   }
  ],
- "total": 1120,
+ "total": 1170,
  "core": 720,
  "byDiff": {
-  "beginner": 320,
-  "intermediate": 435,
-  "advanced": 240,
-  "expert": 125
+  "beginner": 335,
+  "intermediate": 455,
+  "advanced": 250,
+  "expert": 130
  },
- "arabic": 1057,
+ "arabic": 1107,
  "days": [
   {
    "date": "2026-12-05",
@@ -245,12 +255,17 @@
    "date": "2026-12-12",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-13",
+   "count": 50,
+   "auto": 50
   }
  ],
  "rejectedTotal": 17,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-11T20:26:57.593Z",
- "lastRun": "2026-12-11T20:26:57.593Z"
+ "lastSuccess": "2026-12-12T20:23:54.958Z",
+ "lastRun": "2026-12-12T20:23:54.958Z"
 }
