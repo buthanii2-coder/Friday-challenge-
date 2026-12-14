@@ -100,6 +100,16 @@
    "made": 50,
    "rejected": 0,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-14T20:23:53.107Z",
+   "date": "2026-12-15",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 3,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -204,17 +214,35 @@
    "diff": "beginner",
    "reason": "clue \"مطر\" points at a rival card as strongly as its own",
    "date": "2026-12-12"
+  },
+  {
+   "id": "C25-20261215-011",
+   "diff": "beginner",
+   "reason": "clue \"عسل\" leads to the assassin",
+   "date": "2026-12-15"
+  },
+  {
+   "id": "C25-20261215-047",
+   "diff": "expert",
+   "reason": "clue \"عنكبوت\" points at a rival card as strongly as its own",
+   "date": "2026-12-15"
+  },
+  {
+   "id": "C25-20261215-048",
+   "diff": "expert",
+   "reason": "clue \"شطرنج\" leads to the assassin",
+   "date": "2026-12-15"
   }
  ],
- "total": 1170,
+ "total": 1220,
  "core": 720,
  "byDiff": {
-  "beginner": 335,
-  "intermediate": 455,
-  "advanced": 250,
-  "expert": 130
+  "beginner": 350,
+  "intermediate": 475,
+  "advanced": 260,
+  "expert": 135
  },
- "arabic": 1107,
+ "arabic": 1157,
  "days": [
   {
    "date": "2026-12-05",
@@ -260,12 +288,17 @@
    "date": "2026-12-13",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-15",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 17,
+ "rejectedTotal": 20,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-12T20:23:54.958Z",
- "lastRun": "2026-12-12T20:23:54.958Z"
+ "lastSuccess": "2026-12-14T20:23:53.107Z",
+ "lastRun": "2026-12-14T20:23:53.107Z"
 }
