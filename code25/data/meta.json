@@ -110,6 +110,16 @@
    "made": 50,
    "rejected": 3,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-16T00:00:11.418Z",
+   "date": "2026-12-16",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 2,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -232,17 +242,29 @@
    "diff": "expert",
    "reason": "clue \"شطرنج\" leads to the assassin",
    "date": "2026-12-15"
+  },
+  {
+   "id": "C25-20261216-005",
+   "diff": "beginner",
+   "reason": "clue \"كاميرا\" points at a neutral card as strongly as its own",
+   "date": "2026-12-16"
+  },
+  {
+   "id": "C25-20261216-008",
+   "diff": "beginner",
+   "reason": "clue \"ليل\" points at a neutral card as strongly as its own",
+   "date": "2026-12-16"
   }
  ],
- "total": 1220,
+ "total": 1270,
  "core": 720,
  "byDiff": {
-  "beginner": 350,
-  "intermediate": 475,
-  "advanced": 260,
-  "expert": 135
+  "beginner": 365,
+  "intermediate": 495,
+  "advanced": 270,
+  "expert": 140
  },
- "arabic": 1157,
+ "arabic": 1207,
  "days": [
   {
    "date": "2026-12-05",
@@ -293,12 +315,17 @@
    "date": "2026-12-15",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-16",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 20,
+ "rejectedTotal": 22,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-14T20:23:53.107Z",
- "lastRun": "2026-12-14T20:23:53.107Z"
+ "lastSuccess": "2026-12-16T00:00:11.418Z",
+ "lastRun": "2026-12-16T00:00:11.418Z"
 }
