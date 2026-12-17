@@ -120,6 +120,16 @@
    "made": 50,
    "rejected": 2,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-17T10:45:26.996Z",
+   "date": "2026-12-17",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 2,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -254,17 +264,29 @@
    "diff": "beginner",
    "reason": "clue \"ليل\" points at a neutral card as strongly as its own",
    "date": "2026-12-16"
+  },
+  {
+   "id": "C25-20261217-033",
+   "diff": "intermediate",
+   "reason": "clue \"حليب\" points at a rival card as strongly as its own",
+   "date": "2026-12-17"
+  },
+  {
+   "id": "C25-20261217-049",
+   "diff": "expert",
+   "reason": "clue \"كرم\" leads to the assassin",
+   "date": "2026-12-17"
   }
  ],
- "total": 1270,
+ "total": 1320,
  "core": 720,
  "byDiff": {
-  "beginner": 365,
-  "intermediate": 495,
-  "advanced": 270,
-  "expert": 140
+  "beginner": 380,
+  "intermediate": 515,
+  "advanced": 280,
+  "expert": 145
  },
- "arabic": 1207,
+ "arabic": 1257,
  "days": [
   {
    "date": "2026-12-05",
@@ -320,12 +342,17 @@
    "date": "2026-12-16",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-17",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 22,
+ "rejectedTotal": 24,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-16T00:00:11.418Z",
- "lastRun": "2026-12-16T00:00:11.418Z"
+ "lastSuccess": "2026-12-17T10:45:26.996Z",
+ "lastRun": "2026-12-17T10:45:26.996Z"
 }
