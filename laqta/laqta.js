@@ -30,11 +30,10 @@ const MODES = [
 ];
 const VIEWS = [
   {k:'classic', no:'01', n:'كلاسيك', d:'صورة كاملة وأربع إجابات'},
-  {k:'zoom',    no:'02', n:'زووم أوت', d:'تبدأ مكبّرة وتبتعد كل ٥ ثواني'},
-  {k:'pixel',   no:'03', n:'بكسلات', d:'مشوّشة وتوضح شوي شوي'},
-  {k:'tiles',   no:'04', n:'١٦ مربع', d:'افتح المربعات، كل مربع ينقّص النقاط'},
-  {k:'typed',   no:'05', n:'بدون خيارات', d:'اكتب الاسم أو جاوب شفهي'},
-  {k:'three',   no:'06', n:'ثلاث لقطات', d:'كل لقطة زيادة تنقّص النقاط'},
+  {k:'pixel',   no:'02', n:'بكسلات', d:'مشوّشة وتوضح شوي شوي'},
+  {k:'tiles',   no:'03', n:'١٦ مربع', d:'افتح المربعات، كل مربع ينقّص النقاط'},
+  {k:'typed',   no:'04', n:'بدون خيارات', d:'اكتب الاسم أو جاوب شفهي'},
+  {k:'three',   no:'05', n:'ثلاث لقطات', d:'كل لقطة زيادة تنقّص النقاط'},
   {k:'mix',     no:'∞',  n:'منوّع', d:'كل سؤال بطريقة'}
 ];
 const VIEWN = Object.fromEntries(VIEWS.map(v => [v.k, v]));
@@ -167,6 +166,7 @@ function optionsFor(sh) {
 const DEF = { mode: 'solo', cats: ['mix'], diff: 'mix', view: 'classic', count: 10, time: 30, helps: true, steal: true,
   teams: [{ name: 'الفريق البرتقالي', color: '#ea5530' }, { name: 'الفريق الأسود', color: '#111111' }] };
 let SET = Object.assign({}, DEF, LS.get('set', {}));
+if (!VIEWN[SET.view]) SET.view = 'classic';
 const saveSet = () => LS.set('set', SET);
 (() => { const h = location.hash.replace('#', ''); if (MODES.some(m => m.k === h)) SET.mode = h; })();
 
@@ -225,7 +225,7 @@ function renderHome() {
       <div class="mono" style="color:var(--or);font-weight:700;font-size:12px">GUESS THE SERIES · LAQTA</div>
       <h1>خمّن المسلسل <em>من لقطة</em></h1>
       <p>لقطة من مسلسل، والوقت يركض. منو يتذكر؟ من فريج ودرب الزلق لين Friends و Squid Game.</p>
-      <div class="kpis"><div class="kpi"><b>${DB.shots.length}</b><span>SHOTS</span></div><div class="kpi"><b>${nSeries}</b><span>SERIES</span></div><div class="kpi"><b>6</b><span>VIEWS</span></div><div class="kpi"><b>4</b><span>MODES</span></div></div>
+      <div class="kpis"><div class="kpi"><b>${DB.shots.length}</b><span>SHOTS</span></div><div class="kpi"><b>${nSeries}</b><span>SERIES</span></div><div class="kpi"><b>5</b><span>VIEWS</span></div><div class="kpi"><b>4</b><span>MODES</span></div></div>
     </div>
     <div class="tvcard">${TV_SVG().replace('class="tvico"', 'class="tvbig" style="color:#f3f2ee"')}<span class="lbl mono">GUESS THE SERIES</span><span class="lbl2 mono">LAQTA</span></div>
   </div>
@@ -295,7 +295,7 @@ function rules() {
    <li><b>أسرع واحد:</b> اللقطة للكل، وأول فريق يضغط جرسه يجاوب (أو أرقام ١ لين ٤ في الكيبورد). إذا غلط تروح الفرصة للباقين. تقدرون تلعبون من جوالاتكم عن طريق زر «أونلاين».</li>
    <li><b>تحدي جيلين:</b> الطيبين ينسألون عن مسلسلات اليوم، و Gen Z عن مسلسلات زمان.</li>
   </ul>
-  <p><b>النقاط:</b> 🟢 سهل ١٠٠ · 🟠 متوسط ٢٠٠ · 🔴 صعب ٣٠٠ · ⚫ مستحيل ٥٠٠. في الزووم والبكسلات والمربعات والثلاث لقطات، كل ما كشفت أكثر نقصت النقاط.</p>
+  <p><b>النقاط:</b> 🟢 سهل ١٠٠ · 🟠 متوسط ٢٠٠ · 🔴 صعب ٣٠٠ · ⚫ مستحيل ٥٠٠. في البكسلات والمربعات والثلاث لقطات، كل ما كشفت أكثر نقصت النقاط.</p>
   <p><b>المساعدات (مرة وحدة لكل فريق):</b> حذف إجابتين، سنة العرض، الدولة، اسم ممثل، دبل النقاط، تغيير السؤال.</p>
   <p class="note">الكيبورد: ١–٤ للإجابة · Enter التالي · F ملء الشاشة · Z تكبير اللقطة · M الصوت</p>
   <div class="cta"><button class="btn" data-a="close">تمام</button></div>`);
@@ -347,7 +347,7 @@ function pickShot(opts = {}) {
 }
 function viewFor(i) {
   if (M.view !== 'mix') return M.view;
-  const order = ['classic', 'zoom', 'pixel', 'tiles', 'three', 'classic', 'zoom', 'pixel', 'typed', 'tiles'];
+  const order = ['classic', 'pixel', 'tiles', 'three', 'classic', 'typed', 'pixel', 'tiles'];
   return order[i % order.length];
 }
 function preload(src) { return new Promise(res => { const im = new Image(); im.onload = () => res(im); im.onerror = () => res(null); im.src = src; }); }
@@ -383,7 +383,7 @@ async function nextQ(swapOf) {
     locked: new Set(), stealFrom: -1, hint: [], left: SET.time, img, fx: sh.fx ?? (.3 + Math.random() * .4), fy: sh.fy ?? (.3 + Math.random() * .4),
     zoomScales: d === 4 ? [9, 6, 4, 2.6, 1.6, 1] : [4.2, 3, 2.1, 1.5, 1], pxSteps: d === 4 ? [5, 8, 12, 18, 28, 46, 0] : [8, 14, 22, 36, 60, 0]
   };
-  Q.forceZoom = d === 4 && ['classic', 'typed', 'three'].includes(view);
+  Q.forceZoom = false;
   renderPlay();
   startQTimers();
 }

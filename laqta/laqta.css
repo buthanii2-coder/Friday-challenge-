@@ -298,6 +298,7 @@ button{cursor:pointer;touch-action:manipulation}
   .sc span{max-width:56px}
   .sc{padding-right:8px}
   .hud{flex-wrap:wrap;row-gap:6px}
+  #play{padding-bottom:64px}
   .hud .scores{order:9;flex:1 1 100%;justify-content:center}
   .hud .sp{display:none}
   .hud .timer{margin-inline-start:auto}
