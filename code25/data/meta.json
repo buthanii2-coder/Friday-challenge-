@@ -140,6 +140,16 @@
    "made": 50,
    "rejected": 2,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-19T09:51:19.724Z",
+   "date": "2026-12-19",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 1,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -298,17 +308,23 @@
    "diff": "intermediate",
    "reason": "clue \"دبي\" leads to the assassin",
    "date": "2026-12-18"
+  },
+  {
+   "id": "C25-20261219-025",
+   "diff": "intermediate",
+   "reason": "clue \"كرتون\" leads to the assassin",
+   "date": "2026-12-19"
   }
  ],
- "total": 1370,
+ "total": 1420,
  "core": 720,
  "byDiff": {
-  "beginner": 395,
-  "intermediate": 535,
-  "advanced": 290,
-  "expert": 150
+  "beginner": 410,
+  "intermediate": 555,
+  "advanced": 300,
+  "expert": 155
  },
- "arabic": 1307,
+ "arabic": 1357,
  "days": [
   {
    "date": "2026-12-05",
@@ -374,12 +390,17 @@
    "date": "2026-12-18",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-19",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 26,
+ "rejectedTotal": 27,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-18T10:18:48.170Z",
- "lastRun": "2026-12-18T10:18:48.170Z"
+ "lastSuccess": "2026-12-19T09:51:19.724Z",
+ "lastRun": "2026-12-19T09:51:19.724Z"
 }
