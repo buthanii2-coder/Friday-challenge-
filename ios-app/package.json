@@ -1,0 +1,15 @@
+{
+  "name": "friday-challenge-ios",
+  "version": "1.0.0",
+  "private": true,
+  "description": "تحدي الجمعة iOS app (Capacitor shell around the GitHub Pages site). by Abdelaziz Alkindi",
+  "author": "Abdelaziz Alkindi",
+  "dependencies": {
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/ios": "^9.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.2.0",
+    "@capacitor/assets": "^4.0.0"
+  }
+}

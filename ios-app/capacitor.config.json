@@ -1,0 +1,18 @@
+{
+  "appId": "com.abdelazizalkindi.fridaychallenge",
+  "appName": "تحدي الجمعة",
+  "webDir": "www",
+  "backgroundColor": "#111111",
+  "server": {
+    "url": "https://buthanii2-coder.github.io/friday-challenge-/?app=ios",
+    "errorPath": "offline.html",
+    "allowNavigation": ["buthanii2-coder.github.io"]
+  },
+  "ios": {
+    "appendUserAgent": "FridayChallengeApp",
+    "backgroundColor": "#111111",
+    "contentInset": "never",
+    "scrollEnabled": true,
+    "allowsLinkPreview": false
+  }
+}

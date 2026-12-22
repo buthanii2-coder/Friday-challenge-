@@ -8,7 +8,7 @@
   var me = document.currentScript, BASE = me ? me.src.replace(/app\.js(\?.*)?$/, '') : './';
   var HOME = !!(me && me.hasAttribute('data-home'));
   var CREDIT = 'by Abdelaziz Alkindi';
-  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+  var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true || /FridayChallengeApp/.test(navigator.userAgent);
   var ua = navigator.userAgent, iOS = /iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
 
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
