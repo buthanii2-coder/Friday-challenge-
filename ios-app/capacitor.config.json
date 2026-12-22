@@ -4,7 +4,7 @@
   "webDir": "www",
   "backgroundColor": "#111111",
   "server": {
-    "url": "https://buthanii2-coder.github.io/friday-challenge-/?app=ios",
+    "url": "https://buthanii2-coder.github.io/Friday-challenge-/?app=ios",
     "errorPath": "offline.html",
     "allowNavigation": ["buthanii2-coder.github.io"]
   },

@@ -1,6 +1,6 @@
 # تحدي الجمعة · iPhone app (by Abdelaziz Alkindi)
 
-Capacitor 9 shell that opens the live site (https://buthanii2-coder.github.io/friday-challenge-/) inside a native iOS app,
+Capacitor 9 shell that opens the live site (https://buthanii2-coder.github.io/Friday-challenge-/) inside a native iOS app,
 so the daily questions show up without app updates. Offline it shows `www/offline.html`.
 
 - Bundle ID: `com.abdelazizalkindi.fridaychallenge`, name «تحدي الجمعة».
