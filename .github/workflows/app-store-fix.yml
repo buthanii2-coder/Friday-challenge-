@@ -1,0 +1,28 @@
+name: App Store submit check
+
+# Checks/fixes content rights + attached build on the version being prepared.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: ios-app/store
+      - name: Check and fix
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+          ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          pip install --quiet pyjwt cryptography
+          export ASC_KEY_PATH="$RUNNER_TEMP/key.p8"
+          printf '%s\n' "$ASC_KEY_P8" > "$ASC_KEY_PATH"
+          python3 ios-app/store/fix_submit.py || true
+          rm -f "$ASC_KEY_PATH"
