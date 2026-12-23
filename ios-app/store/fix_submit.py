@@ -10,11 +10,14 @@ exec(head)
 
 app = call('GET', f'/v1/apps?filter[bundleId]={BUNDLE}')['data'][0]
 aid = app['id']
+full = call('GET', f'/v1/apps/{aid}?fields[apps]=contentRightsDeclaration,name,primaryLocale')['data']
+print('full attrs:', full['attributes'])
+app = full
 print('app', aid, 'contentRightsDeclaration =', app['attributes'].get('contentRightsDeclaration'))
 if app['attributes'].get('contentRightsDeclaration') != 'USES_THIRD_PARTY_CONTENT':
     call('PATCH', f'/v1/apps/{aid}', {'data': {'type': 'apps', 'id': aid,
          'attributes': {'contentRightsDeclaration': 'USES_THIRD_PARTY_CONTENT'}}})
-    a2 = call('GET', f'/v1/apps/{aid}')['data']
+    a2 = call('GET', f'/v1/apps/{aid}?fields[apps]=contentRightsDeclaration')['data']
     print('set ->', a2['attributes'].get('contentRightsDeclaration'))
 
 vers = call('GET', f"/v1/apps/{aid}/appStoreVersions?filter[platform]=IOS&limit=10")['data']
