@@ -6,10 +6,11 @@
   "author": "Abdelaziz Alkindi",
   "dependencies": {
     "@capacitor/core": "^9.2.0",
-    "@capacitor/ios": "^9.2.0"
+    "@capacitor/ios": "^9.2.0",
+    "@capacitor/local-notifications": "^9.0.1"
   },
   "devDependencies": {
-    "@capacitor/cli": "^9.2.0",
-    "@capacitor/assets": "^4.0.0"
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.2.0"
   }
 }

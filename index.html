@@ -445,7 +445,7 @@ shuffleBtn.onclick = ()=>{
 /* days until Friday */
 (function(){
   const left = (5 - new Date().getDay() + 7) % 7;
-  document.getElementById('fri').innerHTML = left === 0 ? '<b>اليوم</b> الجمعة' : left === 1 ? 'الجمعة <b>بكرة</b>' : `باقي <b>${AR(left)}</b> أيام على الجمعة`;
+  document.getElementById('fri').innerHTML = left === 0 ? '<b>اليوم</b> الجمعة' : left === 1 ? 'باقي <b>يوم</b> على الجمعة' : left === 2 ? 'باقي <b>يومين</b> على الجمعة' : `باقي <b>${AR(left)}</b> أيام على الجمعة`;
 })();
 </script>
 

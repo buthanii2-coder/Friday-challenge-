@@ -73,6 +73,21 @@
     d.addEventListener('click', hide); setTimeout(hide, 2600);
   }
 
+  /* iPhone app only: weekly Friday reminder (local notification, no server). */
+  function fridayReminder() {
+    var C = window.Capacitor, LN = C && C.Plugins && C.Plugins.LocalNotifications;
+    if (!LN || !(C.isNativePlatform && C.isNativePlatform())) return;
+    LN.requestPermissions().then(function (r) {
+      if (!r || r.display !== 'granted') return;
+      return LN.schedule({ notifications: [{
+        id: 6001,
+        title: 'جمعة مباركة 🌙',
+        body: 'قريت سورة الكهف اليوم؟ ولا تنسى تلعب تحدي الجمعة مع الأهل 🎲',
+        schedule: { on: { weekday: 6, hour: 10, minute: 0 }, repeats: true, allowWhileIdle: true }
+      }] });
+    }).catch(function () {});
+  }
+
   function installUI() {
     if (standalone) return;
     var deferred = null, btn = null;
@@ -148,6 +163,7 @@
       var first = true; try { first = !sessionStorage.getItem('fcapp-splash'); sessionStorage.setItem('fcapp-splash', '1'); } catch (e) {}
       if (first) splash();
       installUI();
+      setTimeout(fridayReminder, 3200);
     } else if (standalone) homeButton();
   });
 })();
