@@ -3,6 +3,11 @@ name: App Store submit check
 # Checks/fixes content rights + attached build on the version being prepared.
 on:
   workflow_dispatch:
+    inputs:
+      submit:
+        description: Submit to App Review
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -25,4 +30,5 @@ jobs:
           export ASC_KEY_PATH="$RUNNER_TEMP/key.p8"
           printf '%s\n' "$ASC_KEY_P8" > "$ASC_KEY_PATH"
           python3 ios-app/store/fix_submit.py || true
+          if [ "${{ inputs.submit }}" = "true" ]; then python3 ios-app/store/submit_review.py; fi
           rm -f "$ASC_KEY_PATH"
