@@ -21,7 +21,11 @@ if app['attributes'].get('contentRightsDeclaration') != 'USES_THIRD_PARTY_CONTEN
     print('set ->', a2['attributes'].get('contentRightsDeclaration'))
 
 vers = call('GET', f"/v1/apps/{aid}/appStoreVersions?filter[platform]=IOS&limit=10")['data']
-ver = next(v for v in vers if v['attributes']['appStoreState'] in EDITABLE)
+for v in vers:
+    print('STATE', v['attributes']['versionString'], v['attributes']['appStoreState'])
+ver = next((v for v in vers if v['attributes']['appStoreState'] in EDITABLE), None)
+if not ver:
+    sys.exit(0)
 print('version', ver['attributes']['versionString'], ver['attributes']['appStoreState'])
 b = call('GET', f"/v1/appStoreVersions/{ver['id']}/build").get('data')
 print('attached build:', b and b['attributes']['version'])
