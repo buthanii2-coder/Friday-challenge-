@@ -31,7 +31,7 @@
     '.fcapp-mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-weight:700;letter-spacing:.16em;direction:ltr;font-size:12px;color:#9a9a95}' +
     '.fcapp-by{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 34px);left:0;right:0;text-align:center;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;direction:ltr;font-size:15px;letter-spacing:.08em;color:#f7f6f2}' +
     '.fcapp-by b{color:#ea5530;font-weight:700}' +
-    '.fcapp-slogan{direction:rtl;text-align:center;margin-top:18px;font-weight:600;font-size:clamp(16px,4.6vw,24px);color:#f7f6f2;opacity:.9;line-height:1.6}' +
+    '.fcapp-slogan{direction:rtl;text-align:center;margin-top:4px;font-weight:500;font-size:clamp(14px,3.8vw,19px);color:#9a9a95;line-height:1.6}' +
     '@media (prefers-reduced-motion:reduce){.fcapp-dots i{animation:none}}' +
     '.fcapp-install{position:fixed;z-index:2147483000;left:max(12px,env(safe-area-inset-left,0px));top:calc(env(safe-area-inset-top,0px) + 12px);display:flex;align-items:center;gap:8px;' +
     'background:#111;color:#f7f6f2;border:0;border-radius:999px;padding:9px 16px;font:700 14px "IBM Plex Sans Arabic",Tahoma,sans-serif;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer}' +
