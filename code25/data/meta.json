@@ -210,6 +210,16 @@
    "made": 50,
    "rejected": 3,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-26T10:48:50.635Z",
+   "date": "2026-12-26",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 2,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -446,17 +456,29 @@
    "diff": "intermediate",
    "reason": "clue \"مطر\" points at a rival card as strongly as its own",
    "date": "2026-12-25"
+  },
+  {
+   "id": "C25-20261226-040",
+   "diff": "advanced",
+   "reason": "clue \"مجبوس\" leads to the assassin",
+   "date": "2026-12-26"
+  },
+  {
+   "id": "C25-20261226-048",
+   "diff": "expert",
+   "reason": "clue \"مضرب\" covers a single card",
+   "date": "2026-12-26"
   }
  ],
- "total": 1720,
+ "total": 1770,
  "core": 720,
  "byDiff": {
-  "beginner": 500,
-  "intermediate": 675,
-  "advanced": 360,
-  "expert": 185
+  "beginner": 515,
+  "intermediate": 695,
+  "advanced": 370,
+  "expert": 190
  },
- "arabic": 1657,
+ "arabic": 1707,
  "days": [
   {
    "date": "2026-12-05",
@@ -557,12 +579,17 @@
    "date": "2026-12-25",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-26",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 39,
+ "rejectedTotal": 41,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-25T11:18:50.439Z",
- "lastRun": "2026-12-25T11:18:50.439Z"
+ "lastSuccess": "2026-12-26T10:48:50.635Z",
+ "lastRun": "2026-12-26T10:48:50.635Z"
 }
