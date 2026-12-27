@@ -220,6 +220,16 @@
    "made": 50,
    "rejected": 2,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-27T10:56:22.585Z",
+   "date": "2026-12-27",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 4,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -468,17 +478,41 @@
    "diff": "expert",
    "reason": "clue \"مضرب\" covers a single card",
    "date": "2026-12-26"
+  },
+  {
+   "id": "C25-20261227-018",
+   "diff": "intermediate",
+   "reason": "clue \"كهرباء\" leads to the assassin",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "C25-20261227-027",
+   "diff": "intermediate",
+   "reason": "clue \"ليل\" leads to the assassin",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "C25-20261227-038",
+   "diff": "advanced",
+   "reason": "clue \"مجبوس\" leads to the assassin",
+   "date": "2026-12-27"
+  },
+  {
+   "id": "C25-20261227-051",
+   "diff": "expert",
+   "reason": "clue \"لؤلؤ\" leads to the assassin",
+   "date": "2026-12-27"
   }
  ],
- "total": 1770,
+ "total": 1820,
  "core": 720,
  "byDiff": {
-  "beginner": 515,
-  "intermediate": 695,
-  "advanced": 370,
-  "expert": 190
+  "beginner": 530,
+  "intermediate": 715,
+  "advanced": 380,
+  "expert": 195
  },
- "arabic": 1707,
+ "arabic": 1757,
  "days": [
   {
    "date": "2026-12-05",
@@ -584,12 +618,17 @@
    "date": "2026-12-26",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-27",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 41,
+ "rejectedTotal": 45,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-26T10:48:50.635Z",
- "lastRun": "2026-12-26T10:48:50.635Z"
+ "lastSuccess": "2026-12-27T10:56:22.585Z",
+ "lastRun": "2026-12-27T10:56:22.585Z"
 }
