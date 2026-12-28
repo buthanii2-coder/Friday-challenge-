@@ -230,6 +230,16 @@
    "made": 50,
    "rejected": 4,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-28T12:47:22.293Z",
+   "date": "2026-12-28",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 2,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -502,17 +512,29 @@
    "diff": "expert",
    "reason": "clue \"لؤلؤ\" leads to the assassin",
    "date": "2026-12-27"
+  },
+  {
+   "id": "C25-20261228-015",
+   "diff": "beginner",
+   "reason": "clue \"حصن\" leads to the assassin",
+   "date": "2026-12-28"
+  },
+  {
+   "id": "C25-20261228-034",
+   "diff": "intermediate",
+   "reason": "clue \"سرعة\" leads to the assassin",
+   "date": "2026-12-28"
   }
  ],
- "total": 1820,
+ "total": 1870,
  "core": 720,
  "byDiff": {
-  "beginner": 530,
-  "intermediate": 715,
-  "advanced": 380,
-  "expert": 195
+  "beginner": 545,
+  "intermediate": 735,
+  "advanced": 390,
+  "expert": 200
  },
- "arabic": 1757,
+ "arabic": 1807,
  "days": [
   {
    "date": "2026-12-05",
@@ -623,12 +645,17 @@
    "date": "2026-12-27",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-28",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 45,
+ "rejectedTotal": 47,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-27T10:56:22.585Z",
- "lastRun": "2026-12-27T10:56:22.585Z"
+ "lastSuccess": "2026-12-28T12:47:22.293Z",
+ "lastRun": "2026-12-28T12:47:22.293Z"
 }
