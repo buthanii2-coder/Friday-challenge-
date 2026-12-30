@@ -250,6 +250,16 @@
    "made": 50,
    "rejected": 3,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-30T11:32:11.626Z",
+   "date": "2026-12-30",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 2,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -552,17 +562,29 @@
    "diff": "expert",
    "reason": "clue \"مدرسة\" leads to the assassin",
    "date": "2026-12-29"
+  },
+  {
+   "id": "C25-20261230-021",
+   "diff": "intermediate",
+   "reason": "clue \"كاميرا\" points at a neutral card as strongly as its own",
+   "date": "2026-12-30"
+  },
+  {
+   "id": "C25-20261230-049",
+   "diff": "expert",
+   "reason": "clue \"نخيل\" covers a single card",
+   "date": "2026-12-30"
   }
  ],
- "total": 1920,
+ "total": 1970,
  "core": 720,
  "byDiff": {
-  "beginner": 560,
-  "intermediate": 755,
-  "advanced": 400,
-  "expert": 205
+  "beginner": 575,
+  "intermediate": 775,
+  "advanced": 410,
+  "expert": 210
  },
- "arabic": 1857,
+ "arabic": 1907,
  "days": [
   {
    "date": "2026-12-05",
@@ -683,12 +705,17 @@
    "date": "2026-12-29",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-30",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 50,
+ "rejectedTotal": 52,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-29T11:58:55.597Z",
- "lastRun": "2026-12-29T11:58:55.597Z"
+ "lastSuccess": "2026-12-30T11:32:11.626Z",
+ "lastRun": "2026-12-30T11:32:11.626Z"
 }
