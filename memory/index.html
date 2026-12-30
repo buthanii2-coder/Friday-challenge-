@@ -252,14 +252,7 @@ const PHOTOS=[
 let mode="shapes",pOrder,pi;
 const txt=v=>typeof v==="number"?AR(v):v;
 function photoQuestions(p){return shuffle(p.qs).slice(0,4).map(([t,a,w])=>({t,answer:a,options:shuffle([a,...w]),render:txt,say:txt(a)}))}
-const FAMILY=["رحلة الوادي","لمّة العائلة","رجال العائلة"];
-function orderPhotos(){
-  const fam=shuffle(PHOTOS.filter(p=>FAMILY.includes(p.name))),rest=shuffle(PHOTOS.filter(p=>!FAMILY.includes(p.name)));
-  const n=fam.length+rest.length,out=rest.slice();
-  // spread family photos evenly: first, middle(s), last
-  fam.forEach((p,i)=>{const pos=fam.length===1?0:Math.round(i*(n-1)/(fam.length-1));out.splice(pos,0,p)});
-  return out;
-}
+function orderPhotos(){return shuffle(PHOTOS)}
 function startPhotos(){mode="photos";pOrder=orderPhotos();pi=0;score=0;log=[];startPhoto()}
 function startPhoto(){
   const p=pOrder[pi];
