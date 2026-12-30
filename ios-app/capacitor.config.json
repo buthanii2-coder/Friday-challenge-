@@ -6,7 +6,11 @@
   "server": {
     "url": "https://buthanii2-coder.github.io/Friday-challenge-/?app=ios",
     "errorPath": "offline.html",
-    "allowNavigation": ["buthanii2-coder.github.io"]
+    "allowNavigation": [
+      "buthanii2-coder.github.io",
+      "fridaychallenge.ae",
+      "www.fridaychallenge.ae"
+    ]
   },
   "ios": {
     "appendUserAgent": "FridayChallengeApp",
