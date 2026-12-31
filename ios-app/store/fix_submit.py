@@ -33,6 +33,9 @@ builds = call('GET', f"/v1/builds?filter[app]={aid}&sort=-uploadedDate&limit=5")
 for x in builds:
     print(' build', x['attributes']['version'], x['attributes']['processingState'],
           'expired' if x['attributes'].get('expired') else '', 'enc=', x['attributes'].get('usesNonExemptEncryption'))
+good0 = next((x for x in builds if x['attributes']['processingState'] == 'VALID' and not x['attributes'].get('expired')), None)
+if good0 and b and good0['id'] != b['id'] and int(good0['attributes']['version']) > int(b['attributes']['version']):
+    b = None
 if not b:
     good = next((x for x in builds if x['attributes']['processingState'] == 'VALID' and not x['attributes'].get('expired')), None)
     if good:
