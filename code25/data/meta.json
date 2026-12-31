@@ -260,6 +260,16 @@
    "made": 50,
    "rejected": 2,
    "dupes": 0
+  },
+  {
+   "at": "2026-12-31T11:54:39.653Z",
+   "date": "2026-12-31",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 2,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -574,17 +584,29 @@
    "diff": "expert",
    "reason": "clue \"نخيل\" covers a single card",
    "date": "2026-12-30"
+  },
+  {
+   "id": "C25-20261231-035",
+   "diff": "intermediate",
+   "reason": "clue \"لؤلؤ\" covers a single card",
+   "date": "2026-12-31"
+  },
+  {
+   "id": "C25-20261231-046",
+   "diff": "advanced",
+   "reason": "clue \"عنكبوت\" leads to the assassin",
+   "date": "2026-12-31"
   }
  ],
- "total": 1970,
+ "total": 2020,
  "core": 720,
  "byDiff": {
-  "beginner": 575,
-  "intermediate": 775,
-  "advanced": 410,
-  "expert": 210
+  "beginner": 590,
+  "intermediate": 795,
+  "advanced": 420,
+  "expert": 215
  },
- "arabic": 1907,
+ "arabic": 1957,
  "days": [
   {
    "date": "2026-12-05",
@@ -710,12 +732,17 @@
    "date": "2026-12-30",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2026-12-31",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 52,
+ "rejectedTotal": 54,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-30T11:32:11.626Z",
- "lastRun": "2026-12-30T11:32:11.626Z"
+ "lastSuccess": "2026-12-31T11:54:39.653Z",
+ "lastRun": "2026-12-31T11:54:39.653Z"
 }
