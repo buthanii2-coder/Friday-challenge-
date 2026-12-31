@@ -1,0 +1,90 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><title>أرقام تحدي الجمعة</title>
+<style>
+:root{--bg:#111;--card:#1b1b1b;--line:#2c2c2c;--tx:#f7f6f2;--mut:#9a998f;--acc:#ea5530}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 -apple-system,system-ui,"Segoe UI",sans-serif}
+main{max-width:760px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 22px) 16px 60px}
+h1{font-size:26px;margin:0}h1 b{color:var(--acc)}h2{font-size:17px;margin:28px 0 10px;color:var(--acc)}
+.sub{color:var(--mut);font-size:13px;margin:2px 0 16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}.tabs button{flex:1;min-width:0;white-space:nowrap;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:999px;padding:9px 4px;font:inherit;font-size:13.5px;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:700}
+.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}@media(min-width:620px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.tile .n{font-size:32px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.2}.tile .l{color:var(--mut);font-size:13px}
+.tile.big{grid-column:1/-1}.tile.big .n{font-size:46px;color:var(--acc)}
+.bars{display:flex;align-items:flex-end;gap:4px;height:150px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 10px 30px;direction:ltr}
+.bar{flex:1;position:relative;background:var(--acc);border-radius:4px 4px 0 0;min-height:2px}
+.bar i{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-style:normal;font-size:11px;color:var(--tx);padding-bottom:2px}
+.bar s{position:absolute;top:100%;left:50%;transform:translateX(-50%);text-decoration:none;font-size:10px;color:var(--mut);padding-top:4px;white-space:nowrap}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+td,th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:right;font-variant-numeric:tabular-nums}th{color:var(--mut);font-weight:500;font-size:13px}
+tr:last-child td{border-bottom:0}td.num,th.num{text-align:left;width:22%}
+.meter{height:6px;background:#2a2a2a;border-radius:3px;margin-top:5px}.meter b{display:block;height:100%;background:var(--acc);border-radius:3px}
+.note{color:var(--mut);font-size:13px;margin-top:26px;line-height:1.8}
+.me{display:flex;gap:10px;align-items:center;justify-content:space-between;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--mut);margin-top:12px}
+.me button,.rf{background:none;border:1px solid var(--line);color:var(--tx);border-radius:999px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.err{color:#ff8a70}
+</style></head><body><main>
+<div class="top"><h1>أرقام <b>تحدي الجمعة</b></h1><button class="rf" id="rf">↻ تحديث</button></div>
+<div class="sub" id="upd">جاري التحميل…</div>
+<div class="tabs" id="tabs"><button data-r="1" class="on">اليوم</button><button data-r="2">أمس</button><button data-r="7">٧ أيام</button><button data-r="30">٣٠ يوم</button><button data-r="0">من البداية</button></div>
+<div class="tiles" id="tiles"></div>
+<h2>الزوار كل يوم (آخر ١٤ يوم)</h2><div class="bars" id="bars"></div>
+<h2>الألعاب</h2><table id="games"></table>
+<h2>من وين جوا</h2><table id="src"></table>
+<div class="me" id="me"></div>
+<p class="note">الأرقام تقريبية: «زوار» = كل جهاز ينحسب مرة وحدة في اليوم، فاللي يدخل من جهازين ينحسب اثنين، واللي يمسح بيانات المتصفح ينحسب جديد. «تنزيلات» = أول مرة ينفتح فيها الموقع كتطبيق من شاشة التلفون (الآيفون ما يبلّغ لحظة الإضافة نفسها). تطبيق App Store ما ينحسب هني. العدّ بدأ ٣١ ديسمبر ٢٠٢٦، واليوم يبدأ منتصف الليل بتوقيت الإمارات.</p>
+</main>
+<script>
+var FB='https://friday-challenge-af23c-default-rtdb.asia-southeast1.firebasedatabase.app/rooms/_stats/d.json';
+var NAMES={home:'الصفحة الرئيسية',islamic:'تحدي الأسئلة',huroof:'حروف',travel:'أسئلة السفر',maison:'لا تتفلسف · ميزون',genius:'تحدي العباقرة',tayeb:'تحدي جيلين',mnuana:'منو أنا؟',akinator:'تتحداني أخمن؟',code25:'CODE 25 · الشفرة ٢٥',fakrmz:'فكّ الرمز',memory:'تحدي الذاكرة',insan:'إنسان حيوان جماد',wain:'وين هالمكان؟',wainmap:'وين المكان؟',laqta:'خمّن المسلسل من لقطة',mnuasra:'منو أسرع؟'};
+var SRC={instagram:'إنستغرام',tiktok:'تيك توك',snapchat:'سناب شات',facebook:'فيسبوك',x:'إكس (تويتر)',whatsapp:'واتساب',google:'قوقل',app:'من التطبيق على الشاشة',direct:'رابط مباشر / واتساب / نسخ الرابط',other:'مواقع ثانية'};
+var D={},R=1;
+// opening this page marks the device so the owner's own visits aren't counted
+try{localStorage.setItem('fcst-me','1')}catch(e){}
+function day(off){return new Date(Date.now()+144e5-off*864e5).toISOString().slice(0,10)}
+function fmt(n){return (n||0).toLocaleString('ar-EG')}
+function days(){var k=Object.keys(D).sort();if(R===0)return k;if(R===2)return [day(1)];var o=[];for(var i=0;i<R;i++)o.push(day(i));return o}
+function sum(ks,f){var t=0;ks.forEach(function(k){var v=D[k];if(v)t+=f(v)||0});return t}
+function addMap(ks,key){var m={};ks.forEach(function(k){var v=D[k]&&D[k][key];if(v)for(var g in v)m[g]=(m[g]||0)+v[g]});return m}
+function render(){
+  var ks=days();
+  var u=sum(ks,function(v){return v.u}),nw=sum(ks,function(v){return v.new}),ua=sum(ks,function(v){return v.ua}),
+      inst=sum(ks,function(v){return (v.ainst||0)+(v.inst||0)}),ao=sum(ks,function(v){return v.aopen}),
+      op=sum(ks,function(v){var t=0;for(var g in v.open||{})t+=v.open[g];return t});
+  var lbl=R===1?'زوار اليوم':R===2?'زوار أمس':'زيارات (كل جهاز مرة باليوم)';
+  document.getElementById('tiles').innerHTML=
+    '<div class="tile big"><div class="n">'+fmt(u)+'</div><div class="l">'+lbl+'</div></div>'+
+    '<div class="tile"><div class="n">'+fmt(nw)+'</div><div class="l">أجهزة أول مرة تدخل</div></div>'+
+    '<div class="tile"><div class="n">'+fmt(inst)+'</div><div class="l">نزّلوه كتطبيق على الشاشة</div></div>'+
+    '<div class="tile"><div class="n">'+fmt(ua)+'</div><div class="l">فتحوه كتطبيق ('+fmt(ao)+' مرة)</div></div>'+
+    '<div class="tile"><div class="n">'+fmt(op)+'</div><div class="l">مرات فتح الصفحات</div></div>';
+  // bars
+  var bh='',vals=[];for(var i=13;i>=0;i--){var k=day(i);vals.push([k,(D[k]&&D[k].u)||0])}
+  var mx=Math.max.apply(null,vals.map(function(x){return x[1]}))||1;
+  vals.forEach(function(x,j){bh+='<div class="bar" style="height:'+(x[1]/mx*100)+'%"><i>'+(x[1]||'')+'</i>'+(j%2?'':'<s>'+(+x[0].slice(8))+'/'+(+x[0].slice(5,7))+'</s>')+'</div>'});
+  document.getElementById('bars').innerHTML=bh;
+  // games
+  var gu=addMap(ks,'gu'),go=addMap(ks,'open'),gs=Object.keys(Object.assign({},gu,go)).filter(function(g){return g!=='home'});
+  gs.sort(function(a,b){return (gu[b]||0)-(gu[a]||0)||(go[b]||0)-(go[a]||0)});
+  var gm=Math.max.apply(null,gs.map(function(g){return gu[g]||0}).concat([1]));
+  document.getElementById('games').innerHTML='<tr><th>اللعبة</th><th class="num">لاعبين</th><th class="num">مرات الفتح</th></tr>'+
+    (gs.length?gs.map(function(g){return '<tr><td>'+(NAMES[g]||g)+'<div class="meter"><b style="width:'+((gu[g]||0)/gm*100)+'%"></b></div></td><td class="num">'+fmt(gu[g])+'</td><td class="num">'+fmt(go[g])+'</td></tr>'}).join(''):'<tr><td colspan="3">ما في أرقام بعد</td></tr>');
+  var sr=addMap(ks,'src'),ss=Object.keys(sr).sort(function(a,b){return sr[b]-sr[a]}),st=ss.reduce(function(t,k){return t+sr[k]},0)||1;
+  document.getElementById('src').innerHTML='<tr><th>المصدر</th><th class="num">زوار</th><th class="num">النسبة</th></tr>'+
+    (ss.length?ss.map(function(k){return '<tr><td>'+(SRC[k]||k)+'</td><td class="num">'+fmt(sr[k])+'</td><td class="num">'+fmt(Math.round(sr[k]/st*100))+'٪</td></tr>'}).join(''):'<tr><td colspan="3">ما في أرقام بعد</td></tr>');
+}
+function load(){
+  fetch(FB,{cache:'no-store'}).then(function(r){if(!r.ok)throw r.status;return r.json()}).then(function(j){D=j||{};render();
+    document.getElementById('upd').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-AE',{hour:'numeric',minute:'2-digit'})+' · يتحدث كل دقيقة'})
+  .catch(function(e){document.getElementById('upd').innerHTML='<span class="err">ما قدرت أجيب الأرقام ('+e+'). جرّب تحديث.</span>'});
+}
+function meUI(){var on=false;try{on=!!localStorage.getItem('fcst-me')}catch(e){}
+  document.getElementById('me').innerHTML=on?'<span>✓ زياراتك من هذا الجهاز ما تنحسب</span><button id="mt">احسبها</button>':'<span>زياراتك من هذا الجهاز تنحسب</span><button id="mt">لا تحسبها</button>';
+  document.getElementById('mt').onclick=function(){try{on?localStorage.removeItem('fcst-me'):localStorage.setItem('fcst-me','1')}catch(e){}meUI()}}
+document.getElementById('tabs').onclick=function(e){var b=e.target.closest('button');if(!b)return;R=+b.dataset.r;[].forEach.call(this.children,function(x){x.classList.toggle('on',x===b)});render()};
+document.getElementById('rf').onclick=load;
+meUI();load();setInterval(load,60000);
+</script></body></html>

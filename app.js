@@ -166,4 +166,44 @@
       setTimeout(fridayReminder, 3200);
     } else if (standalone) homeButton();
   });
+  // ---- anonymous visit counter (added 2026-12-31) ----
+  // Sends only totals (no device id, no name): +1 to counters in Firebase RTDB at rooms/_stats/d/<Dubai date>/...
+  // A little localStorage flag stops the same device counting twice a day. The owner's numbers page is /arqam/
+  // (opening it marks that device as "don't count"). The App Store app is not counted.
+  (function () {
+    try {
+      if (/FridayChallengeApp/.test(ua) || location.protocol !== 'https:') return;
+      var ls = localStorage; if (ls.getItem('fcst-me')) return;
+      if (sessionStorage.getItem('fcch')) return;          // challenge-mode reloads
+      var rel = location.href.split(/[?#]/)[0], page = rel.indexOf(BASE) === 0 ? rel.slice(BASE.length).split('/')[0] : '';
+      page = page.replace(/\.html?$/, '').replace(/[.#$\[\]\/]/g, ''); if (!page || page === 'index') page = 'home';
+      if (/^(arqam|privacy|test)$/.test(page)) return;
+      var FB = 'https://friday-challenge-af23c-default-rtdb.asia-southeast1.firebasedatabase.app/rooms/_stats';
+      var d = new Date(Date.now() + 144e5).toISOString().slice(0, 10), P = 'd/' + d + '/', inc = { '.sv': { increment: 1 } }, u = {};
+      var send = function (o) { try { fetch(FB + '.json', { method: 'PATCH', body: JSON.stringify(o), keepalive: true }).catch(function () {}); } catch (e) {} };
+      u[P + 'open/' + page] = inc;                                         // every page open
+      if (ls.getItem('fcst-d') !== d) {                                    // first visit today from this device
+        u[P + 'u'] = inc; ls.setItem('fcst-d', d);
+        if (standalone) u[P + 'ua'] = inc;
+        var r = '', ref = ''; try { ref = document.referrer ? new URL(document.referrer).hostname : ''; } catch (e) {}
+        if (/Instagram/i.test(ua) || /instagram/.test(ref)) r = 'instagram';
+        else if (/BytedanceWebview|musical_ly|TikTok/i.test(ua) || /tiktok/.test(ref)) r = 'tiktok';
+        else if (/Snapchat/i.test(ua) || /snapchat/.test(ref)) r = 'snapchat';
+        else if (/FBAN|FBAV/.test(ua) || /facebook/.test(ref)) r = 'facebook';
+        else if (/(^|\.)(t\.co|x\.com|twitter\.com)$/.test(ref)) r = 'x';
+        else if (/whatsapp/i.test(ref)) r = 'whatsapp';
+        else if (/google\./.test(ref)) r = 'google';
+        else if (standalone) r = 'app';
+        else if (ref && ref !== location.hostname) r = 'other';
+        else r = 'direct';
+        u[P + 'src/' + r] = inc;
+      }
+      if (!ls.getItem('fcst-n')) { u[P + 'new'] = inc; ls.setItem('fcst-n', '1'); }        // device never seen before
+      if (standalone && !ls.getItem('fcst-a')) { u[P + 'ainst'] = inc; ls.setItem('fcst-a', '1'); }  // first open as an installed app
+      if (standalone) u[P + 'aopen'] = inc;
+      var gk = 'fcst-g-' + page; if (ls.getItem(gk) !== d) { u[P + 'gu/' + page] = inc; ls.setItem(gk, d); }  // players per game per day
+      send(u);
+      window.addEventListener('appinstalled', function () { var o = {}; o[P + 'inst'] = inc; send(o); });
+    } catch (e) {}
+  })();
 })();
