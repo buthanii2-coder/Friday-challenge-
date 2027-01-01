@@ -270,6 +270,16 @@
    "made": 50,
    "rejected": 2,
    "dupes": 0
+  },
+  {
+   "at": "2027-01-01T12:08:35.649Z",
+   "date": "2027-01-01",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 7,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -596,17 +606,59 @@
    "diff": "advanced",
    "reason": "clue \"عنكبوت\" leads to the assassin",
    "date": "2026-12-31"
+  },
+  {
+   "id": "C25-20270101-001",
+   "diff": "beginner",
+   "reason": "clue \"كاميرا\" leads to the assassin",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "C25-20270101-019",
+   "diff": "intermediate",
+   "reason": "clue \"مجلس\" leads to the assassin",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "C25-20270101-024",
+   "diff": "intermediate",
+   "reason": "clue \"بطل\" points at a rival card as strongly as its own",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "C25-20270101-029",
+   "diff": "intermediate",
+   "reason": "clue \"خنجر\" points at a rival card as strongly as its own",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "C25-20270101-030",
+   "diff": "intermediate",
+   "reason": "clue \"دبي\" leads to the assassin",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "C25-20270101-044",
+   "diff": "advanced",
+   "reason": "clue \"حصن\" leads to the assassin",
+   "date": "2027-01-01"
+  },
+  {
+   "id": "C25-20270101-048",
+   "diff": "advanced",
+   "reason": "clue \"حليب\" points at a rival card as strongly as its own",
+   "date": "2027-01-01"
   }
  ],
- "total": 2020,
+ "total": 2070,
  "core": 720,
  "byDiff": {
-  "beginner": 590,
-  "intermediate": 795,
-  "advanced": 420,
-  "expert": 215
+  "beginner": 605,
+  "intermediate": 815,
+  "advanced": 430,
+  "expert": 220
  },
- "arabic": 1957,
+ "arabic": 2007,
  "days": [
   {
    "date": "2026-12-05",
@@ -737,12 +789,17 @@
    "date": "2026-12-31",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2027-01-01",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 54,
+ "rejectedTotal": 61,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2026-12-31T11:54:39.653Z",
- "lastRun": "2026-12-31T11:54:39.653Z"
+ "lastSuccess": "2027-01-01T12:08:35.649Z",
+ "lastRun": "2027-01-01T12:08:35.649Z"
 }
