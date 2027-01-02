@@ -280,6 +280,16 @@
    "made": 50,
    "rejected": 7,
    "dupes": 0
+  },
+  {
+   "at": "2027-01-02T11:04:40.084Z",
+   "date": "2027-01-02",
+   "trigger": "schedule",
+   "mode": "daily",
+   "requested": 50,
+   "made": 50,
+   "rejected": 6,
+   "dupes": 0
   }
  ],
  "rejected": [
@@ -648,17 +658,53 @@
    "diff": "advanced",
    "reason": "clue \"حليب\" points at a rival card as strongly as its own",
    "date": "2027-01-01"
+  },
+  {
+   "id": "C25-20270102-003",
+   "diff": "beginner",
+   "reason": "clue \"مطر\" leads to the assassin",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "C25-20270102-006",
+   "diff": "beginner",
+   "reason": "clue \"هاتف\" leads to the assassin",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "C25-20270102-015",
+   "diff": "beginner",
+   "reason": "clue \"بيت\" leads to the assassin",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "C25-20270102-016",
+   "diff": "beginner",
+   "reason": "clue \"حقيبة\" points at a neutral card as strongly as its own",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "C25-20270102-049",
+   "diff": "advanced",
+   "reason": "clue \"قهوة\" points at a rival card as strongly as its own",
+   "date": "2027-01-02"
+  },
+  {
+   "id": "C25-20270102-052",
+   "diff": "expert",
+   "reason": "clue \"حرب\" leads to the assassin",
+   "date": "2027-01-02"
   }
  ],
- "total": 2070,
+ "total": 2120,
  "core": 720,
  "byDiff": {
-  "beginner": 605,
-  "intermediate": 815,
-  "advanced": 430,
-  "expert": 220
+  "beginner": 620,
+  "intermediate": 835,
+  "advanced": 440,
+  "expert": 225
  },
- "arabic": 2007,
+ "arabic": 2057,
  "days": [
   {
    "date": "2026-12-05",
@@ -794,12 +840,17 @@
    "date": "2027-01-01",
    "count": 50,
    "auto": 50
+  },
+  {
+   "date": "2027-01-02",
+   "count": 50,
+   "auto": 50
   }
  ],
- "rejectedTotal": 61,
+ "rejectedTotal": 67,
  "dupesBlocked": 0,
  "auto": true,
  "schedule": "04:00 UTC = 08:00 Asia/Dubai",
- "lastSuccess": "2027-01-01T12:08:35.649Z",
- "lastRun": "2027-01-01T12:08:35.649Z"
+ "lastSuccess": "2027-01-02T11:04:40.084Z",
+ "lastRun": "2027-01-02T11:04:40.084Z"
 }
